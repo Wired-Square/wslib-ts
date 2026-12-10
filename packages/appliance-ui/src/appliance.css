@@ -312,6 +312,7 @@
   color: var(--app-warn);
 }
 
+.app-console__state--stalled,
 .app-console__state--unreachable {
   color: var(--app-bad);
 }

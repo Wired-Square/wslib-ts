@@ -266,6 +266,13 @@ and `constants` are exported from the root. No dependencies and no peers.
 
 ## `@wired-square/appliance-ui`
 
+### 0.14.1
+
+- `SerialConsole` says why a port isn't open: while the back end is retrying the open or the device isn't attached,
+  the status shows its message after the label ("Can't open the port, retrying: open /dev/ttyACM0: …") in
+  `--app-bad`, and "Finding the port" and "Opening the port" are `--app-warn`. Only "Reading" is `--app-good`; every
+  state was before.
+
 ### 0.14.0
 
 - `accountView(role, view)` names the view `AccountSettings` shows `role` for the routed `view`: `passkeys`,

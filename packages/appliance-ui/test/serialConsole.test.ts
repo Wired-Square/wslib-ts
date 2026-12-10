@@ -147,6 +147,30 @@ test("A pause keeps the console attached, shows its progress, and refuses input 
   assert.equal(Dialled.all.length, 1);
 });
 
+test("A port that can't be opened says why, in the bad colour, and reading clears it", async () => {
+  const c = await opened(URL_PROPS);
+  c.socket().open();
+  await c.say({ type: "attached", name: "olive", writes: true });
+  const status = () => find(c.root, (n) => n.props.role === "status");
+  const cause = "open /dev/ttyACM0: No such file or directory (os error 2)";
+
+  await c.say({ type: "state", state: "backoff", label: "Can't open the port, retrying", message: cause });
+  assert.equal(textOf(status()), `Can't open the port, retrying: ${cause}`);
+  assert.match(String(status().props.class), /app-console__state--stalled$/);
+
+  await c.say({ type: "state", state: "tty_missing", label: "Device not attached", message: "no device has E66138" });
+  assert.equal(textOf(status()), "Device not attached: no device has E66138");
+  assert.match(String(status().props.class), /app-console__state--stalled$/);
+
+  await c.say({ type: "state", state: "opening", label: "Opening the port", message: "/dev/ttyACM0" });
+  assert.equal(textOf(status()), "Opening the port");
+  assert.match(String(status().props.class), /app-console__state--connecting$/);
+
+  await c.say({ type: "state", state: "reading", label: "Reading", message: "/dev/ttyACM0" });
+  assert.equal(textOf(status()), "Reading");
+  assert.match(String(status().props.class), /app-console__state--open$/);
+});
+
 test("A refusal is said in plain words for its reason, any detail beside it, and clears when the viewer next sends", async () => {
   const c = await opened(URL_PROPS);
   await c.writer();
