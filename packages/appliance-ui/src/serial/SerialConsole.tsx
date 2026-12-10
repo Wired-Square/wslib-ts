@@ -30,6 +30,15 @@ export type SerialConsoleProps = (
 
 const WATCH_ONLY = "this session can watch but not type";
 
+const TONES: Record<MonitorState, string> = {
+  resolving: "connecting",
+  opening: "connecting",
+  reading: "open",
+  backoff: "stalled",
+  tty_missing: "stalled",
+  paused: "paused",
+};
+
 /**
  * A shared `/ws/serial` console, opened on mount and closed on unmount. Given a
  * port rather than a URL it offers the bauds, and a new baud reopens it.
@@ -98,6 +107,7 @@ function Pane(props: {
   let everOpened = false;
 
   const paused = () => monitor()?.state === "paused";
+  const tone = () => (link().is === "open" ? (TONES[monitor()?.state ?? "reading"] ?? "open") : link().is);
   const mayType = () => link().is === "open" && Boolean(me()?.writes) && !props.readOnly;
   const typing = () => mayType() && typingOn() && !paused();
 
@@ -173,7 +183,7 @@ function Pane(props: {
       <div class="app-console__head">
         <span>{heading()}</span>
         <span
-          class={`app-console__state app-console__state--${paused() ? "paused" : link().is}`}
+          class={`app-console__state app-console__state--${tone()}`}
           role="status"
           title={monitor()?.message}
         >
@@ -183,6 +193,7 @@ function Pane(props: {
                 <>
                   {shown()}
                   <Show when={paused() && monitor()?.message}>{(progress) => <> ({progress()})</>}</Show>
+                  <Show when={tone() === "stalled" && monitor()?.message}>{(cause) => <>: {cause()}</>}</Show>
                 </>
               )}
             </Match>
