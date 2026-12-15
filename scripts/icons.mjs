@@ -56,7 +56,7 @@ ${indent(jsx, 4)}
   .join("\n")}
 `;
 
-const KIT = { schemeSystem: "scheme-system", schemeLight: "sun", schemeDark: "moon", copy: "copy", clear: "clear", chevron: "chevron-down", more: "more", check: "check" };
+const KIT = { schemeSystem: "scheme-system", schemeLight: "sun", schemeDark: "moon", copy: "copy", clear: "clear", chevron: "chevron-down", more: "more", check: "check", good: "check-circle", warn: "bang", bad: "x-circle", neutral: "dashed-circle" };
 const kit = `${banner}import type { JSX } from "solid-js";
 
 const glyph = (children: JSX.Element) => (

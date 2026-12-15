@@ -77,6 +77,9 @@ export type { SelectProps } from "./Select";
 export { ShownOnce } from "./ShownOnce";
 export type { ShownOnceProps } from "./ShownOnce";
 
+export { StatusMark } from "./StatusMark";
+export type { StatusMarkProps } from "./StatusMark";
+
 export { Table, Td, Th, Tr } from "./Table";
 export type { TableProps, TdProps, ThProps, TrProps } from "./Table";
 

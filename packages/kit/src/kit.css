@@ -809,6 +809,27 @@ select.app-field__input {
   gap: 0.25rem;
 }
 
+/* --- status marks ------------------------------------------------------- */
+
+.app-status-mark {
+  display: inline-flex;
+  flex: none;
+  vertical-align: -0.125em;
+  color: var(--app-text-muted);
+}
+
+.app-status-mark--good {
+  color: var(--app-good);
+}
+
+.app-status-mark--warn {
+  color: var(--app-warn);
+}
+
+.app-status-mark--bad {
+  color: var(--app-bad);
+}
+
 /* --- a pending change --------------------------------------------------- */
 
 .app-pending {

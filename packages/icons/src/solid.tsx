@@ -106,6 +106,13 @@ export const certificate = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const checkCircle = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M7.75 12.5 10.75 15.5 16.25 9"/>
+  </Glyph>
+);
+
 export const check = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M4.5 13 9.5 18 19.5 5.5"/>
@@ -152,6 +159,12 @@ export const copy = (props: IconProps = {}) => (
   <Glyph {...props}>
     <rect x="8" y="8" width="13" height="13" rx="2"/>
     <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+  </Glyph>
+);
+
+export const dashedCircle = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M13.95 3.21A9 9 0 0 1 16.84 4.41M19.59 7.16A9 9 0 0 1 20.79 10.05M20.79 13.95A9 9 0 0 1 19.59 16.84M16.84 19.59A9 9 0 0 1 13.95 20.79M10.05 20.79A9 9 0 0 1 7.16 19.59M4.41 16.84A9 9 0 0 1 3.21 13.95M3.21 10.05A9 9 0 0 1 4.41 7.16M7.16 4.41A9 9 0 0 1 10.05 3.21"/>
   </Glyph>
 );
 
@@ -389,6 +402,13 @@ export const unlock = (props: IconProps = {}) => (
   <Glyph {...props}>
     <rect x="5" y="11" width="14" height="10" rx="2"/>
     <path d="M8 11V7a4 4 0 0 1 7.75-1.4"/>
+  </Glyph>
+);
+
+export const xCircle = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M9 9l6 6M15 9l-6 6"/>
   </Glyph>
 );
 

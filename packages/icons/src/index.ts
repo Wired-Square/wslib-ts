@@ -12,6 +12,7 @@ export const ICON_NAMES = [
   "certificate-pen",
   "certificate-struck",
   "certificate",
+  "check-circle",
   "check",
   "chevron-down",
   "chevron-left",
@@ -20,6 +21,7 @@ export const ICON_NAMES = [
   "clear",
   "cloud",
   "copy",
+  "dashed-circle",
   "database",
   "envelope-key",
   "envelope",
@@ -51,6 +53,7 @@ export const ICON_NAMES = [
   "trash",
   "tunnel",
   "unlock",
+  "x-circle",
   "x",
 ] as const;
 

@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { createSignal } from "solid-js";
 
-import { Button, FeedStatus, Field, Form, IconSet, Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, NothingYet, Notice, TabButton, Tabs, TextArea, Tick, Toggle, Views, viewOf } from "../src/index";
+import { Button, FeedStatus, Field, Form, IconSet, Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, NothingYet, Notice, StatusMark, TabButton, Tabs, TextArea, Tick, Toggle, Views, viewOf } from "../src/index";
 import { glyphs } from "../src/glyphs";
 import { mount } from "../src/testing";
 import { forcedColours, read, rule, sourceFiles } from "./css";
@@ -285,6 +285,35 @@ test("a Notice given nothing draws nothing, and one given words draws them in it
   expect(mount(() => <Notice tone="bad">The server refused.</Notice>).innerHTML).toBe(
     '<div class="app-notice app-notice--bad" role="alert">The server refused.</div>',
   );
+});
+
+test("a StatusMark is read as its label, draws its tone's glyph in the tone's colour, and takes an IconSet's", () => {
+  const root = mount(() => (
+    <>
+      <StatusMark tone="good" label="Proved" />
+      <StatusMark tone="neutral" label="Not tested" />
+      <IconSet icons={{ bad: () => "✗" }}>
+        <StatusMark tone="bad" label="Failed" />
+      </IconSet>
+    </>
+  ));
+  const [good, neutral, bad] = root.querySelectorAll(".app-status-mark");
+  expect(good!.getAttribute("role")).toBe("img");
+  expect(good!.getAttribute("aria-label")).toBe("Proved");
+  expect(good!.className).toBe("app-status-mark app-status-mark--good");
+  expect(good!.innerHTML).toBe(mount(glyphs.good).innerHTML);
+  expect(neutral!.className).toBe("app-status-mark");
+  expect(bad!.textContent).toBe("✗");
+  const css = read("kit.css");
+  expect(rule(css, ".app-status-mark")).toMatch(/color: var\(--app-text-muted\);/);
+  for (const tone of ["good", "warn", "bad"]) expect(rule(css, `.app-status-mark--${tone}`)).toMatch(`color: var(--app-${tone});`);
+});
+
+test("the status glyphs share one outline, a circle of radius 9, and each draws a different mark", () => {
+  const drawn = (["good", "warn", "bad", "neutral"] as const).map((tone) => mount(glyphs[tone]).innerHTML);
+  expect(new Set(drawn).size).toBe(4);
+  for (const svg of drawn.slice(0, 3)) expect(svg).toMatch(/<circle cx="12" cy="12" r="9"/);
+  expect(drawn[3]).toMatch(/A9 9 0 0 1/);
 });
 
 test("FeedStatus counts the age of the last event up each second, and stops when unmounted", () => {
