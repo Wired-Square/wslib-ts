@@ -274,6 +274,12 @@ and `constants` are exported from the root. No dependencies and no peers.
 
 ## `@wired-square/appliance-ui`
 
+### 0.14.2
+
+- `PinConfirmBody` (`peer`, `authoritiesAt`): the body of `PinnedCertificates`' pin Confirm, exported so a product
+  confirming a pin elsewhere shows the same. `authoritiesAt` names where the authority would be installed instead, and
+  is "Trusted authorities" by default. Frozen, as `CertificateDetails` is.
+
 ### 0.14.1
 
 - `SerialConsole` says why a port isn't open: while the back end is retrying the open or the device isn't attached,

@@ -6,9 +6,32 @@
  * **Superseded by the box OS that runs products as containers: frozen, fixes
  * only, and removed in a later release, which its migration note will list.**
  */
-import type { CertificateView } from "@wired-square/appliance-types";
-import { day } from "@wired-square/kit";
-import { Show } from "solid-js";
+import type { CertificateView, Peer } from "@wired-square/appliance-types";
+import { Notice, day } from "@wired-square/kit";
+import { type JSX, Show } from "solid-js";
+
+/** What to read before pinning `peer`, with where its authority would be installed instead. */
+export function PinConfirmBody(props: { peer: Peer; authoritiesAt?: JSX.Element }) {
+  return (
+    <>
+      <p>
+        Compare the fingerprint with what the host's owner says it should
+        be. This appliance will accept exactly this certificate from{" "}
+        <strong>{props.peer.host}</strong> and nothing else, until the pin
+        is changed — its name and expiry will not be checked.
+      </p>
+      <Show when={!props.peer.certificate.self_signed}>
+        <Notice tone="warn">
+          An authority issued this certificate, so it is probably renewed
+          on a schedule, and a pin stops working at the next renewal. If
+          the authority is your own, install it under {props.authoritiesAt ?? "Trusted authorities"}{" "}
+          instead.
+        </Notice>
+      </Show>
+      <CertificateDetails certificate={props.peer.certificate} />
+    </>
+  );
+}
 
 export function CertificateDetails(props: { certificate: CertificateView }) {
   return (

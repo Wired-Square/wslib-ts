@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { TrustedCa, TrustedCert } from "@wired-square/appliance-types";
+import type { Peer, TrustedCa, TrustedCert } from "@wired-square/appliance-types";
 import type { JSX } from "solid-js";
 
 import { load, mount, textOf, within } from "./mount.ts";
@@ -53,4 +53,43 @@ test("OutboundTrust is both lists, and a list with rows shows them in place of i
   const pinned = await trust(() => OutboundTrust(), [], [PIN]);
   assert.deepEqual(nothingYetLabels(pinned.root), ["No authorities yet"]);
   assert.match(textOf(pinned.root), /10\.0\.50\.198/);
+});
+
+const PEER: Peer = {
+  host: "10.0.50.198",
+  port: 443,
+  certificate: {
+    subject: "CN=meter",
+    issuer: "CN=Site Root",
+    sans: ["10.0.50.198"],
+    not_before: ADDED.not_before,
+    not_after: LATER,
+    sha256: SHA,
+    key: "EC P-256",
+    self_signed: false,
+  },
+};
+
+const pinBody = async (props: { peer: Peer; authoritiesAt?: JSX.Element }) => {
+  const { PinConfirmBody } = await screens();
+  const { root } = await mount(() => PinConfirmBody(props), () => undefined);
+  return textOf(root);
+};
+
+test("PinConfirmBody names the host and puts an issued certificate's authority under Trusted authorities", async () => {
+  const text = await pinBody({ peer: PEER });
+  assert.match(text, /accept exactly this certificate from 10\.0\.50\.198 and nothing else/);
+  assert.match(text, /install it under Trusted authorities instead/);
+  assert.match(text, /CN=Site Root/);
+});
+
+test("PinConfirmBody says where authorities are installed when given authoritiesAt", async () => {
+  const text = await pinBody({ peer: PEER, authoritiesAt: "Settings, Trust" });
+  assert.match(text, /install it under Settings, Trust instead/);
+});
+
+test("PinConfirmBody gives no renewal warning for a self-signed certificate", async () => {
+  const text = await pinBody({ peer: { ...PEER, certificate: { ...PEER.certificate, self_signed: true } } });
+  assert.doesNotMatch(text, /renewal|install it under/);
+  assert.match(text, /itself \(self-signed\)/);
 });
