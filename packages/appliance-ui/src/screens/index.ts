@@ -35,7 +35,7 @@
  * `PinnedCertificates` for a product that shows them as separate views. A
  * product showing a peer's certificate renders it the way `OutboundTrust`
  * does, so `CertificateDetails`, `Expiry` and `Fingerprint` are exported
- * beside it.
+ * beside it, and one confirming a pin shows `PinConfirmBody`.
  *
  * **`BackupSettings` is the shell and a product fills in its rows.** The backend
  * serves the take, the restore, the schedule and the files; a product passes
@@ -61,9 +61,9 @@
  * own rows — so a product ships no About of its own.
  *
  * **`OutboundTrust` with its halves, `CertificateDetails`, `Expiry`,
- * `Fingerprint` and `About` are superseded by the box OS that runs products as
- * containers: frozen, fixes only, and removed in a later release, which its
- * migration note will list.**
+ * `Fingerprint`, `PinConfirmBody` and `About` are superseded by the box OS
+ * that runs products as containers: frozen, fixes only, and removed in a later
+ * release, which its migration note will list.**
  */
 export { About } from "./About";
 export { AccountSettings, accountView } from "./AccountSettings";
@@ -72,7 +72,7 @@ export { Logs } from "./Logs";
 export { LogViews } from "./LogViews";
 export { BackupSettings } from "./BackupSettings";
 export type { SectionRow } from "./sections";
-export { CertificateDetails, Expiry, Fingerprint } from "./certificate";
+export { CertificateDetails, Expiry, Fingerprint, PinConfirmBody } from "./certificate";
 export { FirstAccount } from "./FirstAccount";
 export { OutboundTrust, PinnedCertificates, TrustedAuthorities } from "./OutboundTrust";
 export { PasswordSettings } from "./PasswordSettings";

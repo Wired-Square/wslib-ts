@@ -37,7 +37,7 @@ import {
 import { For, Show, createResource, createSignal } from "solid-js";
 
 import { api } from "../api";
-import { CertificateDetails, Fingerprint } from "./certificate";
+import { Fingerprint, PinConfirmBody } from "./certificate";
 import { PastedCertificate } from "./pem";
 
 export function OutboundTrust() {
@@ -327,21 +327,7 @@ export function PinnedCertificates() {
             act={trust}
             onClose={() => setConfirming(undefined)}
           >
-            <p>
-              Compare the fingerprint with what the host's owner says it should
-              be. This appliance will accept exactly this certificate from{" "}
-              <strong>{seen().peer.host}</strong> and nothing else, until the pin
-              is changed — its name and expiry will not be checked.
-            </p>
-            <Show when={!seen().peer.certificate.self_signed}>
-              <Notice tone="warn">
-                An authority issued this certificate, so it is probably renewed
-                on a schedule, and a pin stops working at the next renewal. If
-                the authority is your own, install it under Trusted authorities
-                instead.
-              </Notice>
-            </Show>
-            <CertificateDetails certificate={seen().peer.certificate} />
+            <PinConfirmBody peer={seen().peer} />
           </Confirm>
         )}
       </Show>
