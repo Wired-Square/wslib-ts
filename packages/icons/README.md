@@ -29,11 +29,11 @@ npm install @wired-square/icons
 | `./glyphs/<name>.svg` | Each glyph alone |
 
 A glyph's name is its file's, in kebab-case: `alert`, `arrow-down`, `arrow-down-circle`, `arrow-left`, `arrow-right`,
-`arrow-up`, `bang`, `bust`, `calendar`, `certificate`, `certificate-pen`, `certificate-struck`, `check`, `chevron-down`,
-`chevron-left`, `chevron-right`, `chevron-up`, `clear`, `cloud`, `copy`, `database`, `envelope`, `envelope-key`, `exit`,
-`film`, `gauge`, `handset`, `info`, `landscape`, `ledger`, `lock`, `moon`, `more`, `morse`, `overcast`, `page`,
-`paperclip`, `pencil`, `plus`, `portico`, `safe`, `scheme-system`, `seal`, `server`, `speaker`, `speech-bubble`, `sun`,
-`timer`, `trash`, `tunnel`, `unlock` and `x`.
+`arrow-up`, `bang`, `bust`, `calendar`, `certificate`, `certificate-pen`, `certificate-struck`, `check`, `check-circle`,
+`chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clear`, `cloud`, `copy`, `dashed-circle`, `database`,
+`envelope`, `envelope-key`, `exit`, `film`, `gauge`, `handset`, `info`, `landscape`, `ledger`, `lock`, `moon`, `more`,
+`morse`, `overcast`, `page`, `paperclip`, `pencil`, `plus`, `portico`, `safe`, `scheme-system`, `seal`, `server`,
+`speaker`, `speech-bubble`, `sun`, `timer`, `trash`, `tunnel`, `unlock`, `x` and `x-circle`.
 
 ## Without a bundler
 

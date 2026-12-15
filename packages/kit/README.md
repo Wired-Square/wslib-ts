@@ -89,7 +89,8 @@ theme that way should switch to `applyTheme`.
 
 **`IconSet`** replaces the glyphs the kit draws: `schemeSystem`, `schemeLight`, `schemeDark`, `empty` (`NothingYet`),
 `more` (`Menu`'s trigger), `copy` (`CopyButton`), `clear` (`SearchInput`'s clear button and `Dialog`'s close button),
-`chevron` (after a `Menu` trigger given `chevron`) and `check` (a checked `MenuItemCheckbox` or `MenuItemRadio`). Each
+`chevron` (after a `Menu` trigger given `chevron`), `check` (a checked `MenuItemCheckbox` or `MenuItemRadio`) and
+`good`, `warn`, `bad` and `neutral` (`StatusMark`). Each
 is a `() => JSX.Element`, and a nested set merges over the outer one.
 
 ```tsx

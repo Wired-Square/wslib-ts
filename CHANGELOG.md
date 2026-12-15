@@ -2,6 +2,14 @@
 
 ## `@wired-square/kit`
 
+### 0.4.5
+
+- `StatusMark` (`tone`, `label`): a status at a glance, as for a checklist's lines, read as its `label`. Each tone has
+  its own glyph on one circle, so a column of them lines up and they differ without colour: a tick for `good`, an
+  exclamation for `warn`, a cross for `bad` and a dashed circle with nothing inside for `neutral`, drawn in
+  `--app-good`, `--app-warn`, `--app-bad` and `--app-text-muted`. `IconSet` takes them as `good`, `warn`, `bad` and
+  `neutral`, optional so an older set still type-checks.
+
 ### 0.4.4
 
 - The default glyphs carry no inline style, so they draw under a CSP of `style-src 'self'`: a 2 `stroke-width`
@@ -587,6 +595,10 @@ are CSS custom properties: each series names its own, and the axes use the kit's
 and no peers.
 
 ## `@wired-square/icons`
+
+### 0.2.1
+
+- `check-circle`, `x-circle` and `dashed-circle`, on `bang`'s circle, so the four line up as a column of statuses.
 
 ### 0.2.0
 
