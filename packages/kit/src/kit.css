@@ -778,7 +778,6 @@ select.app-field__input {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.25rem;
 }
 
 .app-segmented__options {
@@ -792,7 +791,8 @@ select.app-field__input {
   padding: var(--app-control-pad-y) 0.75rem;
   background: var(--app-surface);
   color: var(--app-text-muted);
-  font-size: 0.875rem;
+  font-size: var(--app-control-text);
+  line-height: var(--app-control-line-height);
   font-weight: 500;
   cursor: pointer;
 }
