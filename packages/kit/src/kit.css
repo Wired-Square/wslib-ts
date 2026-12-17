@@ -772,6 +772,73 @@ select.app-field__input {
   }
 }
 
+/* --- segmented --------------------------------------------------------- */
+
+.app-segmented {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.app-segmented__options {
+  display: inline-flex;
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius);
+  overflow: hidden;
+}
+
+.app-segmented__option {
+  padding: var(--app-control-pad-y) 0.75rem;
+  background: var(--app-surface);
+  color: var(--app-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.app-segmented__option + .app-segmented__option {
+  border-inline-start: 1px solid var(--app-border-strong);
+}
+
+.app-segmented__option:has(:checked) {
+  background: var(--app-neutral-bg);
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+.app-segmented__option--good:has(:checked) {
+  background: var(--app-good-bg);
+  color: var(--app-good);
+}
+
+.app-segmented__option--warn:has(:checked) {
+  background: var(--app-warn-bg);
+  color: var(--app-warn);
+}
+
+.app-segmented__option--bad:has(:checked) {
+  background: var(--app-bad-bg);
+  color: var(--app-bad);
+}
+
+.app-segmented__option:has(:focus-visible) {
+  box-shadow: inset var(--app-focus);
+}
+
+@media (forced-colors: active) {
+  .app-segmented__option:has(:checked) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .app-segmented__option:has(:focus-visible) {
+    outline: 2px solid CanvasText;
+    outline-offset: -4px;
+  }
+}
+
 /* --- badges ------------------------------------------------------------- */
 
 .app-badge {
@@ -939,6 +1006,27 @@ select.app-field__input {
 
 .app-copy__glyph svg {
   color: var(--app-text-muted);
+}
+
+/* A toned copy: the badge's colours, the button's behaviour. */
+.app-badge:has(> .app-copy) {
+  white-space: normal;
+}
+
+.app-badge > .app-copy {
+  margin: 0;
+  padding: 0;
+}
+
+.app-badge > .app-copy:hover {
+  background: none;
+  border-color: transparent;
+  text-decoration: underline;
+}
+
+.app-badge > .app-copy .app-copy__glyph,
+.app-badge > .app-copy .app-copy__glyph svg {
+  color: inherit;
 }
 
 /* --- shown once --------------------------------------------------------- */

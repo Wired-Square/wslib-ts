@@ -68,6 +68,9 @@ export type { SearchInputProps } from "./SearchInput";
 export { Section } from "./Section";
 export type { SectionProps } from "./Section";
 
+export { Segmented } from "./Segmented";
+export type { Segment, SegmentedProps } from "./Segmented";
+
 export { createSelection } from "./selection";
 export type { Selection } from "./selection";
 

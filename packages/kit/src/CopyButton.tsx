@@ -1,7 +1,9 @@
 import type { JSX } from "solid-js";
 
+import { Badge } from "./Badge";
 import { createFlash } from "./flash";
 import { useIcons } from "./icons";
+import type { Tone } from "./Notice";
 
 export interface CopyButtonProps {
   value: string;
@@ -9,6 +11,8 @@ export interface CopyButtonProps {
   write?: (text: string) => Promise<void>;
   /** What the button shows beside the glyph: the value itself, or words like "Copy". */
   children: JSX.Element;
+  /** Shown as a badge of this tone, such as a URL beside its verdict. */
+  tone?: Tone;
 }
 
 /** Copies `value`, then says "Copied" in place of the glyph and in a status region for two seconds once the write has landed. */
@@ -23,14 +27,18 @@ export function CopyButton(props: CopyButtonProps) {
     } catch {}
   };
 
+  const button = (
+    <button type="button" class="app-copy" onClick={() => void copy()}>
+      <span class="app-copy__value">{props.children}</span>
+      <span class="app-copy__glyph" aria-hidden="true">
+        {copied() ? "Copied" : icons.copy()}
+      </span>
+    </button>
+  );
+
   return (
     <>
-      <button type="button" class="app-copy" onClick={() => void copy()}>
-        <span class="app-copy__value">{props.children}</span>
-        <span class="app-copy__glyph" aria-hidden="true">
-          {copied() ? "Copied" : icons.copy()}
-        </span>
-      </button>
+      {props.tone ? <Badge tone={props.tone}>{button}</Badge> : button}
       <span role="status" class="app-visually-hidden">
         {copied() ? "Copied" : ""}
       </span>

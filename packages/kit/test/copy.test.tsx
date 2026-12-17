@@ -1,6 +1,7 @@
 import { expect, test, vi } from "vitest";
 
 import { CopyButton, IconSet } from "../src/index";
+import { read, rule } from "./css";
 import { mount } from "../src/testing";
 
 test("a CopyButton writes its value, then says Copied in place of the glyph for two seconds", async () => {
@@ -68,4 +69,23 @@ test("a CopyButton says nothing when the write is refused, and writes to the cli
   } finally {
     vi.unstubAllGlobals();
   }
+});
+
+test("a toned CopyButton is a button inside a badge of that tone, the badge's colours on the glyph too", async () => {
+  vi.useFakeTimers();
+  const write = vi.fn(async (_text: string) => {});
+  const root = mount(() => (
+    <CopyButton value="https://box.local/" write={write} tone="good">
+      https://box.local/
+    </CopyButton>
+  ));
+  const button = root.querySelector("button")!;
+  expect(button.parentElement!.className).toBe("app-badge app-badge--good");
+  expect(root.querySelector(".app-badge")!.contains(root.querySelector("[role=status]"))).toBe(false);
+  button.click();
+  await vi.waitFor(() => expect(write).toHaveBeenCalledWith("https://box.local/"));
+
+  const css = read("kit.css");
+  expect(rule(css, ".app-badge > .app-copy")).toMatch(/padding: 0;/);
+  expect(rule(css, ".app-badge > .app-copy .app-copy__glyph svg")).toMatch(/color: inherit;/);
 });

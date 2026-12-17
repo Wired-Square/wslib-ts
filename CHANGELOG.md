@@ -2,6 +2,14 @@
 
 ## `@wired-square/kit`
 
+### 0.4.6
+
+- `Segmented` (`label`, `value`, `options`, `onValue`): one of a few choices side by side, as a radio group named by
+  its visible label. An option's `tone` colours it while chosen, so a choice such as HTTP or HTTPS shows which is the
+  safe one.
+- `CopyButton` takes a `tone`: the button sits in a `Badge` of that tone, for a value in a status colour that copies
+  when clicked, such as a URL beside its verdict.
+
 ### 0.4.5
 
 - `StatusMark` (`tone`, `label`): a status at a glance, as for a checklist's lines, read as its `label`. Each tone has
