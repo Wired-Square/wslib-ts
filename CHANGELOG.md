@@ -274,6 +274,12 @@ and `constants` are exported from the root. No dependencies and no peers.
 
 ## `@wired-square/appliance-ui`
 
+### 0.14.3
+
+- `NewPassword` refuses a password shorter than `MIN_PASSWORD_LEN` in the form: `ready` stays false and the first field
+  says so, so no proof is asked for a password the daemon would refuse. `createNewPassword(min)` takes the minimum,
+  counted in code points; a backup's passphrase passes `MIN_PASSPHRASE_LEN`.
+
 ### 0.14.2
 
 - `PinConfirmBody` (`peer`, `authoritiesAt`): the body of `PinnedCertificates`' pin Confirm, exported so a product

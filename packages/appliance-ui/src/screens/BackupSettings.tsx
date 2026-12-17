@@ -148,8 +148,7 @@ const PASSPHRASE_LENGTH = `At least ${MIN_PASSPHRASE_LEN} characters.`;
 
 /** Refuses a passphrase too short for the daemon, or not typed the same twice, before any proof is asked for it. */
 function refuseUnfit(passphrase: NewPasswordState) {
-  // Code points, as the daemon counts them.
-  if ([...passphrase.value()].length < MIN_PASSPHRASE_LEN) {
+  if (!passphrase.long()) {
     throw new Refusal(`The passphrase is too short. ${PASSPHRASE_LENGTH}`);
   }
   if (!passphrase.matches()) throw new Refusal("The passphrase typed again does not match.");
@@ -235,7 +234,7 @@ export function BackupSettings(props: Routed & { sections?: SectionRow[]; onRest
 
 function Take(props: { sections: SectionRow[] }) {
   const here = where();
-  const passphrase = createNewPassword();
+  const passphrase = createNewPassword(MIN_PASSPHRASE_LEN);
   const downloaded = createDone("Downloaded.");
   const [optional] = createResource(() => !here().applicationHalf && props.sections, leavable);
   const [leftOut, setLeftOut] = createSignal<string[]>([]);
@@ -500,7 +499,7 @@ function Schedule() {
   const here = where();
   const [view, { refetch, mutate }] = createResource(() => api<ScheduleView>("/api/backup/schedule"));
   const [typed, setTyped] = createSignal<Partial<BackupSchedule>>({});
-  const passphrase = createNewPassword();
+  const passphrase = createNewPassword(MIN_PASSPHRASE_LEN);
   const saved = createDone("Saved.");
   const asks = () => scheduleAsks(here().applicationHalf, passphrase.value());
   const [forgetting, setForgetting] = createSignal(false);
