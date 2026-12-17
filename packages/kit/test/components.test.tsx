@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { createSignal } from "solid-js";
 
-import { Button, FeedStatus, Field, Form, IconSet, Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, NothingYet, Notice, StatusMark, TabButton, Tabs, TextArea, Tick, Toggle, Views, viewOf } from "../src/index";
+import { Button, FeedStatus, Field, Form, IconSet, Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, NothingYet, Notice, Segmented, StatusMark, TabButton, Tabs, TextArea, Tick, Toggle, Views, viewOf } from "../src/index";
 import { glyphs } from "../src/glyphs";
 import { mount } from "../src/testing";
 import { forcedColours, read, rule, sourceFiles } from "./css";
@@ -92,6 +92,37 @@ test("Toggle is a switch named by aria-label, styled by the kit's class", () => 
   expect(input.className).toBe("app-switch");
   expect(input.getAttribute("aria-label")).toBe("Port 2");
   expect(input.checked).toBe(true);
+});
+
+test("Segmented is a radio group named by its label, its chosen option taking that option's tone", () => {
+  const [value, setValue] = createSignal<"http" | "https">("http");
+  const root = mount(() => (
+    <Segmented
+      label="Protocol"
+      value={value()}
+      onValue={setValue}
+      options={[
+        { value: "http", label: "HTTP", tone: "warn" },
+        { value: "https", label: "HTTPS", tone: "good" },
+      ]}
+    />
+  ));
+  const group = root.querySelector("[role=radiogroup]")!;
+  expect(root.querySelector(`#${group.getAttribute("aria-labelledby")}`)!.textContent).toBe("Protocol");
+  const radios = [...root.querySelectorAll<HTMLInputElement>("input[type=radio]")];
+  expect(radios.map((r) => [r.parentElement!.textContent, r.checked])).toEqual([["HTTP", true], ["HTTPS", false]]);
+  expect(new Set(radios.map((r) => r.name)).size).toBe(1);
+  expect(radios[1]!.parentElement!.className).toBe("app-segmented__option app-segmented__option--good");
+
+  radios[1]!.click();
+  expect(value()).toBe("https");
+  expect(radios.map((r) => r.checked)).toEqual([false, true]);
+
+  const css = read("kit.css");
+  for (const tone of ["good", "warn", "bad"]) {
+    expect(rule(css, `.app-segmented__option--${tone}:has(:checked)`)).toMatch(`background: var(--app-${tone}-bg);`);
+  }
+  expect(rule(forcedColours(css), ".app-segmented__option:has(:checked)")).toMatch(/background: Highlight;/);
 });
 
 test("Views is a pill strip of tabs over the one panel its selection names, the first for an unknown one", () => {
