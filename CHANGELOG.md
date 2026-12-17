@@ -2,6 +2,11 @@
 
 ## `@wired-square/kit`
 
+### 0.4.7
+
+- `Segmented` lines up with a `Field` in the same row: its label keeps only the field label's margin, and its
+  options take the control text size and line height, so they stand as tall as an input.
+
 ### 0.4.6
 
 - `Segmented` (`label`, `value`, `options`, `onValue`): one of a few choices side by side, as a radio group named by
