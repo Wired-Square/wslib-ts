@@ -790,7 +790,7 @@ async function typeNewPassword(scope: Element, value: string, again: string) {
   await bubble(second!, "onInput", again);
 }
 
-test("A new password says the mismatch only once the second is typed, and is ready only when both match and are not empty", async () => {
+test("A new password says what is wrong only once the second is typed, and is ready only when both match and are long enough", async () => {
   const { NewPassword, createNewPassword } = await load<typeof import("../src/parts/NewPassword.tsx")>(
     "/src/parts/NewPassword.tsx",
   );
@@ -801,9 +801,17 @@ test("A new password says the mismatch only once the second is typed, and is rea
   );
   const inputs = [...within(root)].filter((n) => n.tag === "input");
   assert.equal(inputs.length, 2);
-  const mismatch = () => [...within(root)].some((n) => textOf(n) === "This does not match the new password.");
+  const said = (text: string) => [...within(root)].some((n) => textOf(n) === text);
+  const mismatch = () => said("This does not match the new password.");
+  const short = () => said("This is shorter than 12 characters.");
 
+  assert.equal(inputs[0]!.props.minLength, 12);
   assert.deepEqual([password.matches(), password.ready(), mismatch()], [true, false, false], "both empty");
+  await bubble(inputs[0]!, "onInput", "elevenchars");
+  await bubble(inputs[1]!, "onInput", "elevenchars");
+  assert.deepEqual([password.ready(), mismatch(), short()], [false, false, true], "one short of the minimum");
+  assert.equal(inputs[0]!.props["aria-invalid"], "true");
+  await bubble(inputs[1]!, "onInput", "");
   await bubble(inputs[0]!, "onInput", "correct horse");
   assert.deepEqual([password.ready(), mismatch()], [false, false], "the second not typed yet");
   await bubble(inputs[1]!, "onInput", "correct");
@@ -1084,6 +1092,8 @@ test("An administrator's reset asks for the new password twice and sends nothing
   assert.equal(reset().props.disabled, true, "nothing typed");
   await typeNewPassword(dialog, "correct horse battery", "correct horse");
   assert.equal(reset().props.disabled, true, "the two differ");
+  await typeNewPassword(dialog, "short", "short");
+  assert.equal(reset().props.disabled, true, "too short for the daemon");
   assert.deepEqual(sent(), []);
 
   await typeNewPassword(dialog, "correct horse battery", "correct horse battery");
