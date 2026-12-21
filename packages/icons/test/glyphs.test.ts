@@ -66,6 +66,11 @@ test.each([
   expect(points(name)).toEqual(rounded(points(base).map((path) => path.map(turn))));
 });
 
+test("eye-struck is eye with a strike over it, so swapping them moves nothing", () => {
+  const shapes = (glyph: string) => [...sources.find(({ name }) => name === glyph)!.doc.documentElement.children].map((shape) => shape.outerHTML);
+  expect(shapes("eye-struck").slice(0, -1)).toEqual(shapes("eye"));
+});
+
 test("the built sprite holds exactly one symbol per glyph, each drawn as its source with the stroke on the symbol", () => {
   const sprite = new DOMParser().parseFromString(readFileSync(join(root, "dist/sprite.svg"), "utf8"), "image/svg+xml");
   const symbols = [...sprite.documentElement.children];
