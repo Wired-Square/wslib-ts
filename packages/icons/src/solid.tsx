@@ -157,8 +157,9 @@ export const cloud = (props: IconProps = {}) => (
 
 export const copy = (props: IconProps = {}) => (
   <Glyph {...props}>
-    <rect x="8" y="8" width="13" height="13" rx="2"/>
-    <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
+    <rect x="3.5" y="8" width="12" height="13" rx="1.5"/>
+    <path d="M8.5 8V4.5A1.5 1.5 0 0 1 10 3h9a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5h-3.5"/>
+    <path d="M7.5 12.5h4M7.5 16.5h4"/>
   </Glyph>
 );
 
@@ -202,6 +203,23 @@ export const exit = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const eyeStruck = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M2.5 12a10.5 10.5 0 0 1 19 0a10.5 10.5 0 0 1-19 0z"/>
+    <circle cx="12" cy="12" r="1.5"/>
+    <path d="M12 12h.01"/>
+    <path d="M3 3l18 18"/>
+  </Glyph>
+);
+
+export const eye = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M2.5 12a10.5 10.5 0 0 1 19 0a10.5 10.5 0 0 1-19 0z"/>
+    <circle cx="12" cy="12" r="1.5"/>
+    <path d="M12 12h.01"/>
+  </Glyph>
+);
+
 export const film = (props: IconProps = {}) => (
   <Glyph {...props}>
     <rect x="3" y="5" width="18" height="14" rx="2"/>
@@ -231,6 +249,13 @@ export const info = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const inverted = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M2.75 12h11.5"/>
+    <circle cx="17.75" cy="12" r="3.5"/>
+  </Glyph>
+);
+
 export const landscape = (props: IconProps = {}) => (
   <Glyph {...props}>
     <rect x="3" y="5" width="18" height="14" rx="2"/>
@@ -249,8 +274,21 @@ export const ledger = (props: IconProps = {}) => (
 
 export const lock = (props: IconProps = {}) => (
   <Glyph {...props}>
-    <rect x="5" y="11" width="14" height="10" rx="2"/>
-    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+    <path d="M5.5 11h13v4a6.5 6.5 0 0 1-13 0z"/>
+    <path d="M8.5 11V6.5a3.5 3.5 0 0 1 7 0V11"/>
+    <path d="M12 14.75v2"/>
+  </Glyph>
+);
+
+export const menu = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M4.5 6h15M4.5 12h15M4.5 18h15"/>
+  </Glyph>
+);
+
+export const minus = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M4.5 12h15"/>
   </Glyph>
 );
 
@@ -400,8 +438,9 @@ export const tunnel = (props: IconProps = {}) => (
 
 export const unlock = (props: IconProps = {}) => (
   <Glyph {...props}>
-    <rect x="5" y="11" width="14" height="10" rx="2"/>
-    <path d="M8 11V7a4 4 0 0 1 7.75-1.4"/>
+    <path d="M5.5 11h13v4a6.5 6.5 0 0 1-13 0z"/>
+    <path d="M8.5 11V6.5a3.5 3.5 0 0 1 6.8-1.2"/>
+    <path d="M12 14.75v2"/>
   </Glyph>
 );
 

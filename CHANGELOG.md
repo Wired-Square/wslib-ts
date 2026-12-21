@@ -2,6 +2,10 @@
 
 ## `@wired-square/kit`
 
+### 0.4.8
+
+- The default `copy` glyph is redrawn, as in icons 0.2.2.
+
 ### 0.4.7
 
 - `Segmented` lines up with a `Field` in the same row: its label keeps only the field label's margin, and its
@@ -620,6 +624,14 @@ are CSS custom properties: each series names its own, and the axes use the kit's
 and no peers.
 
 ## `@wired-square/icons`
+
+### 0.2.2
+
+- `menu`: three lines, for opening a navigation; `minus`, `plus`'s partner on the same line.
+- `eye` and `eye-struck`, for showing and hiding a masked value: the same eye, struck in `eye-struck`, so swapping
+  them moves nothing.
+- `inverted`: a logic symbol's inversion bubble, for an output driven the opposite way.
+- `copy`, `lock` and `unlock` are redrawn.
 
 ### 0.2.1
 
