@@ -1693,6 +1693,7 @@ select.app-field__input {
 }
 
 .app-dialog::backdrop {
+  -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
   background: var(--app-neutral-bg);
   opacity: 0.7;

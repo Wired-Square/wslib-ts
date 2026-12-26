@@ -77,6 +77,16 @@ test("app-muted keeps the line's size inside a line of text and as a whole descr
   expect(inherits).toBeGreaterThan(small);
 });
 
+test("every backdrop-filter in kit.css has its -webkit- twin with the same value in the same rule, the only name Safari 17 reads", () => {
+  const css = read("kit.css");
+  const filters = [...css.matchAll(/(?<!-)backdrop-filter: ([^;]+);/g)];
+  expect(filters).not.toEqual([]);
+  for (const { index, 1: value } of filters) {
+    const body = css.slice(css.lastIndexOf("{", index), css.indexOf("}", index));
+    expect(body).toContain(`-webkit-backdrop-filter: ${value};`);
+  }
+});
+
 test("kit.css styles no class the components do not draw", () => {
   const css = read("kit.css");
   const sources = sourceFiles().filter((file) => file.endsWith(".tsx")).map(read).join("\n");
