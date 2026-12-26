@@ -68,6 +68,17 @@ room `SearchInput` keeps for its Clear button. Put such resets in a layer declar
 `@layer reset, kit;`, so the kit wins over them. Drop any unlayered override written against the old order at the
 same time: a leftover `.app-btn:focus-visible { box-shadow: none }` then removes the kit's only focus ring.
 
+That assumes resets the app can put in a layer. Tailwind 3's output is unlayered, so its preflight, such as
+`* { border-width: 0 }` and `button { padding: 0; background: transparent }`, beats everything in `@layer kit`. Declare
+the order first, then put Tailwind's base in the reset layer:
+
+```css
+@layer reset, kit;
+@layer reset {
+  @tailwind base;
+}
+```
+
 `CopyButton`'s negative inline margin lines its value up with plain text, but a shrink-to-fit parent, such as a flex
 item sized by its content, then comes out 12px narrower than the button and wraps short values mid-word. Let such a
 parent take the space instead: `flex: 1; min-width: 0`.
