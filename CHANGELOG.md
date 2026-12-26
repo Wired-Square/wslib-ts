@@ -2,6 +2,17 @@
 
 ## `@wired-square/kit`
 
+### 0.4.13
+
+- `toast.good`, `toast.warn`, `toast.bad` and `toast.neutral` raise a sentence, shown by `<Toasts />`, mounted once at
+  the app's root. The queue is module state, so a call needs no owner and a toast outlives the screen that raised it;
+  one raised while no `<Toasts />` is mounted is dropped, and unmounting it drops what it showed. `good` and `neutral`
+  leave after 5 s, `warn` and `bad` stay until dismissed, and each has a Dismiss button and its tone's mark from the
+  `IconSet`. The toasts sit in the end corner on a `popover="manual"` panel, shown again on each arrival so it is
+  topmost, inside one `role="status"` region that stays rendered. While a dialog is open the region moves into the one
+  opened last, since a modal dialog makes everything outside it inert, and back to the end of `<body>` when it closes.
+  `./testing/polyfills` adds `togglePopover`.
+
 ### 0.4.12
 
 - `Toggle` takes `disabled`, and a disabled switch is dimmed with a not-allowed cursor, as a disabled button is.

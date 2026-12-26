@@ -110,10 +110,24 @@ app writes the same classes and data attributes:
 </Grid>
 ```
 
+## Toasts
+
+Mount `<Toasts />` once at the app's root, inside any `IconSet`, and raise a sentence from anywhere, with no owner
+needed:
+
+```tsx
+toast.good("Saved");
+toast.bad(refusalMessage(err));
+```
+
+`good` and `neutral` leave after 5 s; `warn` and `bad` stay until dismissed. The region sits at the end of `<body>`, or
+in the dialog opened last while one is open, so a modal dialog never makes it inert. A toast raised while no `<Toasts />`
+is mounted is dropped, so a test mounts it beside the screen and finds the sentence with `text()`.
+
 ## Browsers
 
-`Menu` and `Popover` stand on the `popover` attribute, which sets the floor at WebKit 17 (Safari 17, and a WKWebView on
-the same).
+`Menu`, `Popover` and `Toasts` stand on the `popover` attribute, which sets the floor at WebKit 17 (Safari 17, and a
+WKWebView on the same).
 
 ## The three seams
 
@@ -129,7 +143,7 @@ theme that way should switch to `applyTheme`.
 **`IconSet`** replaces the glyphs the kit draws: `schemeSystem`, `schemeLight`, `schemeDark`, `empty` (`NothingYet`),
 `more` (`Menu`'s trigger), `copy` (`CopyButton`), `clear` (`SearchInput`'s clear button and `Dialog`'s close button),
 `chevron` (after a `Menu` trigger given `chevron`), `check` (a checked `MenuItemCheckbox` or `MenuItemRadio`) and
-`good`, `warn`, `bad` and `neutral` (`StatusMark`). Each
+`good`, `warn`, `bad` and `neutral` (`StatusMark` and a toast's mark). Each
 is a `() => JSX.Element`, and a nested set merges over the outer one.
 
 ```tsx

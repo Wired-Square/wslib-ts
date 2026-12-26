@@ -576,6 +576,61 @@ select.app-field__input {
   color: var(--app-text);
 }
 
+/* --- toasts ------------------------------------------------------------- */
+
+/* Fixed, so the live region is never a flex or grid item of the body or dialog it sits in. */
+.app-toasts {
+  position: fixed;
+}
+
+.app-toasts__panel {
+  position: fixed;
+  inset: auto var(--app-space-lg) var(--app-space-lg) auto;
+  width: min(24rem, calc(100vw - 2 * var(--app-space-lg)));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: var(--app-text);
+}
+
+.app-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-sm);
+  padding: var(--app-space-sm) var(--app-space-sm) var(--app-space-sm) var(--app-space-md);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--app-neutral-bg);
+  box-shadow: var(--app-shadow);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.app-toast + .app-toast {
+  margin-block-start: var(--app-space-sm);
+}
+
+.app-toast__sentence {
+  flex: 1;
+}
+
+.app-toast--good {
+  background: var(--app-good-bg);
+  border-color: var(--app-good);
+}
+
+.app-toast--warn {
+  background: var(--app-warn-bg);
+  border-color: var(--app-warn);
+}
+
+.app-toast--bad {
+  background: var(--app-bad-bg);
+  border-color: var(--app-bad);
+}
+
 /* --- tabs --------------------------------------------------------------- */
 
 .app-tablist {

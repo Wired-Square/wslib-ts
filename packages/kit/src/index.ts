@@ -109,6 +109,8 @@ export type { TextAreaProps } from "./TextArea";
 export { Tick } from "./Tick";
 export type { TickProps } from "./Tick";
 
+export { Toasts, toast } from "./Toast";
+
 export { Toggle } from "./Toggle";
 export type { ToggleProps } from "./Toggle";
 
