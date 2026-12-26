@@ -29,6 +29,9 @@ export type { DialogActionsProps, DialogProps } from "./Dialog";
 export { Field } from "./Field";
 export type { FieldProps } from "./Field";
 
+export { FieldGroup } from "./FieldGroup";
+export type { FieldGroupProps } from "./FieldGroup";
+
 export { createFlash } from "./flash";
 
 export { Form } from "./Form";

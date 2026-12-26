@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { createSignal } from "solid-js";
 
-import { Badge, Button, FeedStatus, Field, Form, IconButton, IconSet, Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, NothingYet, Notice, Segmented, Select, StatusMark, TabButton, Tabs, TextArea, Tick, Toggle, Views, viewOf } from "../src/index";
+import { Badge, Button, FeedStatus, Field, FieldGroup, Form, IconButton, IconSet, Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, NothingYet, Notice, Segmented, Select, StatusMark, TabButton, Tabs, TextArea, Tick, Toggle, Views, viewOf } from "../src/index";
 import { glyphs } from "../src/glyphs";
 import { field, mount } from "../src/testing";
 import { forcedColours, read, rule, sourceFiles } from "./css";
@@ -195,6 +195,59 @@ test("a field has no margin of its own, and a Form or a Confirm spaces the field
     </Form>
   ));
   expect(root.querySelector("form.app-form > .app-field")).not.toBeNull();
+});
+
+test("a FieldGroup is a group named by its label and described by its hint, each field inside still named by its own", () => {
+  const root = mount(() => (
+    <FieldGroup label="Address" hint="Where it listens" class="mine">
+      <Field label="Host" labelHidden />
+      <Field label="Port" labelHidden />
+    </FieldGroup>
+  ));
+  const group = root.querySelector('[role="group"]')!;
+  expect(group.className).toBe("app-field app-field--group mine");
+  const label = document.getElementById(group.getAttribute("aria-labelledby")!)!;
+  expect([label.tagName, label.className, label.textContent]).toEqual(["SPAN", "app-field__label", "Address"]);
+  const note = document.getElementById(group.getAttribute("aria-describedby")!)!;
+  expect([note.className, note.textContent]).toEqual(["app-field__note", "Where it listens"]);
+  expect(group.hasAttribute("aria-invalid")).toBe(false);
+  const port = field("Port");
+  expect(group.contains(port)).toBe(true);
+  expect(document.querySelector(`label[for="${port.id}"]`)!.textContent).toBe("Port");
+  expect(port.getAttribute("aria-describedby")).toBeNull();
+});
+
+test("a FieldGroup's error replaces its hint, a hidden label still names it, and with no note it is described by nothing", () => {
+  const [error, setError] = createSignal<string | undefined>("Port is taken");
+  const group = mount(() => (
+    <FieldGroup label="Address" labelHidden hint="Where it listens" error={error()}>
+      <Field label="Port" labelHidden />
+    </FieldGroup>
+  )).firstElementChild!;
+  expect(document.getElementById(group.getAttribute("aria-labelledby")!)!.className).toBe("app-field__label app-visually-hidden");
+  const note = () => document.getElementById(group.getAttribute("aria-describedby")!)!;
+  expect([note().className, note().textContent]).toEqual(["app-field__note app-field__note--bad", "Port is taken"]);
+  setError("");
+  expect([note().className, note().textContent]).toEqual(["app-field__note", "Where it listens"]);
+  const bare = mount(() => (
+    <FieldGroup label="Address" hint={undefined} error={undefined}>
+      <Field label="Host" labelHidden />
+    </FieldGroup>
+  )).firstElementChild!;
+  expect(bare.hasAttribute("aria-describedby")).toBe(false);
+  expect(bare.querySelector(".app-field__note")).toBeNull();
+});
+
+test("a FieldGroup is spaced as a field by a Form or a Section, and the fields inside it are not spaced again", () => {
+  expect(read("kit.css"), "no container spaces a field it does not hold directly").not.toMatch(/\.app-[a-z-]+\)? \.app-field[ ,:{]/);
+  const root = mount(() => (
+    <Form act={async () => {}}>
+      <FieldGroup label="Address">
+        <Field label="Port" labelHidden />
+      </FieldGroup>
+    </Form>
+  ));
+  expect(root.querySelector("form.app-form > .app-field--group > .app-field")).not.toBeNull();
 });
 
 test("labelHidden keeps each control's label, still found by field(), out of sight and out of the flow, its hint still shown", () => {

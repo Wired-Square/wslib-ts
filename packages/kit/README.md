@@ -110,6 +110,20 @@ app writes the same classes and data attributes:
 </Grid>
 ```
 
+## Field groups
+
+`FieldGroup` puts one label, hint and error over several controls. It is a `role="group"` named by its label, not a
+`<label>`, so each control inside keeps a name of its own, and it lays out nothing:
+
+```tsx
+<FieldGroup label="Address" error={taken()}>
+  <Row gap="sm">
+    <Field label="Host" labelHidden />
+    <Field label="Port" labelHidden />
+  </Row>
+</FieldGroup>
+```
+
 ## Menus
 
 A `Menu` holds `MenuItem`, `MenuItemCheckbox`, `MenuItemRadio` and `MenuItemUnavailable`, which the arrows, Home and
