@@ -26,7 +26,7 @@ peer. `npm ci` and npm 11 are unaffected.
 | Subpath | What |
 |---|---|
 | `.` | The components and their helpers, as TSX |
-| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, and the scheme and theme functions |
+| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, and the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex` |
 | `./testing` | `mount`, `unmountAll`, `button`, `field`, `type` and `text`, as TSX |
 | `./testing/setup` | A vitest `setupFiles` entry for jsdom, as TSX |
 | `./theme.css` | The `--app-*` tokens |
@@ -70,6 +70,10 @@ same time: a leftover `.app-btn:focus-visible { box-shadow: none }` then removes
 `CopyButton`'s negative inline margin lines its value up with plain text, but a shrink-to-fit parent, such as a flex
 item sized by its content, then comes out 12px narrower than the button and wraps short values mid-word. Let such a
 parent take the space instead: `flex: 1; min-width: 0`.
+
+`ColourPicker` sets its colours through the CSSOM, never a `style` attribute, so it needs no `unsafe-inline` either. Its
+wheel picks hue and saturation at full value, and a brightness, if given, stays a separate number; the maths is in
+`./core`.
 
 ## Browsers
 

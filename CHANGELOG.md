@@ -2,6 +2,21 @@
 
 ## `@wired-square/kit`
 
+### 0.4.9
+
+- `./core` has the colour maths: `hexToHueSaturation` reads a whole six-digit hex, with or without its `#`, as an HSV
+  hue in degrees and a saturation from 0 to 1, its value discarded; `hueSaturationToHex` gives the colour at full value
+  as lower-case `#rrggbb`, its hue wrapped and its saturation clamped; `normaliseHex` gives a whole hex as lower-case
+  `#rrggbb`, and anything else as `undefined`.
+- `ColourPicker` (`label`, `value`, `onValue`, `presets`, `brightness`, `disabled`, `children`): a swatch named by its
+  label, its hex read as its description, that opens a panel with a hue and saturation wheel at full value, a Hex
+  field, a row of presets, an optional brightness kept apart from the hex, as for an RGB LED, and `children`, the
+  caller's action and its error. The wheel is a slider read as "Hue 120°, saturation 80%": the arrows step by 1, or 10
+  with Shift, and a drag keeps picking while the pointer is captured. A whole typed hex is emitted in lower case and
+  partial text not at all; a `value` that is not a whole hex leaves the last valid colour shown. The brightness dims
+  the swatch from a quarter at `min`. Colours are set through the CSSOM, so a strict CSP holds, and the wheel and the
+  swatches keep them under forced colours.
+
 ### 0.4.8
 
 - The default `copy` glyph is redrawn, as in icons 0.2.2.

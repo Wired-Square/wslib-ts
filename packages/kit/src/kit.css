@@ -839,6 +839,152 @@ select.app-field__input {
   }
 }
 
+/* --- colour picker ------------------------------------------------------ */
+
+.app-colour-picker {
+  font-size: var(--app-control-text);
+  display: inline-flex;
+  padding: 0.25rem;
+  border: 1px solid var(--app-border-strong);
+  border-radius: var(--app-radius);
+  background: var(--app-surface);
+  cursor: pointer;
+}
+
+.app-colour-picker:hover:not(:disabled) {
+  border-color: var(--app-accent);
+}
+
+.app-colour-picker:focus-visible {
+  outline: none;
+  box-shadow: var(--app-focus);
+}
+
+.app-colour-picker:disabled {
+  cursor: not-allowed;
+}
+
+/* Sized so the swatch stands as tall as a field beside it. */
+.app-colour-picker__chip {
+  inline-size: 2.5rem;
+  block-size: calc(1em * var(--app-control-line-height) + 2 * var(--app-control-pad-y) - 0.5rem);
+  border-radius: calc(var(--app-radius) - 0.125rem);
+  box-shadow: inset 0 0 0 1px var(--app-border);
+  forced-color-adjust: none;
+}
+
+.app-colour-picker__panel {
+  box-sizing: border-box;
+  display: grid;
+  gap: 0.75rem;
+  inline-size: 17rem;
+  max-inline-size: calc(100vw - 2rem);
+  padding: 0.75rem;
+}
+
+.app-colour-picker__wheel {
+  position: relative;
+  justify-self: center;
+  inline-size: min(100%, 13rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--app-border-strong);
+  border-radius: 50%;
+  cursor: crosshair;
+  touch-action: none;
+  forced-color-adjust: none;
+}
+
+.app-colour-picker__wheel:focus-visible {
+  outline: none;
+  box-shadow: var(--app-focus);
+}
+
+.app-colour-picker__thumb {
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  translate: -50% -50%;
+  border: 2px solid var(--app-surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--app-text);
+  pointer-events: none;
+}
+
+.app-colour-picker__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.app-colour-picker__preset {
+  box-sizing: border-box;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--app-border-strong);
+  border-radius: 50%;
+  cursor: pointer;
+  forced-color-adjust: none;
+}
+
+/* A thicker edge rather than another colour, so the chosen one reads without colour. */
+.app-colour-picker__preset[aria-pressed="true"] {
+  border: 3px solid var(--app-text);
+}
+
+.app-colour-picker__preset:focus-visible,
+.app-colour-picker__range:focus-visible {
+  outline: none;
+  box-shadow: var(--app-focus);
+}
+
+.app-colour-picker__brightness {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app-colour-picker__range {
+  flex: 1;
+  margin: 0;
+  border-radius: var(--app-radius);
+  accent-color: var(--app-accent);
+}
+
+.app-colour-picker__level {
+  min-inline-size: 3ch;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text-muted);
+}
+
+.app-colour-picker__footer {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.app-colour-picker__footer:empty {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .app-colour-picker__wheel,
+  .app-colour-picker__preset,
+  .app-colour-picker__preset[aria-pressed="true"] {
+    border-color: CanvasText;
+  }
+
+  .app-colour-picker__thumb {
+    border-color: Canvas;
+    box-shadow: 0 0 0 1px CanvasText;
+  }
+
+  .app-colour-picker:disabled {
+    border-color: GrayText;
+  }
+}
+
 /* --- badges ------------------------------------------------------------- */
 
 .app-badge {
@@ -1326,7 +1472,7 @@ select.app-field__input {
 
 /* Forced colours drop the box-shadow ring. Last, to outrank `outline: none`. */
 @media (forced-colors: active) {
-  :is(.app-field__input, .app-btn, .app-tab, .app-menu__item, .app-popover__option, .app-switch, .app-search__clear):focus-visible,
+  :is(.app-field__input, .app-btn, .app-tab, .app-menu__item, .app-popover__option, .app-switch, .app-colour-picker, .app-colour-picker__wheel, .app-colour-picker__preset, .app-colour-picker__range, .app-search__clear):focus-visible,
   .app-visually-hidden:focus-visible + .app-pick-file__label {
     outline: 2px solid Highlight;
   }
