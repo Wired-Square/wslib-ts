@@ -266,6 +266,45 @@ test("a danger MenuItem is drawn in alert, and a disabled one neither closes the
   expect(document.querySelector(".app-menu")!.textContent).toContain("Renew");
 });
 
+test("a MenuItem that becomes disabled with a why keeps focus, shows the why under its label, does nothing, and the arrows still move", () => {
+  const [why, setWhy] = createSignal<string>();
+  const selected = vi.fn();
+  mount(() => (
+    <Menu aria-label="Actions">
+      <MenuItem disabled={why() !== undefined} why={why()} onSelect={selected}>
+        Renew
+      </MenuItem>
+      <MenuItem onSelect={() => {}}>Remove</MenuItem>
+    </Menu>
+  ));
+  document.querySelector<HTMLElement>(".app-menu__trigger")!.click();
+  const renew = button("Renew");
+  expect(document.activeElement).toBe(renew);
+  setWhy("scan the card first");
+  expect(document.activeElement).toBe(renew);
+  expect(renew.getAttribute("aria-disabled")).toBe("true");
+  expect(renew.querySelector(".app-menu__why")?.textContent).toBe("scan the card first");
+  renew.click();
+  expect(selected).not.toHaveBeenCalled();
+  press("ArrowDown");
+  expect(document.activeElement).toBe(button("Remove"));
+  setWhy(undefined);
+  expect(renew.querySelector(".app-menu__why")).toBeNull();
+});
+
+test("a MenuItem's why is drawn only while it is disabled", () => {
+  mount(() => (
+    <Menu aria-label="Actions">
+      <MenuItem why="scan the card first" onSelect={() => {}}>
+        Renew
+      </MenuItem>
+    </Menu>
+  ));
+  document.querySelector<HTMLElement>(".app-menu__trigger")!.click();
+  expect(document.querySelector(".app-menu__why")).toBeNull();
+  expect(button("Renew").hasAttribute("aria-disabled")).toBe(false);
+});
+
 test("Escape closes a Menu and goes no further, so a dialog around it stays open, and focus returns to the trigger", () => {
   mount(() => (
     <Menu aria-label="Actions">

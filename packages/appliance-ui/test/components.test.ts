@@ -165,6 +165,11 @@ test("appliance.css spaces the log's controls and the serial console from the co
   assert.match(css, /\.app-serial > \.app-notice \{\n {2}margin: 0;/);
 });
 
+test("appliance.css strokes a glyph in .app-glyph by the kit's --icon-stroke, which its later rule would otherwise beat", () => {
+  const css = readFileSync(new URL("../src/appliance.css", import.meta.url), "utf8");
+  assert.match(css, /\n\.app-glyph svg \{[^}]*stroke-width: var\(--icon-stroke, 2\);/);
+});
+
 test("shell.css draws the switcher's button as the brand, with icons sized whether or not they load", () => {
   const css = readFileSync(new URL("../src/shell.css", import.meta.url), "utf8");
   assert.match(css, /\.app-switcher \.app-menu__trigger \{[^}]*font-weight: inherit;[^}]*color: var\(--app-text\);/);

@@ -161,8 +161,10 @@ export interface MenuItemProps {
   onSelect: () => void;
   /** An irreversible act, in `--app-alert`. */
   danger?: boolean;
-  /** Greyed and inert; `MenuItemUnavailable` says why. */
+  /** Greyed and inert; `why` says why. */
   disabled?: boolean;
+  /** Shown under the label while `disabled`. */
+  why?: string | undefined;
   /** Where the caller already is: `aria-current="page"`, drawn as a selected option. */
   current?: boolean;
   children: JSX.Element;
@@ -193,6 +195,7 @@ function Item(props: ItemProps) {
       }}
     >
       {props.children}
+      <Show when={props.disabled && props.why}>{(why) => <small class="app-menu__why">{why()}</small>}</Show>
     </button>
   );
 }
