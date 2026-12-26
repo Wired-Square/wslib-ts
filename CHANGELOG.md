@@ -8,6 +8,8 @@
   wherever a field is. It is a `role="group"` named by its label and described by its note, the error shown instead of
   the hint; each control inside keeps its own name, such as a kit field with `labelHidden`. It lays out nothing: put a
   `Row` or a `Grid` inside.
+- The optional props of `Stack`, `Row`, `Grid`, `GridSpan` and `Text` accept `undefined` under
+  `exactOptionalPropertyTypes`.
 
 ### 0.4.13
 

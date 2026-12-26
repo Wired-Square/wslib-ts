@@ -9,8 +9,8 @@ export type LayoutElement = "div" | "section" | "header" | "footer" | "nav" | "u
 
 export interface StackProps extends JSX.HTMLAttributes<HTMLElement> {
   /** `div` by default. */
-  as?: LayoutElement;
-  gap?: Space;
+  as?: LayoutElement | undefined;
+  gap?: Space | undefined;
 }
 
 /** Children one under another. */
@@ -21,11 +21,11 @@ export function Stack(props: StackProps) {
 
 export interface RowProps extends StackProps {
   /** `centre` by default. */
-  align?: "start" | "end" | "baseline" | "stretch";
-  justify?: "centre" | "end" | "between";
-  wrap?: boolean;
+  align?: "start" | "end" | "baseline" | "stretch" | undefined;
+  justify?: "centre" | "end" | "between" | undefined;
+  wrap?: boolean | undefined;
   /** Sits in a line of text, as an icon beside its words. */
-  inline?: boolean;
+  inline?: boolean | undefined;
 }
 
 /** Children side by side. */
@@ -62,7 +62,7 @@ export function Grid(props: GridProps) {
 }
 
 export interface GridSpanProps extends JSX.HTMLAttributes<HTMLElement> {
-  as?: LayoutElement;
+  as?: LayoutElement | undefined;
 }
 
 /** A child of a `Grid` that takes a whole row. */

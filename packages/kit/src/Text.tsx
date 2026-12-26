@@ -11,19 +11,19 @@ export type TextElement = "span" | "p" | "div" | "strong" | "small" | "code" | "
 
 export interface TextProps extends JSX.HTMLAttributes<HTMLElement> {
   /** `span` by default. */
-  as?: TextElement;
+  as?: TextElement | undefined;
   /** The line's own size by default. */
-  size?: TextSize;
+  size?: TextSize | undefined;
   /** The line's own colour by default. */
-  tone?: TextTone;
-  weight?: "medium";
-  mono?: boolean;
+  tone?: TextTone | undefined;
+  weight?: "medium" | undefined;
+  mono?: boolean | undefined;
   /** Upper case, spaced and medium weight, as a column heading or a group's caption. */
-  caps?: boolean;
+  caps?: boolean | undefined;
   /** One line, cut short with an ellipsis where it runs out of room, a flex item included. */
-  truncate?: boolean;
+  truncate?: boolean | undefined;
   /** Tabular figures, so numbers line up down a column. */
-  numeric?: boolean;
+  numeric?: boolean | undefined;
 }
 
 export function Text(props: TextProps) {

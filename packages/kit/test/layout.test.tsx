@@ -88,3 +88,19 @@ export const offTheScales = () => [
   // @ts-expect-error a Grid names its columns
   <Grid />,
 ];
+
+test("the layout and text primitives' optional props take a value that may be undefined", () => {
+  const maybe = <T,>(): T | undefined => undefined;
+  const root = mount(() => (
+    <Stack as={maybe()} gap={maybe()}>
+      <Row as={maybe()} gap={maybe()} align={maybe()} justify={maybe()} wrap={maybe()} inline={maybe()} />
+      <Grid as={maybe()} gap={maybe()} columns={2}>
+        <GridSpan as={maybe()} />
+      </Grid>
+      <Text as={maybe()} size={maybe()} tone={maybe()} weight={maybe()} mono={maybe()} caps={maybe()} truncate={maybe()} numeric={maybe()} />
+    </Stack>
+  ));
+  const [row, grid, text] = [...root.firstElementChild!.children];
+  expect([row!.className, data(row!)]).toEqual(["app-row", {}]);
+  expect([grid!.firstElementChild!.className, text!.tagName, text!.className, data(text!)]).toEqual(["app-grid__span", "SPAN", "app-text", {}]);
+});
