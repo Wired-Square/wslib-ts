@@ -1642,6 +1642,84 @@ select.app-field__input {
   padding-block: 0.15rem;
 }
 
+:where(.app-table--pin-first) tr > :first-child:not([scope="rowgroup"]),
+:where(.app-table--pin-last) tr > :last-child:not([scope="rowgroup"]) {
+  position: sticky;
+  z-index: 1;
+  background: var(--app-surface);
+}
+
+:where(.app-table--pin-first) tr > :first-child:not([scope="rowgroup"]) {
+  inset-inline-start: 0;
+}
+
+:where(.app-table--pin-last) tr > :last-child:not([scope="rowgroup"]) {
+  inset-inline-end: 0;
+}
+
+:where(.app-table--pin-first) tr > :first-child:not([scope="rowgroup"])::after,
+:where(.app-table--pin-last) tr > :last-child:not([scope="rowgroup"])::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 1px solid var(--app-border-strong);
+}
+
+:where(.app-table--pin-first) tr > :first-child:not([scope="rowgroup"])::after {
+  inset-inline-end: 0;
+}
+
+:where(.app-table--pin-last) tr > :last-child:not([scope="rowgroup"])::after {
+  inset-inline-start: 0;
+}
+
+@media (forced-colors: active) {
+  :where(.app-table--pin-first) tr > :first-child:not([scope="rowgroup"]),
+  :where(.app-table--pin-last) tr > :last-child:not([scope="rowgroup"]) {
+    background: Canvas;
+  }
+
+  :where(.app-table--pin-first) tr > :first-child:not([scope="rowgroup"])::after,
+  :where(.app-table--pin-last) tr > :last-child:not([scope="rowgroup"])::after {
+    border-color: CanvasText;
+  }
+}
+
+.app-table tr:has([data-row-action]) {
+  cursor: pointer;
+}
+
+.app-table tr:has([data-row-action]):hover > * {
+  background: var(--app-surface-sunken);
+}
+
+.app-table [data-row-action] {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.app-table [data-row-action]:focus-visible {
+  outline: none;
+  box-shadow: var(--app-focus);
+}
+
+.app-table__group {
+  background: var(--app-surface-sunken);
+}
+
+/* Sticky inside its full-width cell, so the words stay in view on a sideways scroll. */
+.app-table__group-heading {
+  display: inline-block;
+  position: sticky;
+  inset-inline-start: 0.6rem;
+}
+
 /* --- for screen readers only -------------------------------------------- */
 
 /* Not `display: none`, which would remove it from the accessibility tree too. */
@@ -1754,7 +1832,7 @@ select.app-field__input {
 
 /* Forced colours drop the box-shadow ring. Last, to outrank `outline: none`. */
 @media (forced-colors: active) {
-  :is(.app-field__input, .app-btn, .app-tab, .app-menu__item, .app-popover__option, .app-switch, .app-colour-picker, .app-colour-picker__wheel, .app-colour-picker__preset, .app-colour-picker__range, .app-search__clear):focus-visible,
+  :is(.app-field__input, .app-btn, .app-tab, .app-menu__item, .app-popover__option, .app-switch, .app-colour-picker, .app-colour-picker__wheel, .app-colour-picker__preset, .app-colour-picker__range, .app-table [data-row-action], .app-search__clear):focus-visible,
   .app-visually-hidden:focus-visible + .app-pick-file__label {
     outline: 2px solid Highlight;
   }

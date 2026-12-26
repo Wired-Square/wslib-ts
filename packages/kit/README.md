@@ -133,6 +133,26 @@ item, such as why the items below are limited. The keys pass over both, so the m
 shows the reason under its label; it stays the same button as either changes, so an item that turns unavailable
 while focused keeps the focus.
 
+## Tables
+
+`Table` scrolls sideways inside its wrapper. `pinFirst` and `pinLast` keep the row's name and its controls in view as
+it does. A row is a link or a button when one of its cells holds an `<a>` or `<button>` marked `data-row-action`,
+which may be a router's own anchor: a click elsewhere on the row is forwarded to it, but not one on another control,
+inside the row's `Menu`, or that ends a text selection. `TableGroup` heads a run of rows with a `<th
+scope="rowgroup">` spanning every column of the head:
+
+```tsx
+<Table head={<><Th>Name</Th><Th>State</Th><Th unseen>Actions</Th></>} pinFirst pinLast>
+  <TableGroup heading="Online">
+    <Tr>
+      <Td strong><A href="/hosts/alpha" data-row-action>alpha</A></Td>
+      <Td>online</Td>
+      <Td controls><Menu aria-label="Actions for alpha">…</Menu></Td>
+    </Tr>
+  </TableGroup>
+</Table>
+```
+
 ## Toasts
 
 Mount `<Toasts />` once at the app's root, inside any `IconSet`, and raise a sentence from anywhere, with no owner

@@ -2,6 +2,20 @@
 
 ## `@wired-square/kit`
 
+### 0.4.17
+
+- `Table` takes `pinFirst` and `pinLast`: the first or last cell of each row stays in view as the table scrolls
+  sideways, opaque on `--app-surface` with an edge in `--app-border-strong`, and in `Canvas` and `CanvasText` under
+  forced colours.
+- A row is a link or a button when a cell holds an `<a>` or `<button>` marked `data-row-action`, such as a router's
+  own anchor component: a click elsewhere on the row is forwarded to it with its modifier keys, unless it was on
+  another control, inside a `[popover]` such as a row's `Menu`, or ended a text selection. Only such a row gets the
+  pointer and a hover fill; the keyboard and a screen reader meet only the element.
+- `TableGroup` puts rows under a heading: its own `<tbody>`, headed by a `<th scope="rowgroup">` spanning every column
+  the table's head holds, counted from its cells and their `colSpan`. The heading's words stay in view on a sideways
+  scroll. Rows beside a group sit in a `<tbody>` of their own, and a table with no group keeps its one `<tbody>`.
+- The optional props of `Table`, `Tr`, `Th` and `Td` accept `undefined` under `exactOptionalPropertyTypes`.
+
 ### 0.4.16
 
 - A compact `Button` or `IconButton` is 28px tall at any `--app-control-text`, its padding worked out from the line,
