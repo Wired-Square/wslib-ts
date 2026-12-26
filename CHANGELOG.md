@@ -375,6 +375,10 @@ and `constants` are exported from the root. No dependencies and no peers.
 
 ## `@wired-square/appliance-ui`
 
+### 0.14.4
+
+- A glyph in `.app-glyph` is stroked by `--icon-stroke` as a kit glyph is, without `@wired-square/icons`' `icons.css`.
+
 ### 0.14.3
 
 - `NewPassword` refuses a password shorter than `MIN_PASSWORD_LEN` in the form: `ready` stays false and the first field
