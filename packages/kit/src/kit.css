@@ -889,6 +889,12 @@ select.app-field__input {
   font-weight: 600;
 }
 
+.app-menu__why {
+  display: block;
+  font-size: var(--app-font-size-sm);
+  line-height: var(--app-line-height-sm);
+}
+
 .app-menu__separator {
   margin: 0.25rem 0;
   border: 0;

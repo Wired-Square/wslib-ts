@@ -2,6 +2,12 @@
 
 ## `@wired-square/kit`
 
+### 0.4.15
+
+- `MenuItem` takes a `why`, shown under the label while the item is `disabled`. The item stays the same button as
+  either changes, so one that turns unavailable while focused keeps the focus and the arrows, which swapping it for a
+  `MenuItemUnavailable` lost.
+
 ### 0.4.14
 
 - `FieldGroup` puts one label, hint and error over several controls, drawn as a field's are and spaced as a field
