@@ -9,17 +9,24 @@ export interface ButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement>
   tone?: ButtonTone;
   /** Disables the button and announces why; the label stays the caller's. */
   pending?: boolean;
+  /** 28px tall at the default text size, for a table row or a toolbar. */
+  size?: "compact" | undefined;
 }
 
 /** `type` defaults to `"button"`: HTML's submit default makes a Cancel inside a form submit it. */
 export function Button(props: ButtonProps) {
-  const [own, rest] = splitProps(props, ["tone", "pending", "class", "type"]);
+  const [own, rest] = splitProps(props, ["tone", "pending", "size", "class", "type"]);
 
   return (
     <button
       {...rest}
       type={own.type ?? "button"}
-      class={cx("app-btn", own.tone && own.tone !== "default" && `app-btn--${own.tone}`, own.class)}
+      class={cx(
+        "app-btn",
+        own.tone && own.tone !== "default" && `app-btn--${own.tone}`,
+        own.size && `app-btn--${own.size}`,
+        own.class,
+      )}
       disabled={rest.disabled || own.pending}
       aria-busy={own.pending ? "true" : "false"}
     />

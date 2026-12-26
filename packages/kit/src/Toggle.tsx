@@ -3,6 +3,7 @@ export interface ToggleProps {
   label: string;
   checked: boolean;
   onChange: (on: boolean) => void;
+  disabled?: boolean | undefined;
 }
 
 export function Toggle(props: ToggleProps) {
@@ -13,6 +14,7 @@ export function Toggle(props: ToggleProps) {
       class="app-switch"
       aria-label={props.label}
       checked={props.checked}
+      disabled={props.disabled}
       onChange={(e) => props.onChange(e.currentTarget.checked)}
     />
   );

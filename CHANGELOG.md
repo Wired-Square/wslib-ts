@@ -2,6 +2,16 @@
 
 ## `@wired-square/kit`
 
+### 0.4.12
+
+- `Toggle` takes `disabled`, and a disabled switch is dimmed with a not-allowed cursor, as a disabled button is.
+- `Field`, `Select` and `TextArea` take `labelHidden`: the label still names the control, for a screen reader and for
+  `field()` in `./testing`, but is visually hidden and takes no space, for a control under a column heading. A hint
+  or an error still shows.
+- `Button` and `IconButton` take `size="compact"`, 28px tall at the default text size against 37.2px, for a table row
+  or a toolbar. It sets `--app-control-pad-y` on the button, so a compact icon button stays square.
+- `hint` and `error` on `Field`, `Select` and `TextArea` accept `undefined` under `exactOptionalPropertyTypes`.
+
 ### 0.4.11
 
 - `Stack`, `Row`, `Grid`, `GridSpan` and `Text`, the layout and text primitives, each a class in `kit.css` with its

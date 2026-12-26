@@ -1,9 +1,9 @@
 import { expect, test, vi } from "vitest";
 import { createSignal } from "solid-js";
 
-import { Button, FeedStatus, Field, Form, IconSet, Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, NothingYet, Notice, Segmented, StatusMark, TabButton, Tabs, TextArea, Tick, Toggle, Views, viewOf } from "../src/index";
+import { Button, FeedStatus, Field, Form, IconButton, IconSet, Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, NothingYet, Notice, Segmented, Select, StatusMark, TabButton, Tabs, TextArea, Tick, Toggle, Views, viewOf } from "../src/index";
 import { glyphs } from "../src/glyphs";
-import { mount } from "../src/testing";
+import { field, mount } from "../src/testing";
 import { forcedColours, read, rule, sourceFiles } from "./css";
 
 test("a hovered button's edge highlights, in its own fill's edge on primary and danger, easing in except under reduced motion", () => {
@@ -92,6 +92,14 @@ test("Toggle is a switch named by aria-label, styled by the kit's class", () => 
   expect(input.className).toBe("app-switch");
   expect(input.getAttribute("aria-label")).toBe("Port 2");
   expect(input.checked).toBe(true);
+});
+
+test("a disabled Toggle is a disabled switch, drawn dimmed with a not-allowed cursor as a disabled button is", () => {
+  const input = mount(() => <Toggle label="Port 2" checked={false} disabled onChange={() => {}} />).querySelector("input")!;
+  expect(input.disabled).toBe(true);
+  const css = read("kit.css");
+  expect(rule(css, ".app-switch:disabled")).toMatch(/cursor: not-allowed;\s*opacity: 0\.55;/);
+  expect(rule(css, ".app-btn:disabled,\n.app-btn[aria-disabled=\"true\"]")).toMatch(/cursor: not-allowed;\s*opacity: 0\.55;/);
 });
 
 test("Segmented is a radio group named by its label, its chosen option taking that option's tone", () => {
@@ -187,6 +195,43 @@ test("a field has no margin of its own, and a Form or a Confirm spaces the field
     </Form>
   ));
   expect(root.querySelector("form.app-form > .app-field")).not.toBeNull();
+});
+
+test("labelHidden keeps each control's label, still found by field(), out of sight and out of the flow, its hint still shown", () => {
+  const root = mount(() => (
+    <>
+      <Field label="Name" labelHidden hint="As shown" />
+      <Select label="Role" labelHidden hint="Who it is">
+        <option>operator</option>
+      </Select>
+      <TextArea label="Key" labelHidden hint="PEM" />
+    </>
+  ));
+  for (const [label, tag] of [["Name", "INPUT"], ["Role", "SELECT"], ["Key", "TEXTAREA"]] as const) {
+    const control = field(label);
+    expect(control.tagName).toBe(tag);
+    const own = document.querySelector(`label[for="${control.id}"]`)!;
+    expect(own.className).toBe("app-field__label app-visually-hidden");
+    expect(document.getElementById(control.getAttribute("aria-describedby")!)!.className).toBe("app-field__note");
+  }
+  expect(root.querySelectorAll(".app-field__note")).toHaveLength(3);
+  expect(mount(() => <Field label="Shown" />).querySelector("label")!.className).toBe("app-field__label");
+
+  const css = read("kit.css");
+  expect(rule(css, ".app-visually-hidden")).toMatch(/position: absolute;[^}]*margin: -1px;/);
+  expect(css.indexOf("\n.app-visually-hidden {")).toBeGreaterThan(css.indexOf("\n.app-field__label {"));
+});
+
+test("hint and error take a string that may be undefined", () => {
+  const maybe = (): string | undefined => undefined;
+  const root = mount(() => (
+    <>
+      <Field label="Name" hint={maybe()} error={maybe()} />
+      <Select label="Role" hint={maybe()} error={maybe()} />
+      <TextArea label="Key" hint={maybe()} error={maybe()} />
+    </>
+  ));
+  expect(root.querySelector(".app-field__note")).toBeNull();
 });
 
 test("NothingYet shows its label under a picture a screen reader skips, and a note only when given one", () => {
@@ -419,6 +464,28 @@ test("buttons and fields take their padding and font size from the density token
   const rem = (value: string) => Number(value.replace(/r?em$/, "")) * 16;
   const height = rem(token("control-text")!) * Number(token("control-line-height")) + 2 * rem(token("control-pad-y")!) + 2;
   expect(height).toBeCloseTo(37.2);
+});
+
+test("a compact button or icon button is 28px tall at the default text size, by its own padding, the icon button still square", () => {
+  const root = mount(() => (
+    <>
+      <Button size="compact" pending>Save</Button>
+      <IconButton size="compact" label="Close">
+        <svg />
+      </IconButton>
+    </>
+  ));
+  const [save, close] = root.querySelectorAll("button");
+  expect(save!.className).toBe("app-btn app-btn--compact");
+  expect(save!.disabled).toBe(true);
+  expect(close!.className).toBe("app-btn app-btn--plain app-btn--compact app-btn--icon");
+  expect(mount(() => <Button>Save</Button>).querySelector("button")!.className).toBe("app-btn");
+
+  const padY = rule(read("kit.css"), ".app-btn--compact").match(/--app-control-pad-y: ([\d.]+)rem;/)![1]!;
+  const theme = read("theme.css");
+  const lineHeight = Number(theme.match(/\n  --app-control-line-height: ([^;]+);/)![1]);
+  expect(16 * lineHeight + 2 * 16 * Number(padY) + 2).toBeCloseTo(28);
+  expect(rule(read("kit.css"), ".app-btn--icon svg")).toMatch(/block-size: 1\.2em;/);
 });
 
 test("a disabled primary button's text reads its own token, the accent's contrast by default", () => {

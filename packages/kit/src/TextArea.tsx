@@ -6,16 +6,18 @@ export interface TextAreaProps extends JSX.TextareaHTMLAttributes<HTMLTextAreaEl
   label: string;
   /** Written words in the body font; by default it is monospace and tall, for text pasted rather than typed. */
   variant?: "prose";
-  hint?: string;
+  /** Kept for a screen reader and `field()`, and not drawn: for a control under a column heading. */
+  labelHidden?: boolean;
+  hint?: string | undefined;
   /** Shown instead of the hint. */
-  error?: string;
+  error?: string | undefined;
   /** Called with the value on every `input`, after the caller's own `onInput`. */
   onValue?: (value: string) => void;
 }
 
 /** `Field` for text pasted rather than typed, a certificate or a key, or with `variant="prose"` for written words. */
 export function TextArea(props: TextAreaProps) {
-  const [own, rest] = splitProps(props, ["label", "variant", "hint", "error", "class", "onValue"]);
+  const [own, rest] = splitProps(props, ["label", "labelHidden", "variant", "hint", "error", "class", "onValue"]);
 
   const id = createUniqueId();
   const noteId = `${id}-note`;
@@ -23,7 +25,7 @@ export function TextArea(props: TextAreaProps) {
 
   return (
     <div class={cx("app-field", own.class)} onInput={(e) => own.onValue?.((e.target as HTMLTextAreaElement).value)}>
-      <label class="app-field__label" for={id}>
+      <label class={cx("app-field__label", own.labelHidden && "app-visually-hidden")} for={id}>
         {own.label}
       </label>
       <textarea

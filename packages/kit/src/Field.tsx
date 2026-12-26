@@ -4,15 +4,17 @@ import { cx } from "@wired-square/kit/core";
 
 export interface FieldProps extends JSX.InputHTMLAttributes<HTMLInputElement> {
   label: string;
-  hint?: string;
+  /** Kept for a screen reader and `field()`, and not drawn: for a control under a column heading. */
+  labelHidden?: boolean;
+  hint?: string | undefined;
   /** Shown instead of the hint. */
-  error?: string;
+  error?: string | undefined;
   /** Called with the value on every `input`, after the caller's own `onInput`. */
   onValue?: (value: string) => void;
 }
 
 export function Field(props: FieldProps) {
-  const [own, rest] = splitProps(props, ["label", "hint", "error", "class", "onValue"]);
+  const [own, rest] = splitProps(props, ["label", "labelHidden", "hint", "error", "class", "onValue"]);
 
   const id = createUniqueId();
   const noteId = `${id}-note`;
@@ -43,7 +45,7 @@ export function Field(props: FieldProps) {
         setCapsLock(false);
       }}
     >
-      <label class="app-field__label" for={id}>
+      <label class={cx("app-field__label", own.labelHidden && "app-visually-hidden")} for={id}>
         {own.label}
       </label>
       <input

@@ -357,6 +357,11 @@
   padding: var(--app-control-pad-y);
 }
 
+/* (28px - 2px of border - the 19.2px line) / 2, as the token, so an icon button's padding follows and it stays square. */
+.app-btn--compact {
+  --app-control-pad-y: 0.2125rem;
+}
+
 .app-btn--icon svg {
   inline-size: 1.2em;
   block-size: 1.2em;
@@ -918,6 +923,11 @@ select.app-field__input {
 .app-switch:checked::before {
   background: var(--app-accent-contrast);
   translate: 1rem 0;
+}
+
+.app-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .app-switch:focus-visible {
