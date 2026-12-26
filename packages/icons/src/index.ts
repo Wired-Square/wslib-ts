@@ -54,6 +54,7 @@ export const ICON_NAMES = [
   "scheme-system",
   "seal",
   "server",
+  "solenoid",
   "speaker",
   "speech-bubble",
   "sun",

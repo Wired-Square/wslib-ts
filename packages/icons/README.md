@@ -33,8 +33,8 @@ A glyph's name is its file's, in kebab-case: `alert`, `arrow-down`, `arrow-down-
 `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clear`, `cloud`, `copy`,
 `dashed-circle`, `database`, `envelope`, `envelope-key`, `exit`, `eye`, `eye-struck`, `fan`, `film`, `gauge`,
 `handset`, `info`, `inverted`, `landscape`, `ledger`, `lock`, `menu`, `minus`, `moon`, `more`, `morse`, `overcast`,
-`page`, `paperclip`, `pencil`, `plus`, `portico`, `pump`, `safe`, `scheme-system`, `seal`, `server`, `speaker`,
-`speech-bubble`, `sun`, `switchboard`, `timer`, `trash`, `tunnel`, `unlock`, `x` and `x-circle`.
+`page`, `paperclip`, `pencil`, `plus`, `portico`, `pump`, `safe`, `scheme-system`, `seal`, `server`, `solenoid`,
+`speaker`, `speech-bubble`, `sun`, `switchboard`, `timer`, `trash`, `tunnel`, `unlock`, `x` and `x-circle`.
 
 ## Without a bundler
 

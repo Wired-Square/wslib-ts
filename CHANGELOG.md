@@ -748,6 +748,11 @@ and no peers.
 
 ## `@wired-square/icons`
 
+### 0.2.4
+
+- `solenoid`, a fifth kind of switched load beside `bulb`, `fan`, `pump` and `switchboard`: a wound coil with its
+  plunger out one end.
+
 ### 0.2.3
 
 - `bulb`, `fan`, `pump` and `switchboard`, for kinds of switched load: a globe on its base, three swept blades about a

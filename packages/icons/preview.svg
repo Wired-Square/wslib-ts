@@ -242,46 +242,50 @@
       <path d="M15 8.25h.01M17.5 8.25h.01M15 15.75h.01M17.5 15.75h.01"/>
     </svg>
     <svg x="512" y="574" width="32" height="32" viewBox="0 0 24 24">
+      <rect x="3" y="6.5" width="12" height="11" rx="1.5"/>
+      <path d="M6 17.5L8 6.5M10 17.5L12 6.5M15 12h6M21 9v6"/>
+    </svg>
+    <svg x="608" y="574" width="32" height="32" viewBox="0 0 24 24">
       <path d="M4 9.5h3L11 6v12l-4-3.5H4z"/>
       <path d="M14.5 9.5a3.5 3.5 0 0 1 0 5M17 6.5a7.5 7.5 0 0 1 0 11"/>
     </svg>
-    <svg x="608" y="574" width="32" height="32" viewBox="0 0 24 24">
+    <svg x="32" y="654" width="32" height="32" viewBox="0 0 24 24">
       <path d="M3 4h18v13H10l-5 4v-4H3z"/>
       <path d="M7.5 8.5h9M7.5 12.5h5"/>
     </svg>
-    <svg x="32" y="654" width="32" height="32" viewBox="0 0 24 24">
+    <svg x="128" y="654" width="32" height="32" viewBox="0 0 24 24">
       <circle style="stroke: var(--icon-sun, currentColor)" cx="12" cy="12" r="4.25"/>
       <path style="stroke: var(--icon-sun, currentColor)" d="M12 3v3.25M12 17.75V21M3 12h3.25M17.75 12H21M5.64 5.64l2.3 2.3M16.06 16.06l2.3 2.3M18.36 5.64l-2.3 2.3M7.94 16.06l-2.3 2.3"/>
     </svg>
-    <svg x="128" y="654" width="32" height="32" viewBox="0 0 24 24">
+    <svg x="224" y="654" width="32" height="32" viewBox="0 0 24 24">
       <rect x="4" y="3" width="16" height="18" rx="1.5"/>
       <path d="M4 15h16M8 7.5v3.5M12 7.5v3.5M16 7.5v3.5"/>
     </svg>
-    <svg x="224" y="654" width="32" height="32" viewBox="0 0 24 24">
+    <svg x="320" y="654" width="32" height="32" viewBox="0 0 24 24">
       <circle cx="12" cy="13.5" r="7.5"/>
       <path d="M10 2.5h4M12 2.5V6M12 13.5V10M18.5 6.5l-1.3 1.3"/>
     </svg>
-    <svg x="320" y="654" width="32" height="32" viewBox="0 0 24 24">
+    <svg x="416" y="654" width="32" height="32" viewBox="0 0 24 24">
       <path d="M4 6.5h16"/>
       <path d="M9.5 6.5v-2h5v2"/>
       <path d="M6 6.5 7 20h10l1-13.5"/>
       <path d="M10 10.5v6M14 10.5v6"/>
     </svg>
-    <svg x="416" y="654" width="32" height="32" viewBox="0 0 24 24">
+    <svg x="512" y="654" width="32" height="32" viewBox="0 0 24 24">
       <path d="M3.5 20v-8a8.5 8.5 0 0 1 17 0v8"/>
       <path d="M8.5 20v-7a3.5 3.5 0 0 1 7 0v7"/>
       <path d="M2.5 20h19"/>
     </svg>
-    <svg x="512" y="654" width="32" height="32" viewBox="0 0 24 24">
+    <svg x="608" y="654" width="32" height="32" viewBox="0 0 24 24">
       <path d="M5.5 11h13v4a6.5 6.5 0 0 1-13 0z"/>
       <path d="M8.5 11V6.5a3.5 3.5 0 0 1 6.8-1.2"/>
       <path d="M12 14.75v2"/>
     </svg>
-    <svg x="608" y="654" width="32" height="32" viewBox="0 0 24 24">
+    <svg x="32" y="734" width="32" height="32" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="9"/>
       <path d="M9 9l6 6M15 9l-6 6"/>
     </svg>
-    <svg x="32" y="734" width="32" height="32" viewBox="0 0 24 24">
+    <svg x="128" y="734" width="32" height="32" viewBox="0 0 24 24">
       <path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>
     </svg>
   </g>
@@ -340,15 +344,16 @@
     <text x="240" y="626">scheme-system</text>
     <text x="336" y="626">seal</text>
     <text x="432" y="626">server</text>
-    <text x="528" y="626">speaker</text>
-    <text x="624" y="626">speech-bubble</text>
-    <text x="48" y="706">sun</text>
-    <text x="144" y="706">switchboard</text>
-    <text x="240" y="706">timer</text>
-    <text x="336" y="706">trash</text>
-    <text x="432" y="706">tunnel</text>
-    <text x="528" y="706">unlock</text>
-    <text x="624" y="706">x-circle</text>
-    <text x="48" y="786">x</text>
+    <text x="528" y="626">solenoid</text>
+    <text x="624" y="626">speaker</text>
+    <text x="48" y="706">speech-bubble</text>
+    <text x="144" y="706">sun</text>
+    <text x="240" y="706">switchboard</text>
+    <text x="336" y="706">timer</text>
+    <text x="432" y="706">trash</text>
+    <text x="528" y="706">tunnel</text>
+    <text x="624" y="706">unlock</text>
+    <text x="48" y="786">x-circle</text>
+    <text x="144" y="786">x</text>
   </g>
 </svg>
