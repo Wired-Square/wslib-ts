@@ -1,3 +1,4 @@
+export { hexToHueSaturation, hueSaturationToHex, normaliseHex } from "./colour.js";
 export { cx } from "./cx.js";
 export { duration } from "./duration.js";
 export { ago, commaList, count, day, formatWhen, num, size, time, when } from "./format.js";

@@ -11,6 +11,9 @@ export type { BadgeProps } from "./Badge";
 export { Button, IconButton } from "./Button";
 export type { ButtonProps, ButtonTone, IconButtonProps } from "./Button";
 
+export { ColourPicker } from "./ColourPicker";
+export type { ColourBrightness, ColourPickerProps, ColourPreset } from "./ColourPicker";
+
 export { Confirm } from "./Confirm";
 export type { ConfirmProps } from "./Confirm";
 
