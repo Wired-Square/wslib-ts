@@ -92,8 +92,8 @@ export type { ShownOnceProps } from "./ShownOnce";
 export { StatusMark } from "./StatusMark";
 export type { StatusMarkProps } from "./StatusMark";
 
-export { Table, Td, Th, Tr } from "./Table";
-export type { TableProps, TdProps, ThProps, TrProps } from "./Table";
+export { Table, TableGroup, Td, Th, Tr } from "./Table";
+export type { TableGroupProps, TableProps, TdProps, ThProps, TrProps } from "./Table";
 
 export { keyedRows } from "./keyedRows";
 
