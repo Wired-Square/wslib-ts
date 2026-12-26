@@ -9,7 +9,7 @@ export interface ButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement>
   tone?: ButtonTone;
   /** Disables the button and announces why; the label stays the caller's. */
   pending?: boolean;
-  /** 28px tall at the default text size, for a table row or a toolbar. */
+  /** 28px tall at any text size, for a table row or a toolbar. */
   size?: "compact" | undefined;
 }
 
