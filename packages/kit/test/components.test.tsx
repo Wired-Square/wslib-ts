@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { createSignal } from "solid-js";
 
-import { Button, FeedStatus, Field, Form, IconButton, IconSet, Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, NothingYet, Notice, Segmented, Select, StatusMark, TabButton, Tabs, TextArea, Tick, Toggle, Views, viewOf } from "../src/index";
+import { Badge, Button, FeedStatus, Field, Form, IconButton, IconSet, Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, NothingYet, Notice, Segmented, Select, StatusMark, TabButton, Tabs, TextArea, Tick, Toggle, Views, viewOf } from "../src/index";
 import { glyphs } from "../src/glyphs";
 import { field, mount } from "../src/testing";
 import { forcedColours, read, rule, sourceFiles } from "./css";
@@ -383,6 +383,26 @@ test("a StatusMark is read as its label, draws its tone's glyph in the tone's co
   const css = read("kit.css");
   expect(rule(css, ".app-status-mark")).toMatch(/color: var\(--app-text-muted\);/);
   for (const tone of ["good", "warn", "bad"]) expect(rule(css, `.app-status-mark--${tone}`)).toMatch(`color: var(--app-${tone});`);
+});
+
+test("a Badge takes a class, and a solid one fills with its tone under inverted text, kept under forced colours", () => {
+  const root = mount(() => (
+    <>
+      <Badge tone="good" class="count">Up</Badge>
+      <Badge tone="bad" variant="solid">Down</Badge>
+      <Badge tone="neutral" variant="solid">Idle</Badge>
+    </>
+  ));
+  expect([...root.querySelectorAll("span")].map((b) => b.className)).toEqual([
+    "app-badge app-badge--good count",
+    "app-badge app-badge--bad app-badge--solid",
+    "app-badge app-badge--solid",
+  ]);
+  const css = read("kit.css");
+  expect(rule(css, ".app-badge--solid")).toMatch(/background: var\(--app-text-muted\);[^}]*color: var\(--app-text-inverted\);/);
+  for (const tone of ["good", "warn", "bad"])
+    expect(rule(css, `.app-badge--solid.app-badge--${tone}`)).toMatch(`background: var(--app-${tone});\n  border-color: var(--app-${tone});`);
+  expect(rule(forcedColours(css), ".app-badge.app-badge--solid")).toMatch(/forced-color-adjust: none;[^}]*background: CanvasText;[^}]*color: Canvas;/);
 });
 
 test("the status glyphs share one outline, a circle of radius 9, and each draws a different mark", () => {

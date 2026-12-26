@@ -1,6 +1,6 @@
 /**
- * What jsdom lacks that `Dialog`, `Menu`, `Popover` and `Pulse` stand on, with no
- * test lifecycle; nothing without a DOM.
+ * What jsdom lacks that `Dialog`, `Menu`, `Popover`, `Pulse` and `Toasts` stand
+ * on, with no test lifecycle; nothing without a DOM.
  */
 const shown = new WeakSet<HTMLElement>();
 
@@ -29,6 +29,12 @@ function shim() {
   };
   HTMLElement.prototype.hidePopover = function () {
     if (shown.has(this)) toggle(this, "closed");
+  };
+  HTMLElement.prototype.togglePopover = function (force?: boolean) {
+    const open = force ?? !shown.has(this);
+    if (open) this.showPopover();
+    else this.hidePopover();
+    return open;
   };
 
   document.addEventListener("click", (e) => {

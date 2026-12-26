@@ -7,7 +7,12 @@ import { useIcons } from "./icons";
 import { arrowTo } from "./keys";
 import { pinTo, scrollMoves } from "./Popover";
 
-const MenuClose = createContext<() => void>(() => {});
+interface MenuScope {
+  close: () => void;
+  describe: (id: string) => () => void;
+}
+
+const MenuScope = createContext<MenuScope>({ close: () => {}, describe: () => () => {} });
 
 const ITEM = "[role^=menuitem]";
 
@@ -42,6 +47,11 @@ export function Menu(props: MenuProps) {
   let trigger!: HTMLButtonElement;
   let panel!: HTMLDivElement;
   const [open, setOpen] = createSignal(false);
+  const [notices, setNotices] = createSignal<string[]>([]);
+  const describe = (notice: string) => {
+    setNotices((ids) => [...ids, notice]);
+    return () => setNotices((ids) => ids.filter((id) => id !== notice));
+  };
   const tone = () => props.tone ?? "plain";
 
   const items = () => [...panel.querySelectorAll<HTMLElement>(ITEM)];
@@ -123,6 +133,7 @@ export function Menu(props: MenuProps) {
         popover="auto"
         role="menu"
         aria-label={props["aria-label"]}
+        aria-describedby={notices().join(" ") || undefined}
         class="app-menu"
         onKeyDown={navigate}
         onBeforeToggle={(e) => {
@@ -138,9 +149,9 @@ export function Menu(props: MenuProps) {
           if (open()) place();
         }}
       >
-        <MenuClose.Provider value={dismiss}>
+        <MenuScope.Provider value={{ close: dismiss, describe }}>
           <Show when={open()}>{props.children}</Show>
-        </MenuClose.Provider>
+        </MenuScope.Provider>
       </div>
     </>
   );
@@ -163,7 +174,7 @@ interface ItemProps extends MenuItemProps {
 }
 
 function Item(props: ItemProps) {
-  const close = useContext(MenuClose);
+  const { close } = useContext(MenuScope);
   return (
     <button
       type="button"
@@ -228,5 +239,25 @@ export function MenuItemUnavailable(props: MenuItemUnavailableProps) {
       {props.children}
       <Show when={props.why}>{(why) => <> <small>— {why()}</small></>}</Show>
     </button>
+  );
+}
+
+/** A line between groups of items, passed over by the keys. */
+export function MenuSeparator() {
+  return <hr class="app-menu__separator" />;
+}
+
+export interface MenuNoticeProps {
+  children: JSX.Element;
+}
+
+/** A sentence that is not an item, such as why the items below are limited; read as the menu's description. */
+export function MenuNotice(props: MenuNoticeProps) {
+  const id = createUniqueId();
+  onCleanup(useContext(MenuScope).describe(id));
+  return (
+    <div id={id} role="none" class="app-menu__notice">
+      {props.children}
+    </div>
   );
 }

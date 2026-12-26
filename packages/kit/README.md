@@ -110,10 +110,31 @@ app writes the same classes and data attributes:
 </Grid>
 ```
 
+## Menus
+
+A `Menu` holds `MenuItem`, `MenuItemCheckbox`, `MenuItemRadio` and `MenuItemUnavailable`, which the arrows, Home and
+End move between. `MenuSeparator` draws a line between groups of items, and `MenuNotice` a sentence that is not an
+item, such as why the items below are limited. The keys pass over both, so the menu names each notice it holds in its
+`aria-describedby`, and a screen reader reads it when the menu opens.
+
+## Toasts
+
+Mount `<Toasts />` once at the app's root, inside any `IconSet`, and raise a sentence from anywhere, with no owner
+needed:
+
+```tsx
+toast.good("Saved");
+toast.bad(refusalMessage(err));
+```
+
+`good` and `neutral` leave after 5 s; `warn` and `bad` stay until dismissed. The region sits at the end of `<body>`, or
+in the dialog opened last while one is open, so a modal dialog never makes it inert. A toast raised while no `<Toasts />`
+is mounted is dropped, so a test mounts it beside the screen and finds the sentence with `text()`.
+
 ## Browsers
 
-`Menu` and `Popover` stand on the `popover` attribute, which sets the floor at WebKit 17 (Safari 17, and a WKWebView on
-the same).
+`Menu`, `Popover` and `Toasts` stand on the `popover` attribute, which sets the floor at WebKit 17 (Safari 17, and a
+WKWebView on the same).
 
 ## The three seams
 
@@ -122,6 +143,9 @@ subset in a stylesheet imported after it, with dark values under both of `theme.
 is `<html data-app-scheme>`: `applyScheme()` before `render` applies the stored choice (`storedScheme(fallback)` names
 the default), and `SchemePicker` offers the `choices` given, all three by default.
 
+A solid `Badge` draws `--app-text-inverted` on `--app-good`, `--app-warn`, `--app-bad` and `--app-text-muted`, so an
+app restyling one of those keeps it at 4.5:1 against `--app-text-inverted`.
+
 **`applyTheme(tokens, darkTokens?)`** applies token values at runtime as one adopted stylesheet, replaced on each call.
 A token set inline on `<html>`, by `documentElement.style.setProperty` say, beats that sheet, so an app that applies its
 theme that way should switch to `applyTheme`.
@@ -129,7 +153,7 @@ theme that way should switch to `applyTheme`.
 **`IconSet`** replaces the glyphs the kit draws: `schemeSystem`, `schemeLight`, `schemeDark`, `empty` (`NothingYet`),
 `more` (`Menu`'s trigger), `copy` (`CopyButton`), `clear` (`SearchInput`'s clear button and `Dialog`'s close button),
 `chevron` (after a `Menu` trigger given `chevron`), `check` (a checked `MenuItemCheckbox` or `MenuItemRadio`) and
-`good`, `warn`, `bad` and `neutral` (`StatusMark`). Each
+`good`, `warn`, `bad` and `neutral` (`StatusMark` and a toast's mark). Each
 is a `() => JSX.Element`, and a nested set merges over the outer one.
 
 ```tsx

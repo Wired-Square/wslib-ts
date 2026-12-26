@@ -19,7 +19,7 @@ export interface KitIcons {
   chevron?: () => JSX.Element;
   /** A checked `MenuItemCheckbox`'s or `MenuItemRadio`'s mark; optional, as `chevron` is. */
   check?: () => JSX.Element;
-  /** `StatusMark`'s, one per tone, on one outline so a column of them lines up; optional, as `chevron` is. */
+  /** `StatusMark`'s and a toast's, one per tone, on one outline so a column of them lines up; optional, as `chevron` is. */
   good?: () => JSX.Element;
   warn?: () => JSX.Element;
   bad?: () => JSX.Element;
