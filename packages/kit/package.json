@@ -1,6 +1,6 @@
 {
   "name": "@wired-square/kit",
-  "version": "0.4.9",
+  "version": "0.4.10",
   "description": "SolidJS components, tokens and test helpers for Wired Square's browser apps.",
   "license": "MIT",
   "repository": {
@@ -29,6 +29,10 @@
     "./testing/setup": {
       "solid": "./src/testing/setup.ts",
       "default": "./src/testing/setup.ts"
+    },
+    "./testing/polyfills": {
+      "solid": "./src/testing/polyfills.ts",
+      "default": "./src/testing/polyfills.ts"
     },
     "./theme.css": "./src/theme.css",
     "./kit.css": "./src/kit.css"

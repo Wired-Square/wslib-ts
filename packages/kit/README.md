@@ -29,12 +29,13 @@ peer. `npm ci` and npm 11 are unaffected.
 | `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, and the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex` |
 | `./testing` | `mount`, `unmountAll`, `button`, `field`, `type` and `text`, as TSX |
 | `./testing/setup` | A vitest `setupFiles` entry for jsdom, as TSX |
+| `./testing/polyfills` | What jsdom lacks that the components stand on, with no `afterEach`, as TSX |
 | `./theme.css` | The `--app-*` tokens |
 | `./kit.css` | The components' styles, in the cascade layer `kit` |
 
-`.`, `./testing` and `./testing/setup` ship TSX source behind a `solid` export condition. `vite-plugin-solid` finds
-it, compiles it with the app and keeps it out of vite's pre-bundler, so the app's vite config needs nothing beyond the
-plugin:
+`.`, `./testing`, `./testing/setup` and `./testing/polyfills` ship TSX source behind a `solid` export condition.
+`vite-plugin-solid` finds it, compiles it with the app and keeps it out of vite's pre-bundler, so the app's vite config
+needs nothing beyond the plugin:
 
 ```ts
 import { defineConfig } from "vite";
@@ -128,6 +129,11 @@ button("Save").click();
 
 A helper that puts its own provider around a caller's `wrap` passes it as `around`, and `mount` still returns what
 `wrap` yields.
+
+The setup does nothing in a test file without a DOM, so it is safe as a global entry in a suite that mixes the node
+and jsdom environments. After each test it unmounts everything and restores every mock, a spy made at module scope
+included. An app that keeps such spies names `@wired-square/kit/testing/polyfills` in `setupFiles` instead, and writes
+its own `afterEach(unmountAll)`.
 
 ## Peers
 

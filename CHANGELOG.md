@@ -2,6 +2,12 @@
 
 ## `@wired-square/kit`
 
+### 0.4.10
+
+- `./testing/polyfills`: the jsdom shims alone, with no `fetch` stub and no `afterEach`, for a suite that keeps spies
+  made at module scope. `./testing/setup` imports it, and neither does anything in a test file without a DOM, so the
+  setup is safe as a global entry in a suite that mixes the node and jsdom environments.
+
 ### 0.4.9
 
 - `./core` has the colour maths: `hexToHueSaturation` reads a whole six-digit hex, with or without its `#`, as an HSV
