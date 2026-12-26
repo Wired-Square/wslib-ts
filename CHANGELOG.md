@@ -2,6 +2,11 @@
 
 ## `@wired-square/kit`
 
+### 0.4.16
+
+- A compact `Button` or `IconButton` is 28px tall at any `--app-control-text`, its padding worked out from the line,
+  where it was 28px only at 16px text; a compact `Button` is at any `--app-control-line-height` too.
+
 ### 0.4.15
 
 - `MenuItem` takes a `why`, shown under the label while the item is `disabled`. The item stays the same button as

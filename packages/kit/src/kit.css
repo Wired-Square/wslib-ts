@@ -357,9 +357,9 @@
   padding: var(--app-control-pad-y);
 }
 
-/* (28px - 2px of border - the 19.2px line) / 2, as the token, so an icon button's padding follows and it stays square. */
+/* 1.75rem tall at any control text size, as the token, so an icon button's padding follows and it stays square. */
 .app-btn--compact {
-  --app-control-pad-y: 0.2125rem;
+  --app-control-pad-y: max(0px, (1.75rem - 2px - 1em * var(--app-control-line-height)) / 2);
 }
 
 .app-btn--icon svg {

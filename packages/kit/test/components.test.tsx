@@ -549,7 +549,19 @@ test("buttons and fields take their padding and font size from the density token
   expect(height).toBeCloseTo(37.2);
 });
 
-test("a compact button or icon button is 28px tall at the default text size, by its own padding, the icon button still square", () => {
+function compactPadPx(fontPx: number, lineHeight: number): number {
+  const value = rule(read("kit.css"), ".app-btn--compact").match(/--app-control-pad-y: ([^;]+);/)![1]!;
+  const arithmetic = value
+    .replace(/var\(--app-control-line-height\)/g, String(lineHeight))
+    .replace(/([\d.]+)rem/g, (_, n) => String(Number(n) * 16))
+    .replace(/([\d.]+)em/g, (_, n) => String(Number(n) * fontPx))
+    .replace(/([\d.]+)px/g, "$1")
+    .replace(/max\(/g, "Math.max(");
+  expect(arithmetic.replace(/Math\.max/g, "")).toMatch(/^[\d.\s()+\-*/,]+$/);
+  return Function(`return ${arithmetic}`)() as number;
+}
+
+test("a compact button is 28px tall at any control text size and line height, the icon button square", () => {
   const root = mount(() => (
     <>
       <Button size="compact" pending>Save</Button>
@@ -564,11 +576,18 @@ test("a compact button or icon button is 28px tall at the default text size, by 
   expect(close!.className).toBe("app-btn app-btn--plain app-btn--compact app-btn--icon");
   expect(mount(() => <Button>Save</Button>).querySelector("button")!.className).toBe("app-btn");
 
-  const padY = rule(read("kit.css"), ".app-btn--compact").match(/--app-control-pad-y: ([\d.]+)rem;/)![1]!;
-  const theme = read("theme.css");
-  const lineHeight = Number(theme.match(/\n  --app-control-line-height: ([^;]+);/)![1]);
-  expect(16 * lineHeight + 2 * 16 * Number(padY) + 2).toBeCloseTo(28);
-  expect(rule(read("kit.css"), ".app-btn--icon svg")).toMatch(/block-size: 1\.2em;/);
+  const css = read("kit.css");
+  const border = 2 * Number(rule(css, ".app-btn").match(/\n  border: (\d+)px /)![1]);
+  const defaultLineHeight = Number(read("theme.css").match(/\n  --app-control-line-height: ([^;]+);/)![1]);
+  const glyphEm = Number(rule(css, ".app-btn--icon svg").match(/block-size: ([\d.]+)em;/)![1]);
+  expect(rule(css, ".app-btn--icon")).toMatch(/padding: var\(--app-control-pad-y\);/);
+  for (const fontPx of [14, 16]) {
+    for (const lineHeight of [defaultLineHeight, 1.5]) {
+      expect(fontPx * lineHeight + 2 * compactPadPx(fontPx, lineHeight) + border).toBeCloseTo(28);
+    }
+    expect(fontPx * glyphEm + 2 * compactPadPx(fontPx, defaultLineHeight) + border).toBeCloseTo(28);
+  }
+  expect(compactPadPx(20, 1.5)).toBe(0);
 });
 
 test("a disabled primary button's text reads its own token, the accent's contrast by default", () => {
