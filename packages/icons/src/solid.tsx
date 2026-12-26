@@ -61,6 +61,13 @@ export const bang = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const bulb = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M9 16.5v-1.2A6.5 6.5 0 1 1 15 15.3v1.2z"/>
+    <path d="M9.5 19.5h5M11 21.5h2"/>
+  </Glyph>
+);
+
 export const bust = (props: IconProps = {}) => (
   <Glyph {...props}>
     <circle cx="12" cy="7" r="3.5"/>
@@ -220,6 +227,13 @@ export const eye = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const fan = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M10.6 9.58C8.5 5.94 10.44 3.14 15.08 3.54C14.96 5.66 13.54 7.77 13.4 9.58zM14.8 12C19 12 20.46 15.08 17.79 18.89C16.02 17.73 14.89 15.45 13.4 14.42zM10.6 14.42C8.5 18.06 5.11 17.79 3.14 13.56C5.03 12.61 7.57 12.78 9.2 12z"/>
+    <circle cx="12" cy="12" r="1.5"/>
+  </Glyph>
+);
+
 export const film = (props: IconProps = {}) => (
   <Glyph {...props}>
     <rect x="3" y="5" width="18" height="14" rx="2"/>
@@ -358,6 +372,13 @@ export const portico = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const pump = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M15.48 10A6.5 6.5 0 1 1 10 7H20.5V10z"/>
+    <circle cx="10" cy="13.5" r="1.75"/>
+  </Glyph>
+);
+
 export const safe = (props: IconProps = {}) => (
   <Glyph {...props}>
     <rect x="3" y="3.5" width="18" height="15.5" rx="2"/>
@@ -409,6 +430,13 @@ export const sun = (props: IconProps = {}) => (
   <Glyph {...props}>
     <circle class="ws-icon-sun" cx="12" cy="12" r="4.25"/>
     <path class="ws-icon-sun" d="M12 3v3.25M12 17.75V21M3 12h3.25M17.75 12H21M5.64 5.64l2.3 2.3M16.06 16.06l2.3 2.3M18.36 5.64l-2.3 2.3M7.94 16.06l-2.3 2.3"/>
+  </Glyph>
+);
+
+export const switchboard = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <rect x="4" y="3" width="16" height="18" rx="1.5"/>
+    <path d="M4 15h16M8 7.5v3.5M12 7.5v3.5M16 7.5v3.5"/>
   </Glyph>
 );
 

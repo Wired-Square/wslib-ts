@@ -29,12 +29,12 @@ npm install @wired-square/icons
 | `./glyphs/<name>.svg` | Each glyph alone |
 
 A glyph's name is its file's, in kebab-case: `alert`, `arrow-down`, `arrow-down-circle`, `arrow-left`, `arrow-right`,
-`arrow-up`, `bang`, `bust`, `calendar`, `certificate`, `certificate-pen`, `certificate-struck`, `check`, `check-circle`,
-`chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clear`, `cloud`, `copy`, `dashed-circle`, `database`,
-`envelope`, `envelope-key`, `exit`, `eye`, `eye-struck`, `film`, `gauge`, `handset`, `info`, `inverted`, `landscape`,
-`ledger`, `lock`, `menu`, `minus`, `moon`, `more`, `morse`, `overcast`, `page`, `paperclip`, `pencil`, `plus`,
-`portico`, `safe`, `scheme-system`, `seal`, `server`, `speaker`, `speech-bubble`, `sun`, `timer`, `trash`, `tunnel`,
-`unlock`, `x` and `x-circle`.
+`arrow-up`, `bang`, `bulb`, `bust`, `calendar`, `certificate`, `certificate-pen`, `certificate-struck`, `check`,
+`check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clear`, `cloud`, `copy`,
+`dashed-circle`, `database`, `envelope`, `envelope-key`, `exit`, `eye`, `eye-struck`, `fan`, `film`, `gauge`,
+`handset`, `info`, `inverted`, `landscape`, `ledger`, `lock`, `menu`, `minus`, `moon`, `more`, `morse`, `overcast`,
+`page`, `paperclip`, `pencil`, `plus`, `portico`, `pump`, `safe`, `scheme-system`, `seal`, `server`, `speaker`,
+`speech-bubble`, `sun`, `switchboard`, `timer`, `trash`, `tunnel`, `unlock`, `x` and `x-circle`.
 
 ## Without a bundler
 

@@ -748,6 +748,12 @@ and no peers.
 
 ## `@wired-square/icons`
 
+### 0.2.3
+
+- `bulb`, `fan`, `pump` and `switchboard`, for kinds of switched load: a globe on its base, three swept blades about a
+  hub, a centrifugal casing with its outlet, and a board with a row of breakers. They are drawn as a set, told apart
+  down one column at text size.
+
 ### 0.2.2
 
 - `menu`: three lines, for opening a navigation; `minus`, `plus`'s partner on the same line.
