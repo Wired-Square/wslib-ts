@@ -1243,6 +1243,38 @@ select.app-field__input {
   color: var(--app-bad);
 }
 
+/* `--app-text-inverted` on each fill clears 4.5:1 in both schemes; `--app-neutral` would not. */
+.app-badge--solid {
+  background: var(--app-text-muted);
+  border-color: var(--app-text-muted);
+  color: var(--app-text-inverted);
+}
+
+.app-badge--solid.app-badge--good {
+  background: var(--app-good);
+  border-color: var(--app-good);
+}
+
+.app-badge--solid.app-badge--warn {
+  background: var(--app-warn);
+  border-color: var(--app-warn);
+}
+
+.app-badge--solid.app-badge--bad {
+  background: var(--app-bad);
+  border-color: var(--app-bad);
+}
+
+/* Doubled, to outrank the toned fills above. */
+@media (forced-colors: active) {
+  .app-badge.app-badge--solid {
+    forced-color-adjust: none;
+    background: CanvasText;
+    border-color: CanvasText;
+    color: Canvas;
+  }
+}
+
 .app-badges {
   display: inline-flex;
   flex-wrap: wrap;

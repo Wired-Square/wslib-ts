@@ -136,6 +136,9 @@ subset in a stylesheet imported after it, with dark values under both of `theme.
 is `<html data-app-scheme>`: `applyScheme()` before `render` applies the stored choice (`storedScheme(fallback)` names
 the default), and `SchemePicker` offers the `choices` given, all three by default.
 
+A solid `Badge` draws `--app-text-inverted` on `--app-good`, `--app-warn`, `--app-bad` and `--app-text-muted`, so an
+app restyling one of those keeps it at 4.5:1 against `--app-text-inverted`.
+
 **`applyTheme(tokens, darkTokens?)`** applies token values at runtime as one adopted stylesheet, replaced on each call.
 A token set inline on `<html>`, by `documentElement.style.setProperty` say, beats that sheet, so an app that applies its
 theme that way should switch to `applyTheme`.

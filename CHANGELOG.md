@@ -12,6 +12,8 @@
   topmost, inside one `role="status"` region that stays rendered. While a dialog is open the region moves into the one
   opened last, since a modal dialog makes everything outside it inert, and back to the end of `<body>` when it closes.
   `./testing/polyfills` adds `togglePopover`.
+- `Badge` takes `class`, and `variant="solid"`: filled with its tone, or `--app-text-muted` for `neutral`, under
+  `--app-text-inverted`, and drawn in `CanvasText` under forced colours.
 
 ### 0.4.12
 
