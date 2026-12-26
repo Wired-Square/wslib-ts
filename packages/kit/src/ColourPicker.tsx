@@ -164,6 +164,7 @@ function Panel(props: { picker: ColourPickerProps; shown: Accessor<string> }) {
         value={text()}
         spellcheck={false}
         autocomplete="off"
+        onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
         onValue={(typed) => {
           setText(typed);
           const hex = normaliseHex(typed);
