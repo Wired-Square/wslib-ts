@@ -6,6 +6,169 @@
 
 @layer kit {
 
+/* --- primitives --------------------------------------------------------- */
+
+.app-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-row {
+  display: flex;
+  align-items: center;
+}
+
+.app-row--inline {
+  display: inline-flex;
+}
+
+.app-row--wrap {
+  flex-wrap: wrap;
+}
+
+.app-row[data-align="start"] {
+  align-items: flex-start;
+}
+
+.app-row[data-align="end"] {
+  align-items: flex-end;
+}
+
+.app-row[data-align="baseline"] {
+  align-items: baseline;
+}
+
+.app-row[data-align="stretch"] {
+  align-items: stretch;
+}
+
+.app-row[data-justify="centre"] {
+  justify-content: center;
+}
+
+.app-row[data-justify="end"] {
+  justify-content: flex-end;
+}
+
+.app-row[data-justify="between"] {
+  justify-content: space-between;
+}
+
+.app-grid {
+  display: grid;
+}
+
+/* auto-fill, with each column wider than 1/(n + 1) of the row, so at most n fit. */
+.app-grid[data-columns="2"] {
+  grid-template-columns: repeat(auto-fill, minmax(max(min(var(--app-grid-column-min), 100%), calc(100% / 3 + 1px)), 1fr));
+}
+
+.app-grid[data-columns="3"] {
+  grid-template-columns: repeat(auto-fill, minmax(max(min(var(--app-grid-column-min), 100%), calc(100% / 4 + 1px)), 1fr));
+}
+
+.app-grid[data-columns="4"] {
+  grid-template-columns: repeat(auto-fill, minmax(max(min(var(--app-grid-column-min), 100%), calc(100% / 5 + 1px)), 1fr));
+}
+
+.app-grid__span {
+  grid-column: 1 / -1;
+}
+
+:is(.app-stack, .app-row, .app-grid)[data-gap="xs"] {
+  gap: var(--app-space-xs);
+}
+
+:is(.app-stack, .app-row, .app-grid)[data-gap="sm"] {
+  gap: var(--app-space-sm);
+}
+
+:is(.app-stack, .app-row, .app-grid)[data-gap="md"] {
+  gap: var(--app-space-md);
+}
+
+:is(.app-stack, .app-row, .app-grid)[data-gap="lg"] {
+  gap: var(--app-space-lg);
+}
+
+:is(.app-stack, .app-row, .app-grid)[data-gap="xl"] {
+  gap: var(--app-space-xl);
+}
+
+.app-text {
+  margin: 0;
+}
+
+.app-text[data-size="xs"] {
+  font-size: var(--app-font-size-xs);
+  line-height: var(--app-line-height-xs);
+}
+
+.app-text[data-size="sm"] {
+  font-size: var(--app-font-size-sm);
+  line-height: var(--app-line-height-sm);
+}
+
+.app-text[data-size="md"] {
+  font-size: var(--app-font-size-md);
+  line-height: var(--app-line-height-md);
+}
+
+.app-text[data-size="lg"] {
+  font-size: var(--app-font-size-lg);
+  line-height: var(--app-line-height-lg);
+}
+
+.app-text[data-size="xl"] {
+  font-size: var(--app-font-size-xl);
+  line-height: var(--app-line-height-xl);
+}
+
+.app-text[data-tone="muted"] {
+  color: var(--app-text-muted);
+}
+
+.app-text[data-tone="subtle"] {
+  color: var(--app-text-subtle);
+}
+
+.app-text[data-tone="accent"] {
+  color: var(--app-accent);
+}
+
+.app-text[data-tone="good"] {
+  color: var(--app-good);
+}
+
+.app-text[data-tone="warn"] {
+  color: var(--app-warn);
+}
+
+.app-text[data-tone="bad"] {
+  color: var(--app-bad);
+}
+
+.app-text[data-weight="medium"] {
+  font-weight: 500;
+}
+
+.app-text--mono {
+  font-family: var(--app-font-mono);
+}
+
+.app-text--caps {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+.app-text--truncate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* --- layout ------------------------------------------------------------- */
 
 .app-section {

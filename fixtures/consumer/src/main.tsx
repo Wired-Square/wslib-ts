@@ -1,7 +1,7 @@
 import "@wired-square/kit/theme.css";
 import "@wired-square/kit/kit.css";
 
-import { Button, Notice, Refusal as KitRefusal, SchemePicker, ScreenBoundary, Section, applyScheme } from "@wired-square/kit";
+import { Button, Notice, Refusal as KitRefusal, Row, SchemePicker, ScreenBoundary, Section, Stack, Text, applyScheme } from "@wired-square/kit";
 import { Refusal, refusalMessage } from "@wired-square/kit/core";
 import { check } from "@wired-square/icons/solid";
 import { createSignal } from "solid-js";
@@ -18,15 +18,22 @@ function App() {
   const [presses, setPresses] = createSignal(0);
   return (
     <Section title="Kit consumer" actions={<SchemePicker />}>
-      <Notice tone="good">{presses() > 0 && `Pressed ${presses()} times`}</Notice>
-      <Button tone="primary" onClick={() => setPresses((n) => n + 1)}>
-        {check({ class: "fixture-check" })}
-        Press
-      </Button>
-      <ScreenBoundary pathname={() => "/"}>
-        <Refused />
-      </ScreenBoundary>
-      <Notice tone="warn">{refusalMessage(new KitRefusal("Recognised by core"))}</Notice>
+      <Stack gap="md">
+        <Notice tone="good">{presses() > 0 && `Pressed ${presses()} times`}</Notice>
+        <Row gap="sm">
+          <Button tone="primary" onClick={() => setPresses((n) => n + 1)}>
+            {check({ class: "fixture-check" })}
+            Press
+          </Button>
+          <Text size="sm" tone="muted" numeric>
+            {presses()}
+          </Text>
+        </Row>
+        <ScreenBoundary pathname={() => "/"}>
+          <Refused />
+        </ScreenBoundary>
+        <Notice tone="warn">{refusalMessage(new KitRefusal("Recognised by core"))}</Notice>
+      </Stack>
     </Section>
   );
 }

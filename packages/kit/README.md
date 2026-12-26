@@ -87,6 +87,29 @@ parent take the space instead: `flex: 1; min-width: 0`.
 wheel picks hue and saturation at full value, and a brightness, if given, stays a separate number; the maths is in
 `./core`.
 
+## Layout and text
+
+`Stack`, `Row`, `Grid` and `Text` lay a screen out from the space and type scales, so an app writes no flex, gap or
+font-size of its own. Each takes `as` for its element and passes `class` and other attributes through. A non-Solid
+app writes the same classes and data attributes:
+
+| Component | Class | Data attributes and modifiers |
+|---|---|---|
+| `Stack` | `app-stack` | `data-gap`: `xs` to `xl`, `--app-space-xs` to `-xl` |
+| `Row` | `app-row`, centred | `data-gap`, `data-align` (`start`, `end`, `baseline`, `stretch`), `data-justify` (`centre`, `end`, `between`), `app-row--wrap`, `app-row--inline` |
+| `Grid` | `app-grid` | `data-gap`, `data-columns` (`2` to `4`, the most; each column is at least `--app-grid-column-min`, so a narrow container gets fewer, with no media query) |
+| `GridSpan` | `app-grid__span` | A grid child across the whole row |
+| `Text` | `app-text` | `data-size` (`xs` to `xl`, `--app-font-size-*` with `--app-line-height-*`), `data-tone` (`muted`, `subtle`, `accent`, `good`, `warn`, `bad`), `data-weight="medium"`, `app-text--mono`, `app-text--caps`, `app-text--truncate`, `numeric` |
+
+```tsx
+<Grid columns={2} gap="lg">
+  <Field label="Name" />
+  <GridSpan>
+    <Text size="sm" tone="muted">Shown beside its name.</Text>
+  </GridSpan>
+</Grid>
+```
+
 ## Browsers
 
 `Menu` and `Popover` stand on the `popover` attribute, which sets the floor at WebKit 17 (Safari 17, and a WKWebView on

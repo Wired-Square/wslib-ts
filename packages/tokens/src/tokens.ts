@@ -17,6 +17,7 @@ export const groups = [
     tokens: {
       "--app-text": { light: "#1a1f24", dark: "#e4e7ea" },
       "--app-text-muted": { light: "#5b666f", dark: "#9aa4ad" },
+      "--app-text-subtle": { light: "#68727b", dark: "#808a93" },
       "--app-text-inverted": { light: "#ffffff", dark: "#14171a" },
     },
   },
@@ -65,6 +66,36 @@ export const groups = [
     tokens: {
       "--app-font": { light: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },
       "--app-font-mono": { light: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace' },
+    },
+  },
+  {
+    note: "The type scale `Text` sizes from, each step with its line height.",
+    tokens: {
+      "--app-font-size-xs": { light: "0.6875rem" },
+      "--app-line-height-xs": { light: "1rem" },
+      "--app-font-size-sm": { light: "0.75rem" },
+      "--app-line-height-sm": { light: "1rem" },
+      "--app-font-size-md": { light: "0.8125rem" },
+      "--app-line-height-md": { light: "1.15rem" },
+      "--app-font-size-lg": { light: "0.875rem" },
+      "--app-line-height-lg": { light: "1.35rem" },
+      "--app-font-size-xl": { light: "0.9375rem" },
+      "--app-line-height-xl": { light: "1.375rem" },
+    },
+  },
+  {
+    heading: "space",
+    note: "The gaps `Stack`, `Row` and `Grid` take.",
+    tokens: {
+      "--app-space-xs": { light: "0.25rem" },
+      "--app-space-sm": { light: "0.5rem" },
+      "--app-space-md": { light: "0.75rem" },
+      "--app-space-lg": { light: "1rem" },
+      "--app-space-xl": { light: "1.25rem" },
+      "--app-grid-column-min": {
+        light: "14rem",
+        note: "The narrowest a `Grid` column gets before the grid drops a column.",
+      },
     },
   },
   {

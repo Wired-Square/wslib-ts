@@ -37,6 +37,9 @@ export type { FormProps } from "./Form";
 export { IconSet } from "./icons";
 export type { KitIcons } from "./icons";
 
+export { Grid, GridSpan, Row, Stack } from "./Layout";
+export type { GridProps, GridSpanProps, LayoutElement, RowProps, Space, StackProps } from "./Layout";
+
 export { Loaded } from "./Loaded";
 
 export { Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable } from "./Menu";
@@ -96,6 +99,9 @@ export type { PagedList } from "./pagedList";
 
 export { TabButton, TabPanel, Tabs, latched } from "./Tabs";
 export type { Tab, TabButtonProps, TabPanelProps, TabsProps } from "./Tabs";
+
+export { Text } from "./Text";
+export type { TextElement, TextProps, TextSize, TextTone } from "./Text";
 
 export { TextArea } from "./TextArea";
 export type { TextAreaProps } from "./TextArea";

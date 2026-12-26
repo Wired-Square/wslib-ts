@@ -1,0 +1,90 @@
+import { expect, test } from "vitest";
+
+import { Grid, GridSpan, Row, Stack, Text } from "../src/index";
+import { mount } from "../src/testing";
+import { read, rule } from "./css";
+
+const steps = (prefix: string) => [...read("theme.css").matchAll(new RegExp(`\\n {2}--app-${prefix}-([a-z]+):`, "g"))].map(([, step]) => step!);
+
+const data = (element: Element) =>
+  Object.fromEntries([...element.attributes].filter(({ name }) => name.startsWith("data-")).map(({ name, value }) => [name, value]));
+
+test("Stack, Row, Grid and GridSpan draw their class on the element asked for, keeping the caller's class and attributes", () => {
+  const root = mount(() => (
+    <Stack as="section" gap="lg" class="mine" aria-label="Settings">
+      <Row gap="sm" align="baseline" justify="between" wrap inline id="row" />
+      <Grid as="ul" columns={3} gap="md">
+        <GridSpan as="li" class="wide" />
+      </Grid>
+      <Row />
+    </Stack>
+  ));
+  const stack = root.querySelector("section")!;
+  expect([stack.className, stack.getAttribute("aria-label"), data(stack)]).toEqual(["app-stack mine", "Settings", { "data-gap": "lg" }]);
+  const [row, grid, bare] = [...stack.children];
+  expect([row!.tagName, row!.id, row!.className]).toEqual(["DIV", "row", "app-row app-row--wrap app-row--inline"]);
+  expect(data(row!)).toEqual({ "data-gap": "sm", "data-align": "baseline", "data-justify": "between" });
+  expect([grid!.tagName, grid!.className, data(grid!)]).toEqual(["UL", "app-grid", { "data-gap": "md", "data-columns": "3" }]);
+  expect([grid!.firstElementChild!.tagName, grid!.firstElementChild!.className]).toEqual(["LI", "app-grid__span wide"]);
+  expect([bare!.className, data(bare!)], "a Row given nothing centres its children and sets no attribute").toEqual(["app-row", {}]);
+});
+
+test("Text is a span in the line's own size and colour unless asked, and draws each modifier it is given", () => {
+  const root = mount(() => (
+    <>
+      <Text>plain</Text>
+      <Text as="p" size="sm" tone="muted" weight="medium" mono caps truncate numeric class="mine" title="12 items">
+        12
+      </Text>
+    </>
+  ));
+  const [plain, styled] = [...root.children];
+  expect([plain!.tagName, plain!.className, data(plain!)]).toEqual(["SPAN", "app-text", {}]);
+  expect([styled!.tagName, styled!.className, styled!.getAttribute("title")]).toEqual([
+    "P",
+    "app-text app-text--mono app-text--caps app-text--truncate numeric mine",
+    "12 items",
+  ]);
+  expect(data(styled!)).toEqual({ "data-size": "sm", "data-tone": "muted", "data-weight": "medium" });
+});
+
+test("each space step is a gap for Stack, Row and Grid, and each type step sets its size with its own line height", () => {
+  const css = read("kit.css");
+  expect(steps("space")).toEqual(["xs", "sm", "md", "lg", "xl"]);
+  for (const step of steps("space")) {
+    expect(rule(css, `:is(.app-stack, .app-row, .app-grid)[data-gap="${step}"]`)).toMatch(`gap: var(--app-space-${step});`);
+  }
+  expect(steps("font-size")).toEqual(["xs", "sm", "md", "lg", "xl"]);
+  expect(steps("line-height")).toEqual(steps("font-size"));
+  for (const step of steps("font-size")) {
+    expect(rule(css, `.app-text[data-size="${step}"]`)).toMatch(
+      new RegExp(`font-size: var\\(--app-font-size-${step}\\);\\s*line-height: var\\(--app-line-height-${step}\\);`),
+    );
+  }
+  const tones = { muted: "text-muted", subtle: "text-subtle", accent: "accent", good: "good", warn: "warn", bad: "bad" };
+  for (const [tone, token] of Object.entries(tones)) {
+    expect(rule(css, `.app-text[data-tone="${tone}"]`)).toMatch(`color: var(--app-${token});`);
+  }
+  expect(rule(css, ".app-text--caps")).toMatch(/text-transform: uppercase;\s*letter-spacing: 0.06em;\s*font-weight: 500;/);
+});
+
+test("a Grid's columns are never narrower than the column minimum or the row, and never more than it asks for", () => {
+  const css = read("kit.css");
+  for (const columns of [2, 3, 4]) {
+    expect(rule(css, `.app-grid[data-columns="${columns}"]`)).toMatch(
+      `repeat(auto-fill, minmax(max(min(var(--app-grid-column-min), 100%), calc(100% / ${columns + 1} + 1px)), 1fr))`,
+    );
+  }
+  expect(rule(css, ".app-grid__span")).toMatch(/grid-column: 1 \/ -1;/);
+  expect(read("theme.css")).toMatch(/\n {2}--app-grid-column-min: /);
+});
+
+// Never called: the typecheck is the test.
+export const offTheScales = () => [
+  // @ts-expect-error a gap off the space scale
+  <Stack gap="2xl" />,
+  // @ts-expect-error a size off the type scale
+  <Text size="base" />,
+  // @ts-expect-error a Grid names its columns
+  <Grid />,
+];
