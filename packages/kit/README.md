@@ -29,12 +29,13 @@ peer. `npm ci` and npm 11 are unaffected.
 | `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, and the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex` |
 | `./testing` | `mount`, `unmountAll`, `button`, `field`, `type` and `text`, as TSX |
 | `./testing/setup` | A vitest `setupFiles` entry for jsdom, as TSX |
+| `./testing/polyfills` | What jsdom lacks that the components stand on, with no `afterEach`, as TSX |
 | `./theme.css` | The `--app-*` tokens |
 | `./kit.css` | The components' styles, in the cascade layer `kit` |
 
-`.`, `./testing` and `./testing/setup` ship TSX source behind a `solid` export condition. `vite-plugin-solid` finds
-it, compiles it with the app and keeps it out of vite's pre-bundler, so the app's vite config needs nothing beyond the
-plugin:
+`.`, `./testing`, `./testing/setup` and `./testing/polyfills` ship TSX source behind a `solid` export condition.
+`vite-plugin-solid` finds it, compiles it with the app and keeps it out of vite's pre-bundler, so the app's vite config
+needs nothing beyond the plugin:
 
 ```ts
 import { defineConfig } from "vite";
@@ -66,6 +67,17 @@ That includes element rules: a global `input { padding: … }` or `button { … 
 room `SearchInput` keeps for its Clear button. Put such resets in a layer declared before the kit's,
 `@layer reset, kit;`, so the kit wins over them. Drop any unlayered override written against the old order at the
 same time: a leftover `.app-btn:focus-visible { box-shadow: none }` then removes the kit's only focus ring.
+
+That assumes resets the app can put in a layer. Tailwind 3's output is unlayered, so its preflight, such as
+`* { border-width: 0 }` and `button { padding: 0; background: transparent }`, beats everything in `@layer kit`. Declare
+the order first, then put Tailwind's base in the reset layer:
+
+```css
+@layer reset, kit;
+@layer reset {
+  @tailwind base;
+}
+```
 
 `CopyButton`'s negative inline margin lines its value up with plain text, but a shrink-to-fit parent, such as a flex
 item sized by its content, then comes out 12px narrower than the button and wraps short values mid-word. Let such a
@@ -128,6 +140,11 @@ button("Save").click();
 
 A helper that puts its own provider around a caller's `wrap` passes it as `around`, and `mount` still returns what
 `wrap` yields.
+
+The setup does nothing in a test file without a DOM, so it is safe as a global entry in a suite that mixes the node
+and jsdom environments. After each test it unmounts everything and restores every mock, a spy made at module scope
+included. An app that keeps such spies names `@wired-square/kit/testing/polyfills` in `setupFiles` instead, and writes
+its own `afterEach(unmountAll)`.
 
 ## Peers
 

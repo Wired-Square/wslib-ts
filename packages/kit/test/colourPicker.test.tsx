@@ -196,3 +196,18 @@ test("a touch drag on the wheel does not scroll, and under forced colours the co
   }
   expect(rule(forcedColours(css), '.app-colour-picker__preset[aria-pressed="true"]')).toMatch(/border-color: CanvasText;/);
 });
+
+test("inside a form, Enter in the Hex field and a press on the swatch or a preset submit nothing", () => {
+  const onSubmit = vi.fn((e: SubmitEvent) => e.preventDefault());
+  mount(() => (
+    <form onSubmit={onSubmit}>
+      <ColourPicker label="Colour" value="#ff0000" onValue={() => {}} presets={[{ value: "#0000ff", label: "Blue" }]} />
+    </form>
+  ));
+  document.querySelector<HTMLButtonElement>("button[aria-label=Colour]")!.click();
+  document.querySelector<HTMLButtonElement>("button[aria-label=Blue]")!.click();
+  const enter = new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true });
+  field("Hex").dispatchEvent(enter);
+  expect(enter.defaultPrevented).toBe(true);
+  expect(onSubmit).not.toHaveBeenCalled();
+});
