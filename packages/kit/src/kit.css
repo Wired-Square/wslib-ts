@@ -889,6 +889,21 @@ select.app-field__input {
   font-weight: 600;
 }
 
+.app-menu__separator {
+  margin: 0.25rem 0;
+  border: 0;
+  border-block-start: 1px solid var(--app-border);
+}
+
+/* Contained so a long sentence wraps at the items' width rather than widening the panel. */
+.app-menu__notice {
+  contain: inline-size;
+  padding: 0.375rem 0.75rem;
+  color: var(--app-text-muted);
+  font-size: var(--app-font-size-md);
+  line-height: var(--app-line-height-md);
+}
+
 .app-menu__check {
   display: inline-flex;
   inline-size: 1em;

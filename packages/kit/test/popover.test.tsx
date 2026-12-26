@@ -1,7 +1,7 @@
 import { Show, createSignal } from "solid-js";
 import { expect, test, vi } from "vitest";
 
-import { Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, Popover, PopoverOption } from "../src/index";
+import { Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuNotice, MenuSeparator, Popover, PopoverOption } from "../src/index";
 import type { PopoverProps } from "../src/index";
 import { button, mount, unmountAll } from "../src/testing";
 
@@ -283,6 +283,67 @@ test("Escape closes a Menu and goes no further, so a dialog around it stays open
   expect(beyond).not.toHaveBeenCalled();
   expect(document.querySelector(".app-menu")!.matches(":popover-open")).toBe(false);
   expect(document.activeElement).toBe(trigger);
+});
+
+/** An open Menu of Rename, a notice, a separator and Remove; `notice` toggles the notice. */
+function grouped() {
+  const [notice, setNotice] = createSignal(true);
+  mount(() => (
+    <Menu aria-label="Actions">
+      <MenuItem onSelect={() => {}}>Rename</MenuItem>
+      <Show when={notice()}>
+        <MenuNotice>Only the owner can remove it.</MenuNotice>
+      </Show>
+      <MenuSeparator />
+      <MenuItem onSelect={() => {}}>Remove</MenuItem>
+    </Menu>
+  ));
+  document.querySelector<HTMLElement>(".app-menu__trigger")!.click();
+  return {
+    menu: document.querySelector<HTMLElement>("[role=menu]")!,
+    notice: () => document.querySelector<HTMLElement>(".app-menu__notice"),
+    setNotice,
+  };
+}
+
+const press = (key: string) =>
+  document.activeElement!.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+
+test("a MenuSeparator is a separator and a MenuNotice is presentational, neither a menu item nor focusable", () => {
+  const { menu, notice } = grouped();
+  const separator = menu.querySelector(".app-menu__separator")!;
+  expect(separator.tagName).toBe("HR");
+  expect(notice()!.getAttribute("role")).toBe("none");
+  for (const line of [separator, notice()!]) {
+    expect(line.matches("[role^=menuitem], [tabindex]")).toBe(false);
+  }
+});
+
+test("the arrows, Home and End pass over a MenuSeparator and a MenuNotice", () => {
+  grouped();
+  expect(document.activeElement).toBe(button("Rename"));
+  press("ArrowDown");
+  expect(document.activeElement).toBe(button("Remove"));
+  press("ArrowUp");
+  expect(document.activeElement).toBe(button("Rename"));
+  press("End");
+  expect(document.activeElement).toBe(button("Remove"));
+  press("Home");
+  expect(document.activeElement).toBe(button("Rename"));
+});
+
+test("a Menu is described by the MenuNotice it holds, and by nothing once the notice goes", () => {
+  const { menu, notice, setNotice } = grouped();
+  expect(menu.getAttribute("aria-describedby")).toBe(notice()!.id);
+  setNotice(false);
+  expect(menu.hasAttribute("aria-describedby")).toBe(false);
+});
+
+test("a click on a MenuNotice does nothing: the menu stays open and focus stays on its item", () => {
+  const { notice } = grouped();
+  notice()!.click();
+  expect(document.querySelector(".app-menu__trigger")!.getAttribute("aria-expanded")).toBe("true");
+  expect(document.activeElement).toBe(button("Rename"));
 });
 
 test("choosing a MenuItem returns focus to the trigger before the item acts", () => {

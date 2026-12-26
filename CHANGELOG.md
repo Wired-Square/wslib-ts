@@ -14,6 +14,9 @@
   `./testing/polyfills` adds `togglePopover`.
 - `Badge` takes `class`, and `variant="solid"`: filled with its tone, or `--app-text-muted` for `neutral`, under
   `--app-text-inverted`, and drawn in `CanvasText` under forced colours.
+- `MenuSeparator` draws a line between a `Menu`'s groups of items, and `MenuNotice` a muted sentence that is not an
+  item, wrapping at the items' width. The keys pass over both, and a click on either leaves the menu open. The menu is
+  described by the notices it holds, through `aria-describedby`, and by nothing when it holds none.
 
 ### 0.4.12
 

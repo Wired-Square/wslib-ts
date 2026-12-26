@@ -110,6 +110,13 @@ app writes the same classes and data attributes:
 </Grid>
 ```
 
+## Menus
+
+A `Menu` holds `MenuItem`, `MenuItemCheckbox`, `MenuItemRadio` and `MenuItemUnavailable`, which the arrows, Home and
+End move between. `MenuSeparator` draws a line between groups of items, and `MenuNotice` a sentence that is not an
+item, such as why the items below are limited. The keys pass over both, so the menu names each notice it holds in its
+`aria-describedby`, and a screen reader reads it when the menu opens.
+
 ## Toasts
 
 Mount `<Toasts />` once at the app's root, inside any `IconSet`, and raise a sentence from anywhere, with no owner

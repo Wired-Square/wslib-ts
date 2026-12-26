@@ -42,8 +42,8 @@ export type { GridProps, GridSpanProps, LayoutElement, RowProps, Space, StackPro
 
 export { Loaded } from "./Loaded";
 
-export { Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable } from "./Menu";
-export type { MenuItemCheckProps, MenuItemProps, MenuItemUnavailableProps, MenuProps } from "./Menu";
+export { Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, MenuNotice, MenuSeparator } from "./Menu";
+export type { MenuItemCheckProps, MenuItemProps, MenuItemUnavailableProps, MenuNoticeProps, MenuProps } from "./Menu";
 
 export { Notice } from "./Notice";
 export type { NoticeProps, Tone } from "./Notice";
