@@ -66,6 +66,7 @@ export const groups = [
     tokens: {
       "--app-font": { light: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },
       "--app-font-mono": { light: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace' },
+      "--app-caps-tracking": { light: "0.06em", note: "The letter-spacing of upper-case text, as `Text`'s `caps`." },
     },
   },
   {
@@ -81,6 +82,10 @@ export const groups = [
       "--app-line-height-lg": { light: "1.35rem" },
       "--app-font-size-xl": { light: "0.9375rem" },
       "--app-line-height-xl": { light: "1.375rem" },
+      "--app-font-size-2xl": { light: "1.0625rem" },
+      "--app-line-height-2xl": { light: "1.5rem" },
+      "--app-font-size-3xl": { light: "1.25rem" },
+      "--app-line-height-3xl": { light: "1.75rem" },
     },
   },
   {

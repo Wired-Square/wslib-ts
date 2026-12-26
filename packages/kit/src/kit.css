@@ -124,6 +124,16 @@
   line-height: var(--app-line-height-xl);
 }
 
+.app-text[data-size="2xl"] {
+  font-size: var(--app-font-size-2xl);
+  line-height: var(--app-line-height-2xl);
+}
+
+.app-text[data-size="3xl"] {
+  font-size: var(--app-font-size-3xl);
+  line-height: var(--app-line-height-3xl);
+}
+
 .app-text[data-tone="muted"] {
   color: var(--app-text-muted);
 }
@@ -158,7 +168,7 @@
 
 .app-text--caps {
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--app-caps-tracking);
   font-weight: 500;
 }
 
@@ -196,7 +206,7 @@
 
 .app-section__title {
   font: inherit;
-  font-size: 1.0625rem;
+  font-size: var(--app-font-size-2xl);
   font-weight: 600;
   margin: 0;
   color: var(--app-text);
