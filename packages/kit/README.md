@@ -99,7 +99,7 @@ app writes the same classes and data attributes:
 | `Row` | `app-row`, centred | `data-gap`, `data-align` (`start`, `end`, `baseline`, `stretch`), `data-justify` (`centre`, `end`, `between`), `app-row--wrap`, `app-row--inline` |
 | `Grid` | `app-grid` | `data-gap`, `data-columns` (`2` to `4`, the most; each column is at least `--app-grid-column-min`, so a narrow container gets fewer, with no media query) |
 | `GridSpan` | `app-grid__span` | A grid child across the whole row |
-| `Text` | `app-text` | `data-size` (`xs` to `xl`, `--app-font-size-*` with `--app-line-height-*`), `data-tone` (`muted`, `subtle`, `accent`, `good`, `warn`, `bad`), `data-weight="medium"`, `app-text--mono`, `app-text--caps`, `app-text--truncate`, `numeric` |
+| `Text` | `app-text` | `data-size` (`xs` to `3xl`, `--app-font-size-*` with `--app-line-height-*`), `data-tone` (`muted`, `subtle`, `accent`, `good`, `warn`, `bad`), `data-weight="medium"`, `app-text--mono`, `app-text--caps` (spaced by `--app-caps-tracking`), `app-text--truncate`, `numeric` |
 
 ```tsx
 <Grid columns={2} gap="lg">

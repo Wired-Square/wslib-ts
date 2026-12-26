@@ -2,6 +2,14 @@
 
 ## `@wired-square/kit`
 
+### 0.4.18
+
+- `Text`'s `caps` spaces its letters by `--app-caps-tracking`, so an app tracks its captions wider or tighter by
+  setting the token.
+- `Text` takes `size="2xl"` and `size="3xl"`, the two steps above `xl`, and `as="h1"` for a screen's heading. A
+  `Section`'s title takes its size from `--app-font-size-2xl`, keeping its own line height and weight, so it draws as
+  before. `theme.css` defines tokens 0.7.0's five new tokens.
+
 ### 0.4.17
 
 - `Table` takes `pinFirst` and `pinLast`: the first or last cell of each row stays in view as the table scrolls
@@ -303,6 +311,14 @@ The component kit from a prior appliance, as its own package.
 - `@wired-square/kit/core`: the modules with no JSX, compiled to JavaScript for plain node.
 
 ## `@wired-square/tokens`
+
+### 0.7.0
+
+Five tokens for `@wired-square/kit` 0.4.18, light values only. 83 tokens in all.
+
+- `--app-caps-tracking`, `0.06em`, the letter-spacing of upper-case text.
+- Two steps above `xl` on the type scale: `--app-font-size-2xl` `1.0625rem` with `--app-line-height-2xl` `1.5rem`,
+  and `--app-font-size-3xl` `1.25rem` with `--app-line-height-3xl` `1.75rem`.
 
 ### 0.6.0
 

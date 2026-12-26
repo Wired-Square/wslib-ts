@@ -3,11 +3,11 @@ import type { JSX } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { cx } from "@wired-square/kit/core";
 
-export type TextSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type TextSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
 
 export type TextTone = "muted" | "subtle" | "accent" | "good" | "warn" | "bad";
 
-export type TextElement = "span" | "p" | "div" | "strong" | "small" | "code" | "dt" | "dd" | "li" | "h2" | "h3" | "h4";
+export type TextElement = "span" | "p" | "div" | "strong" | "small" | "code" | "dt" | "dd" | "li" | "h1" | "h2" | "h3" | "h4";
 
 export interface TextProps extends JSX.HTMLAttributes<HTMLElement> {
   /** `span` by default. */

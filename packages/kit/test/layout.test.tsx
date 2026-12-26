@@ -4,7 +4,7 @@ import { Grid, GridSpan, Row, Stack, Text } from "../src/index";
 import { mount } from "../src/testing";
 import { read, rule } from "./css";
 
-const steps = (prefix: string) => [...read("theme.css").matchAll(new RegExp(`\\n {2}--app-${prefix}-([a-z]+):`, "g"))].map(([, step]) => step!);
+const steps = (prefix: string) => [...read("theme.css").matchAll(new RegExp(`\\n {2}--app-${prefix}-([a-z0-9]+):`, "g"))].map(([, step]) => step!);
 
 const data = (element: Element) =>
   Object.fromEntries([...element.attributes].filter(({ name }) => name.startsWith("data-")).map(({ name, value }) => [name, value]));
@@ -54,7 +54,7 @@ test("each space step is a gap for Stack, Row and Grid, and each type step sets 
   for (const step of steps("space")) {
     expect(rule(css, `:is(.app-stack, .app-row, .app-grid)[data-gap="${step}"]`)).toMatch(`gap: var(--app-space-${step});`);
   }
-  expect(steps("font-size")).toEqual(["xs", "sm", "md", "lg", "xl"]);
+  expect(steps("font-size")).toEqual(["xs", "sm", "md", "lg", "xl", "2xl", "3xl"]);
   expect(steps("line-height")).toEqual(steps("font-size"));
   for (const step of steps("font-size")) {
     expect(rule(css, `.app-text[data-size="${step}"]`)).toMatch(
@@ -65,7 +65,26 @@ test("each space step is a gap for Stack, Row and Grid, and each type step sets 
   for (const [tone, token] of Object.entries(tones)) {
     expect(rule(css, `.app-text[data-tone="${tone}"]`)).toMatch(`color: var(--app-${token});`);
   }
-  expect(rule(css, ".app-text--caps")).toMatch(/text-transform: uppercase;\s*letter-spacing: 0.06em;\s*font-weight: 500;/);
+});
+
+test("caps spaces its letters by the caps tracking token, 0.06em unless the app sets it", () => {
+  expect(rule(read("kit.css"), ".app-text--caps")).toMatch(/text-transform: uppercase;\s*letter-spacing: var\(--app-caps-tracking\);\s*font-weight: 500;/);
+  expect(read("theme.css")).toMatch(/\n {2}--app-caps-tracking: 0\.06em;/);
+});
+
+test("a Section's title is the 2xl step's size, keeping its own line height and weight", () => {
+  const title = rule(read("kit.css"), ".app-section__title");
+  expect(title).toMatch(/font: inherit;\s*font-size: var\(--app-font-size-2xl\);\s*font-weight: 600;/);
+  expect(title).not.toMatch("line-height");
+});
+
+test("a screen's h1 is a Text at the top step", () => {
+  const h1 = mount(() => (
+    <Text as="h1" size="3xl">
+      Devices
+    </Text>
+  )).firstElementChild!;
+  expect([h1.tagName, h1.className, data(h1)]).toEqual(["H1", "app-text", { "data-size": "3xl" }]);
 });
 
 test("a Grid's columns are never narrower than the column minimum or the row, and never more than it asks for", () => {

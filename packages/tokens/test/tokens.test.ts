@@ -1,4 +1,4 @@
-import { deepEqual, ok } from "node:assert/strict";
+import { deepEqual, equal, ok } from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
@@ -31,6 +31,20 @@ test("subtle text is quieter than muted, and still meets WCAG AA on the page and
       ok(subtle >= 4.5 && subtle < contrast(scheme["--app-text-muted"], ground), `${scheme["--app-text-subtle"]} on ${ground}: ${subtle}`);
     }
   }
+});
+
+test("caps tracking and the 2xl and 3xl steps are tokens with light defaults only, 83 tokens in all", () => {
+  deepEqual(
+    Object.fromEntries(Object.entries(json).filter(([name]) => /^--app-(caps-tracking|(font-size|line-height)-[23]xl)$/.test(name))),
+    {
+      "--app-caps-tracking": { light: "0.06em" },
+      "--app-font-size-2xl": { light: "1.0625rem" },
+      "--app-line-height-2xl": { light: "1.5rem" },
+      "--app-font-size-3xl": { light: "1.25rem" },
+      "--app-line-height-3xl": { light: "1.75rem" },
+    },
+  );
+  equal(Object.keys(json).length, 83);
 });
 
 test("light and dark hold the same values as tokens.json", () => {
