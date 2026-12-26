@@ -2,6 +2,18 @@
 
 ## `@wired-square/kit`
 
+### 0.4.11
+
+- `Stack`, `Row`, `Grid`, `GridSpan` and `Text`, the layout and text primitives, each a class in `kit.css` with its
+  modifiers as data attributes, so an app without Solid writes the same markup. `Stack` and `Row` take a `gap` from
+  the space scale; `Row` centres its children unless given `align`, and takes `justify`, `wrap` and `inline`. `Grid`
+  takes `columns`, 2 to 4, the most it shows: a column never narrows past `--app-grid-column-min`, so a narrow
+  container gets fewer with no media query, and `GridSpan` takes a whole row. `Text` takes a `size` from the type
+  scale, a `tone` (`muted`, `subtle`, `accent`, `good`, `warn` or `bad`), `weight="medium"`, `mono`, `caps` (upper
+  case, spaced and medium weight, for a column heading or a caption), `truncate` and `numeric`. Each takes `as` and
+  passes `class` and other attributes through.
+- `theme.css` defines tokens 0.6.0's space and type scales and `--app-text-subtle`.
+
 ### 0.4.10
 
 - `./testing/polyfills`: the jsdom shims alone, with no `fetch` stub and no `afterEach`, for a suite that keeps spies
@@ -230,6 +242,14 @@ The component kit from a prior appliance, as its own package.
 - `@wired-square/kit/core`: the modules with no JSX, compiled to JavaScript for plain node.
 
 ## `@wired-square/tokens`
+
+### 0.6.0
+
+Seventeen tokens for `@wired-square/kit` 0.4.11's layout and text primitives. `--app-text-subtle`, with light and dark
+values, is the quietest text, below `--app-text-muted` and still 4.5:1 on `--app-bg` and `--app-surface` in either
+scheme. The rest have light values only: the space scale `--app-space-xs` to `-xl` (0.25rem to 1.25rem), the type
+scale `--app-font-size-xs` to `-xl` (0.6875rem to 0.9375rem) each with its `--app-line-height-*`, and
+`--app-grid-column-min`, the narrowest a grid column gets. 78 tokens in all.
 
 ### 0.5.0
 
