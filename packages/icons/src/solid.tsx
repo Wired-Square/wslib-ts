@@ -412,6 +412,13 @@ export const server = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const solenoid = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <rect x="3" y="6.5" width="12" height="11" rx="1.5"/>
+    <path d="M6 17.5L8 6.5M10 17.5L12 6.5M15 12h6M21 9v6"/>
+  </Glyph>
+);
+
 export const speaker = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M4 9.5h3L11 6v12l-4-3.5H4z"/>
