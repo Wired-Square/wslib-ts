@@ -177,7 +177,9 @@ WKWebView on the same).
 **Tokens.** Every value the kit draws is an `--app-*` custom property defined in `theme.css`. Restyle by redefining any
 subset in a stylesheet imported after it, with dark values under both of `theme.css`'s dark selectors. The colour scheme
 is `<html data-app-scheme>`: `applyScheme()` before `render` applies the stored choice (`storedScheme(fallback)` names
-the default), and `SchemePicker` offers the `choices` given, all three by default.
+the default), and `SchemePicker` offers the `choices` given, all three by default; `compact` shows only the current
+one's glyph, a button that opens a menu of them, drawn in the colour it inherits; on a bar of another colour, set
+`--app-focus` there so its focus ring shows.
 
 A solid `Badge` draws `--app-text-inverted` on `--app-good`, `--app-warn`, `--app-bad` and `--app-text-muted`, so an
 app restyling one of those keeps it at 4.5:1 against `--app-text-inverted`.

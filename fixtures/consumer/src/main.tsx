@@ -17,7 +17,7 @@ function Refused(): JSX.Element {
 function App() {
   const [presses, setPresses] = createSignal(0);
   return (
-    <Section title="Kit consumer" actions={<SchemePicker />}>
+    <Section title="Kit consumer" actions={<SchemePicker compact />}>
       <Stack gap="md">
         <Notice tone="good">{presses() > 0 && `Pressed ${presses()} times`}</Notice>
         <Row gap="sm">

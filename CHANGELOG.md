@@ -2,6 +2,13 @@
 
 ## `@wired-square/kit`
 
+### 0.4.19
+
+- `SchemePicker` takes `compact`: one button showing the current scheme's glyph, named "Colour scheme: Dark" say,
+  opening a `Menu` of the `choices` as radios, each its glyph and a word. It is sized as an `IconButton` is, by the
+  control tokens, and draws in the colour it inherits, its hover and open fill a veil of that colour, so it sits on a
+  bar of the host's own colour; a host whose bar hides the focus ring sets `--app-focus` on the bar.
+
 ### 0.4.18
 
 - `Text`'s `caps` spaces its letters by `--app-caps-tracking`, so an app tracks its captions wider or tighter by

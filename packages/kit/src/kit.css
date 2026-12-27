@@ -808,6 +808,43 @@ select.app-field__input {
   }
 }
 
+/* Compact sits on a surface of the host's, so it draws in the colour it inherits, and its fill is a veil of that
+   colour: a pseudo-element, since no `color-mix` may stand outside theme.css. */
+.app-scheme-picker--compact .app-btn.app-menu__trigger,
+.app-scheme-picker--compact .app-btn.app-menu__trigger:is(:hover, [aria-expanded="true"]) {
+  position: relative;
+  padding: var(--app-control-pad-y);
+  border-color: transparent;
+  background: transparent;
+  color: inherit;
+}
+
+.app-scheme-picker--compact .app-menu__trigger > svg {
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  margin-block: 0;
+}
+
+.app-scheme-picker--compact .app-menu__trigger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-scheme-picker--compact .app-menu__trigger:is(:hover, [aria-expanded="true"])::before {
+  opacity: 0.15;
+}
+
+.app-scheme-picker__glyph {
+  display: inline-flex;
+  margin-inline-end: 0.5rem;
+  vertical-align: -0.125em;
+}
+
 /* --- date modes --------------------------------------------------------- */
 
 .app-date-mode {
