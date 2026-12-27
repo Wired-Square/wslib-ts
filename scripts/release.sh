@@ -12,7 +12,16 @@ set -eu
 cd "$(dirname "$0")/.."
 die() { printf 'release: %s\n' "$*" >&2; exit 1; }
 say() { printf 'release: %s\n' "$*"; }
-[ -e .env ] && eval "$(cat .env)"
+# A mounted .env is a pipe that blocks until its owner answers the read.
+read_env() {
+  cat .env & reader=$!
+  { sleep 10; kill "$reader"; } >/dev/null 2>&1 & watchdog=$!
+  wait "$reader" && kill "$watchdog"
+}
+if [ -e .env ]; then
+  settings=$(read_env) || die ".env gave nothing in 10 seconds: allow its read where it is mounted from, then run this again"
+  eval "$settings"
+fi
 
 execute=false mirror=true names=
 for arg; do
