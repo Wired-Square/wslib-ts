@@ -1,7 +1,7 @@
 import { beforeEach, expect, test, vi } from "vitest";
 
 import { IconSet, SCHEME_KEY, SchemePicker, applyScheme, chooseScheme, storedScheme } from "../src/index";
-import { mount } from "../src/testing";
+import { mount, unmountAll } from "../src/testing";
 import { read, rule } from "./css";
 
 type Rule = { selector: string; media?: string; declared: [string, string][] };
@@ -187,4 +187,69 @@ test("SchemePicker draws the glyphs an IconSet gives it", () => {
   const [light, dark] = root.querySelectorAll("button");
   expect(light!.querySelector("svg")).not.toBeNull();
   expect(dark!.innerHTML).toBe('<span class="moon">dark</span>');
+});
+
+const MARKED = { schemeSystem: () => <i>system</i>, schemeLight: () => <i>light</i>, schemeDark: () => <i>dark</i> };
+
+function compact(choices?: Parameters<typeof SchemePicker>[0]["choices"]) {
+  mount(() => (
+    <IconSet icons={MARKED}>
+      <SchemePicker compact {...(choices && { choices })} />
+    </IconSet>
+  ));
+  const trigger = document.querySelector<HTMLButtonElement>(".app-scheme-picker--compact .app-menu__trigger")!;
+  const radios = () => [...document.querySelectorAll<HTMLElement>("[role=menuitemradio]")];
+  return {
+    trigger,
+    radios,
+    words: () => radios().map((radio) => radio.textContent),
+    checked: () => radios().filter((radio) => radio.getAttribute("aria-checked") === "true").map((radio) => radio.textContent),
+  };
+}
+
+test("a compact SchemePicker is one menu button showing the applied scheme's glyph, named for it", () => {
+  document.documentElement.setAttribute("data-app-scheme", "dark");
+  const { trigger } = compact();
+  expect(document.querySelectorAll(".app-scheme-picker--compact button:not([role])")).toHaveLength(1);
+  expect(trigger.getAttribute("aria-label")).toBe("Colour scheme: Dark");
+  expect(trigger.getAttribute("aria-haspopup")).toBe("menu");
+  expect(trigger.textContent).toBe("dark");
+});
+
+test("a compact SchemePicker's menu offers its choices in their order, each a glyph and a word, the applied one checked", () => {
+  document.documentElement.setAttribute("data-app-scheme", "light dark");
+  const all = compact();
+  all.trigger.click();
+  expect(all.words()).toEqual(["systemSystem", "lightLight", "darkDark"]);
+  expect(all.checked()).toEqual(["systemSystem"]);
+  expect(all.radios()[0]!.querySelector(".app-scheme-picker__glyph")!.getAttribute("aria-hidden")).toBe("true");
+  unmountAll();
+
+  const two = compact(["dark", "light"]);
+  two.trigger.click();
+  expect(two.words()).toEqual(["darkDark", "lightLight"]);
+});
+
+test("choosing from a compact SchemePicker applies and keeps the scheme, closes the menu and leaves focus on its button, now showing the choice", () => {
+  chooseScheme("light");
+  const { trigger, radios } = compact();
+  trigger.click();
+  radios()[2]!.click();
+  expect(scheme()).toBe("dark");
+  expect(storedScheme()).toBe("dark");
+  expect(trigger.getAttribute("aria-expanded")).toBe("false");
+  expect(document.activeElement).toBe(trigger);
+  expect(trigger.getAttribute("aria-label")).toBe("Colour scheme: Dark");
+  expect(trigger.textContent).toBe("dark");
+});
+
+test("a compact SchemePicker's button is padded as an IconButton is and drawn in the colour it inherits, its fill a veil of that colour", () => {
+  const css = read("kit.css");
+  const trigger = ".app-scheme-picker--compact .app-btn.app-menu__trigger";
+  expect(rule(css, `${trigger},\n${trigger}:is(:hover, [aria-expanded="true"])`)).toMatch(
+    /padding: var\(--app-control-pad-y\);\s*border-color: transparent;\s*background: transparent;\s*color: inherit;/,
+  );
+  expect(rule(css, ".app-scheme-picker--compact .app-menu__trigger > svg")).toMatch(/inline-size: 1\.2em;\s*block-size: 1\.2em;/);
+  expect(rule(css, ".app-scheme-picker--compact .app-menu__trigger::before")).toMatch(/background: currentColor;\s*opacity: 0;/);
+  expect(rule(css, '.app-scheme-picker--compact .app-menu__trigger:is(:hover, [aria-expanded="true"])::before')).toMatch(/opacity: 0\.15;/);
 });

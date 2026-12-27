@@ -1,18 +1,19 @@
-import { For, createSignal } from "solid-js";
+import { For, Show, createSignal } from "solid-js";
 import { chooseScheme } from "@wired-square/kit/core";
 import type { Scheme } from "@wired-square/kit/core";
 
 import { IconButton } from "./Button";
+import { Menu, MenuItemRadio } from "./Menu";
 import { useIcons } from "./icons";
 import type { KitIcons } from "./icons";
 
-const LABELS: Record<Scheme, string> = {
-  system: "System colour scheme",
-  light: "Light colour scheme",
-  dark: "Dark colour scheme",
+const WORDS: Record<Scheme, string> = {
+  system: "System",
+  light: "Light",
+  dark: "Dark",
 };
 
-const ALL = Object.keys(LABELS) as Scheme[];
+const ALL = Object.keys(WORDS) as Scheme[];
 
 const GLYPHS: Record<Scheme, keyof KitIcons> = {
   system: "schemeSystem",
@@ -26,26 +27,45 @@ function appliedScheme(): Scheme {
   return applied === "dark" ? "dark" : "light";
 }
 
-/** One glyph per scheme in `choices`, the one `<html>` carries pressed; keeps a choice through `chooseScheme`. */
-export function SchemePicker(props: { choices?: readonly Scheme[] }) {
+/** One glyph per scheme in `choices`, the one `<html>` carries pressed, or with `compact` that one alone opening a menu of them; keeps a choice through `chooseScheme`. */
+export function SchemePicker(props: { choices?: readonly Scheme[]; compact?: boolean }) {
   const icons = useIcons();
   const [chosen, setChosen] = createSignal(appliedScheme());
+  const choices = () => props.choices ?? ALL;
+  const glyph = (scheme: Scheme) => icons[GLYPHS[scheme]]();
+  const choose = (scheme: Scheme) => {
+    chooseScheme(scheme);
+    setChosen(scheme);
+  };
   return (
-    <div role="group" aria-label="Colour scheme" class="app-scheme-picker">
-      <For each={props.choices ?? ALL}>
-        {(scheme) => (
-          <IconButton
-            label={LABELS[scheme]}
-            aria-pressed={chosen() === scheme}
-            onClick={() => {
-              chooseScheme(scheme);
-              setChosen(scheme);
-            }}
-          >
-            {icons[GLYPHS[scheme]]()}
-          </IconButton>
-        )}
-      </For>
-    </div>
+    <Show
+      when={props.compact}
+      fallback={
+        <div role="group" aria-label="Colour scheme" class="app-scheme-picker">
+          <For each={choices()}>
+            {(scheme) => (
+              <IconButton label={`${WORDS[scheme]} colour scheme`} aria-pressed={chosen() === scheme} onClick={() => choose(scheme)}>
+                {glyph(scheme)}
+              </IconButton>
+            )}
+          </For>
+        </div>
+      }
+    >
+      <span class="app-scheme-picker app-scheme-picker--compact">
+        <Menu aria-label={`Colour scheme: ${WORDS[chosen()]}`} trigger={glyph(chosen())}>
+          <For each={choices()}>
+            {(scheme) => (
+              <MenuItemRadio checked={chosen() === scheme} onSelect={() => choose(scheme)}>
+                <span class="app-scheme-picker__glyph" aria-hidden="true">
+                  {glyph(scheme)}
+                </span>
+                {WORDS[scheme]}
+              </MenuItemRadio>
+            )}
+          </For>
+        </Menu>
+      </span>
+    </Show>
   );
 }
