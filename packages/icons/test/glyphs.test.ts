@@ -69,15 +69,29 @@ test.each([
 const shapes = (glyph: string) => [...sources.find(({ name }) => name === glyph)!.doc.documentElement.children];
 const markup = (glyph: string) => shapes(glyph).map((shape) => shape.outerHTML);
 
-test("eye-struck is eye with a strike over it, so swapping them moves nothing", () => {
-  expect(markup("eye-struck").slice(0, -1)).toEqual(markup("eye"));
+test.each([
+  ["eye-struck", "eye"],
+  ["pin-struck", "pin"],
+])("%s is %s with a strike over it, so swapping them moves nothing", (struck, glyph) => {
+  expect(markup(struck).slice(0, -1)).toEqual(markup(glyph));
+});
+
+test.each([
+  ["shield-bang", "shield", 0],
+  ["shield-check", "shield", 0],
+  ["copy-plus", "copy", 0],
+  ["copy-plus", "copy", 1],
+  ["upload", "download", 1],
+  ["cloud-download", "cloud-upload", 0],
+] as const)("%s keeps %s's outline, so the pair line up", (glyph, base, shape) => {
+  expect(markup(glyph)).toContain(markup(base)[shape]);
 });
 
 test("toggle-off and toggle-on share the pill, so switching them moves only the knob", () => {
   expect(markup("toggle-on")[0]).toBe(markup("toggle-off")[0]);
 });
 
-test.each(["play", "stop", "pause", "star"])("%s is closed outlines alone, so it fills as well as it strokes", (glyph) => {
+test.each(["play", "stop", "pause", "star", "bookmark", "glasses"])("%s is closed outlines alone, so it fills as well as it strokes", (glyph) => {
   for (const shape of shapes(glyph)) {
     if (shape.tagName === "path") expect(shape.getAttribute("d")).toMatch(/^M[^Mz]*z$/);
     else expect(shape.tagName).toBe("rect");
