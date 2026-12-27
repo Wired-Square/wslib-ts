@@ -1,7 +1,7 @@
 # @wired-square/icons
 
 Wired Square's glyphs, one plain SVG each on a 24 grid, stroked in `currentColor` with round caps and joins: as a
-sprite and as single files for any page, their names as data, and Solid components.
+sprite and as single files for any page, their names as data, their inner markup as strings, and Solid components.
 
 ![The icons](preview.svg)
 
@@ -23,18 +23,25 @@ npm install @wired-square/icons
 | Subpath | What |
 |---|---|
 | `.` | Compiled JavaScript with types: `ICON_NAMES` and the `IconName` type |
+| `./bodies` | Compiled JavaScript with types: each glyph's inner markup as a string, named as in `./solid`, the `bodies` record keyed by name, and `VIEW_BOX` |
 | `./solid` | One function per glyph, named in camelCase (`schemeSystem` for `scheme-system`), as TSX behind the `solid` export condition |
 | `./icons.css` | The rules that let `--icon-stroke`, `--icon-sun` and `--icon-cloud` reach the components |
 | `./sprite.svg` | Every glyph as a `<symbol id="icon-<name>">` |
 | `./glyphs/<name>.svg` | Each glyph alone |
 
 A glyph's name is its file's, in kebab-case: `alert`, `arrow-down`, `arrow-down-circle`, `arrow-left`, `arrow-right`,
-`arrow-up`, `bang`, `bulb`, `bust`, `calendar`, `certificate`, `certificate-pen`, `certificate-struck`, `check`,
-`check-circle`, `chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `clear`, `cloud`, `copy`,
-`dashed-circle`, `database`, `envelope`, `envelope-key`, `exit`, `eye`, `eye-struck`, `fan`, `film`, `gauge`,
-`handset`, `info`, `inverted`, `landscape`, `ledger`, `lock`, `menu`, `minus`, `moon`, `more`, `morse`, `overcast`,
-`page`, `paperclip`, `pencil`, `plus`, `portico`, `pump`, `safe`, `scheme-system`, `seal`, `server`, `solenoid`,
-`speaker`, `speech-bubble`, `sun`, `switchboard`, `timer`, `trash`, `tunnel`, `unlock`, `x` and `x-circle`.
+`arrow-up`, `bang`, `bolt`, `book`, `broadcast`, `bulb`, `bust`, `cable`, `calendar`, `certificate`,
+`certificate-pen`, `certificate-struck`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`,
+`chevron-up`, `clear`, `clock`, `cloud`, `cog`, `copy`, `dashed-circle`, `database`, `download`, `envelope`,
+`envelope-key`, `exit`, `eye`, `eye-struck`, `fan`, `film`, `flag`, `floppy`, `funnel`, `gauge`, `globe`, `handset`,
+`info`, `inverted`, `landscape`, `layers`, `ledger`, `lock`, `magnifier`, `menu`, `minus`, `moon`, `more`, `morse`,
+`network`, `overcast`, `page`, `paperclip`, `pause`, `pencil`, `play`, `plug`, `plus`, `portico`, `pump`, `refresh`,
+`safe`, `scheme-system`, `seal`, `send`, `server`, `solenoid`, `speaker`, `speech-bubble`, `spinner`, `star`,
+`stethoscope`, `stop`, `sun`, `switchboard`, `timer`, `toggle-off`, `toggle-on`, `trash`, `tunnel`, `undo`, `unlock`,
+`wireless`, `x` and `x-circle`.
+
+`spinner` is drawn about the centre, so a CSS rotation turns it in place. `play`, `stop`, `pause` and `star` are
+closed outlines that also draw filled, with `fill="currentColor"`.
 
 ## Without a bundler
 
@@ -43,6 +50,24 @@ Copy `dist/sprite.svg` beside the page and point at a symbol. The stroke is set 
 ```html
 <svg width="24" height="24" aria-hidden="true"><use href="sprite.svg#icon-check" /></svg>
 ```
+
+## Any framework
+
+A body is the shapes alone, for an `<svg>` the app draws itself, which survives being serialised where a `<use>` does
+not. That `<svg>` sets the view box, `fill="none"`, `stroke="currentColor"`, the stroke width and round caps and
+joins; the body sets none of them. Import a body by name and a bundler drops the rest:
+
+```js
+import { VIEW_BOX, check } from "@wired-square/icons/bodies";
+
+button.insertAdjacentHTML(
+  "afterbegin",
+  `<svg viewBox="${VIEW_BOX}" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${check}</svg>`,
+);
+```
+
+`bodies[name]` takes an `IconName` from data. The sun and cloud parts keep the glyph files' inline style, so they read
+`--icon-sun` and `--icon-cloud` with no stylesheet, and draw in `currentColor` under a CSP without `'unsafe-inline'`.
 
 ## Solid
 
@@ -76,4 +101,4 @@ to 2 and `currentColor`, so they need no stylesheet, through a `<use>` too.
 
 - `solid-js` ^1.9.11, optional, for `./solid`.
 
-`.`, `icons.css`, the sprite and the glyph files need nothing installed.
+`.`, `./bodies`, `icons.css`, the sprite and the glyph files need nothing installed.

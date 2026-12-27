@@ -171,16 +171,17 @@ try {
 
   const icons = `
     const { ICON_NAMES } = await import("@wired-square/icons");
+    const { VIEW_BOX, bodies, check } = await import("@wired-square/icons/bodies");
     const { readFileSync } = await import("node:fs");
     const sprite = readFileSync(new URL(import.meta.resolve("@wired-square/icons/sprite.svg")), "utf8");
     const css = readFileSync(new URL(import.meta.resolve("@wired-square/icons/icons.css")), "utf8");
     const glyph = import.meta.resolve("@wired-square/icons/glyphs/check.svg");
-    process.stdout.write(String(ICON_NAMES.includes("check") && sprite.includes('id="icon-check"') && css.includes(".ws-icon {") && glyph.endsWith("/dist/glyphs/check.svg")));
+    process.stdout.write(String(ICON_NAMES.includes("check") && bodies.check === check && check.startsWith("<path") && VIEW_BOX === "0 0 24 24" && sprite.includes('id="icon-check"') && css.includes(".ws-icon {") && glyph.endsWith("/dist/glyphs/check.svg")));
   `;
   if (execFileSync("node", ["--input-type=module", "-e", icons], { cwd: work, encoding: "utf8" }) !== "true") {
-    problems.push("plain node imported @wired-square/icons, but its names, sprite.svg, icons.css or glyph files are missing");
+    problems.push("plain node imported @wired-square/icons, but its names, bodies, sprite.svg, icons.css or glyph files are missing");
   }
-  writeFileSync(join(work, "icons.ts"), `import { ICON_NAMES, type IconName } from "@wired-square/icons";\n    export const typed: IconName = ICON_NAMES[0];\n`);
+  writeFileSync(join(work, "icons.ts"), `import { ICON_NAMES, type IconName } from "@wired-square/icons";\n    import { bodies } from "@wired-square/icons/bodies";\n    export const typed: [IconName, string] = [ICON_NAMES[0], bodies[ICON_NAMES[0]]];\n`);
   try {
     execFileSync(join(repo, "node_modules/.bin/tsc"), ["--noEmit", "--strict", "--module", "nodenext", "icons.ts"], { cwd: work, encoding: "utf8" });
   } catch (error) {
