@@ -30,18 +30,21 @@ npm install @wired-square/icons
 | `./glyphs/<name>.svg` | Each glyph alone |
 
 A glyph's name is its file's, in kebab-case: `alert`, `arrow-down`, `arrow-down-circle`, `arrow-left`, `arrow-right`,
-`arrow-up`, `bang`, `bolt`, `book`, `broadcast`, `bulb`, `bust`, `cable`, `calendar`, `certificate`,
-`certificate-pen`, `certificate-struck`, `check`, `check-circle`, `chevron-down`, `chevron-left`, `chevron-right`,
-`chevron-up`, `clear`, `clock`, `cloud`, `cog`, `copy`, `dashed-circle`, `database`, `download`, `envelope`,
-`envelope-key`, `exit`, `eye`, `eye-struck`, `fan`, `film`, `flag`, `floppy`, `funnel`, `gauge`, `globe`, `handset`,
-`info`, `inverted`, `landscape`, `layers`, `ledger`, `lock`, `magnifier`, `menu`, `minus`, `moon`, `more`, `morse`,
-`network`, `overcast`, `page`, `paperclip`, `pause`, `pencil`, `play`, `plug`, `plus`, `portico`, `pump`, `refresh`,
-`safe`, `scheme-system`, `seal`, `send`, `server`, `solenoid`, `speaker`, `speech-bubble`, `spinner`, `star`,
-`stethoscope`, `stop`, `sun`, `switchboard`, `timer`, `toggle-off`, `toggle-on`, `trash`, `tunnel`, `undo`, `unlock`,
+`arrow-up`, `bang`, `binary`, `bolt`, `book`, `bookmark`, `branch`, `broadcast`, `bulb`, `bust`, `busts`, `cable`,
+`calculator`, `calendar`, `certificate`, `certificate-pen`, `certificate-struck`, `check`, `check-circle`,
+`chevron-down`, `chevron-left`, `chevron-right`, `chevron-up`, `chip`, `clear`, `clock`, `cloud`, `cloud-download`,
+`cloud-upload`, `cog`, `compare`, `copy`, `copy-plus`, `dashed-circle`, `database`, `download`, `envelope`,
+`envelope-key`, `exit`, `eye`, `eye-struck`, `fan`, `film`, `flag`, `flask`, `floppy`, `folder-open`, `funnel`, `gauge`,
+`glasses`, `globe`, `handset`, `hash`, `history`, `info`, `inverted`, `landscape`, `layers`, `ledger`, `link`,
+`list-numbered`, `lock`, `magnifier`, `map-marker`, `menu`, `merge`, `minus`, `moon`, `more`, `morse`, `network`,
+`overcast`, `page`, `paperclip`, `pause`, `pencil`, `pin`, `pin-struck`, `play`, `plug`, `plus`, `portico`, `pulse`,
+`pump`, `refresh`, `safe`, `scheme-system`, `seal`, `send`, `server`, `shield`, `shield-bang`, `shield-check`,
+`shuffle`, `solenoid`, `speaker`, `speech-bubble`, `spinner`, `star`, `stethoscope`, `stop`, `sun`, `switchboard`,
+`terminal`, `text`, `timer`, `toggle-off`, `toggle-on`, `trash`, `tunnel`, `undo`, `unlock`, `unplug`, `upload`,
 `wireless`, `x` and `x-circle`.
 
-`spinner` is drawn about the centre, so a CSS rotation turns it in place. `play`, `stop`, `pause` and `star` are
-closed outlines that also draw filled, with `fill="currentColor"`.
+`spinner` is drawn about the centre, so a CSS rotation turns it in place. `play`, `stop`, `pause`, `star`,
+`bookmark` and `glasses` are closed outlines that also draw filled, with `fill="currentColor"`.
 
 ## Without a bundler
 
@@ -90,9 +93,9 @@ an attribute and the class `ws-icon`, so any stylesheet rule can set the width: 
 Import `@wired-square/icons/icons.css` to set it with `--icon-stroke` instead, on the svg or any ancestor:
 `.large { --icon-stroke: 1.5; }`. A component's `class` joins `ws-icon`.
 
-The sun in `sun` and `overcast` has the class `ws-icon-sun`, and the cloud in `cloud` and `overcast` `ws-icon-cloud`,
-each drawn in `currentColor` unless a rule says otherwise. With `icons.css` they read `--icon-sun` and `--icon-cloud`:
-`.weather { --icon-sun: var(--app-warn); }`.
+The sun in `sun` and `overcast` has the class `ws-icon-sun`, and the cloud in `cloud`, `cloud-upload`, `cloud-download`
+and `overcast` `ws-icon-cloud`, each drawn in `currentColor` unless a rule says otherwise. With `icons.css` they read
+`--icon-sun` and `--icon-cloud`: `.weather { --icon-sun: var(--app-warn); }`.
 
 The sprite and the glyph files set the stroke with an inline style that reads the same three properties, falling back
 to 2 and `currentColor`, so they need no stylesheet, through a `<use>` too.

@@ -755,6 +755,18 @@ and no peers.
 
 ## `@wired-square/icons`
 
+### 0.4.0
+
+- `shield`, `shield-bang` and `shield-check`, on one outline, for protection and its states; `pin` and `pin-struck`,
+  a drawing pin, struck in `pin-struck` so swapping them moves nothing; `map-marker`, for a place, and `bookmark`.
+- `upload`, `download`'s partner on the same tray; `cloud-upload` and `cloud-download`, on `cloud`'s outline opened
+  for the arrow; `copy-plus`, `copy` with a plus; `unplug`, `plug` drawn away from its socket; `link`, two chain
+  links; `busts`, two people.
+- `branch`, `merge` and `compare`, for versions of a thing; `history`, `clock`'s hands inside `undo`'s arrow;
+  `shuffle`, `list-numbered` and `folder-open`.
+- `pulse`, `binary`, `chip`, `terminal`, `calculator`, `flask`, `hash`, `text` and `glasses`, for activity, data,
+  hardware, the command line, sums, tests, numbers, text and reading. `bookmark` and `glasses` draw filled too.
+
 ### 0.3.0
 
 - `./bodies`: each glyph's inner markup as a string, under its `./solid` name, with a `bodies` record keyed by
