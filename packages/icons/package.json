@@ -1,6 +1,6 @@
 {
   "name": "@wired-square/icons",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "description": "Wired Square's glyphs: plain SVG on a 24 grid, a sprite, their names, and Solid components.",
   "license": "MIT",
   "repository": {
@@ -16,6 +16,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./bodies": {
+      "types": "./dist/bodies.d.ts",
+      "default": "./dist/bodies.js"
     },
     "./solid": {
       "solid": "./src/solid.tsx",

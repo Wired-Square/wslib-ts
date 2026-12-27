@@ -66,9 +66,32 @@ test.each([
   expect(points(name)).toEqual(rounded(points(base).map((path) => path.map(turn))));
 });
 
+const shapes = (glyph: string) => [...sources.find(({ name }) => name === glyph)!.doc.documentElement.children];
+const markup = (glyph: string) => shapes(glyph).map((shape) => shape.outerHTML);
+
 test("eye-struck is eye with a strike over it, so swapping them moves nothing", () => {
-  const shapes = (glyph: string) => [...sources.find(({ name }) => name === glyph)!.doc.documentElement.children].map((shape) => shape.outerHTML);
-  expect(shapes("eye-struck").slice(0, -1)).toEqual(shapes("eye"));
+  expect(markup("eye-struck").slice(0, -1)).toEqual(markup("eye"));
+});
+
+test("toggle-off and toggle-on share the pill, so switching them moves only the knob", () => {
+  expect(markup("toggle-on")[0]).toBe(markup("toggle-off")[0]);
+});
+
+test.each(["play", "stop", "pause", "star"])("%s is closed outlines alone, so it fills as well as it strokes", (glyph) => {
+  for (const shape of shapes(glyph)) {
+    if (shape.tagName === "path") expect(shape.getAttribute("d")).toMatch(/^M[^Mz]*z$/);
+    else expect(shape.tagName).toBe("rect");
+  }
+});
+
+test("spinner's arcs lie on one circle about the centre, so it spins without wobbling", () => {
+  const d = shapes("spinner")[0]!.getAttribute("d")!;
+  const arcs = [...d.matchAll(/M([\d.]+) ([\d.]+)A([\d.]+) \3 0 0 1 ([\d.]+) ([\d.]+)/g)].map((match) => match.slice(1).map(Number));
+  expect(arcs).toHaveLength(2);
+  for (const [x0, y0, r, x1, y1] of arcs) {
+    for (const [x, y] of [[x0, y0], [x1, y1]]) expect(Math.hypot(x! - 12, y! - 12)).toBeCloseTo(r!, 10);
+  }
+  expect(arcs[1]).toEqual(arcs[0]!.map((v, i) => (i === 2 ? v : Math.round((24 - v) * 100) / 100)));
 });
 
 test("the built sprite holds exactly one symbol per glyph, each drawn as its source with the stroke on the symbol", () => {

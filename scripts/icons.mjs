@@ -1,7 +1,7 @@
-// Writes the icons' names, their Solid glyphs, preview.svg and kit's default
-// glyphs from packages/icons/glyphs; --check fails when a checked-in file
-// differs from what it would write, and --dist builds the sprite and the glyph
-// files into packages/icons/dist.
+// Writes the icons' names, bodies and Solid glyphs, preview.svg and kit's
+// default glyphs from packages/icons/glyphs; --check fails when a checked-in
+// file differs from what it would write, and --dist builds the sprite and the
+// glyph files into packages/icons/dist.
 import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -33,6 +33,17 @@ ${glyphs.map(({ name }) => `  "${name}",`).join("\n")}
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];
+`;
+
+const bodies = `${banner}import type { IconName } from "./index.js";
+
+export const VIEW_BOX = "0 0 24 24";
+
+${glyphs.map(({ camel, body }) => `export const ${camel} = '${body.join("")}';`).join("\n")}
+
+export const bodies: Record<IconName, string> = {
+${glyphs.map(({ name, camel }) => (name === camel ? `  ${name},` : `  "${name}": ${camel},`)).join("\n")}
+};
 `;
 
 const solid = `${banner}import { splitProps } from "solid-js";
@@ -101,6 +112,7 @@ ${glyphs
 
 const generated = {
   "packages/icons/src/index.ts": names,
+  "packages/icons/src/bodies.ts": bodies,
   "packages/icons/src/solid.tsx": solid,
   "packages/icons/preview.svg": preview,
   "packages/kit/src/glyphs.tsx": kit,

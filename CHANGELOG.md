@@ -748,6 +748,19 @@ and no peers.
 
 ## `@wired-square/icons`
 
+### 0.3.0
+
+- `./bodies`: each glyph's inner markup as a string, under its `./solid` name, with a `bodies` record keyed by
+  `IconName` and `VIEW_BOX`, for an `<svg>` drawn by any framework or serialised on its own. A body sets no stroke
+  width; the `<svg>` around it does.
+- `spinner`, `refresh`, `undo`, `play`, `pause` and `stop`, for work in progress and playback; `spinner` turns in
+  place about the centre, and `play`, `pause` and `stop` draw filled too.
+- `network`, `cable`, `plug`, `broadcast` and `wireless`, for links and connections; `download`, `floppy`, `send`
+  and `layers`, for moving and keeping data.
+- `magnifier`, `funnel`, `cog`, `toggle-off` and `toggle-on`, for finding, filtering and settings; `flag`, `star`,
+  `book`, `globe`, `stethoscope`, `bolt` and `clock`, for marking, reference, health, power and time. `star` draws
+  filled too.
+
 ### 0.2.4
 
 - `solenoid`, a fifth kind of switched load beside `bulb`, `fan`, `pump` and `switchboard`: a wound coil with its
