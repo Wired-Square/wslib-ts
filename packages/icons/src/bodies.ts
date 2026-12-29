@@ -4,6 +4,7 @@ import type { IconName } from "./index.js";
 export const VIEW_BOX = "0 0 24 24";
 
 export const alert = '<path d="M12 3 21 21H3Z"/><path d="M12 10v5"/><path d="M12 18h.01"/>';
+export const archive = '<path d="M3 4h18v5H3z"/><path d="M5 9v11.5h14V9"/><rect x="9" y="12.5" width="6" height="3" rx="1.5"/>';
 export const arrowDownCircle = '<circle cx="12" cy="12" r="9"/><path d="M12 7.25v9.5"/><path d="M15.9 13.13 12 16.75 8.1 13.13"/>';
 export const arrowDownLine = '<path d="M12 3.5v12M7 10.75 12 15.5l5-4.75"/><path d="M5 20h14"/>';
 export const arrowDown = '<path d="M12 4.75 12 19.25"/><path d="M17.6 14.05 12 19.25 6.4 14.05"/>';
@@ -17,9 +18,12 @@ export const binary = '<path d="M5.5 5 7.5 3.5v7"/><rect x="13.5" y="3.5" width=
 export const bolt = '<path d="M14 2.5 5.5 13.5h6l-1.5 8 8.5-11h-6z"/>';
 export const book = '<path d="M12 6.5C10 4.75 7 4.25 3 4.75v13.5c4-.5 7 0 9 1.75 2-1.75 5-2.25 9-1.75V4.75c-4-.5-7 0-9 1.75z"/><path d="M12 6.5V20"/>';
 export const bookmark = '<path d="M6.5 3.5h11v17l-5.5-4.5-5.5 4.5z"/>';
+export const boxIn = '<path d="M2.5 8 5 11.5h3.5M21.5 8 19 11.5h-3.5"/><path d="M5 11.5v9h14v-9"/><path d="M12 3v13.5M8.75 13.25 12 16.5l3.25-3.25"/>';
 export const branch = '<path d="M7 3.5v12.25"/><circle cx="7" cy="18" r="2.25"/><circle cx="17" cy="6" r="2.25"/><path d="M7 13.5c0-4 3-6.75 7.75-7.5"/>';
 export const broadcast = '<circle cx="12" cy="10" r="1.5"/><path d="M12 11.5V21"/><path d="M8.82 13.18A4.5 4.5 0 0 1 8.82 6.82M5.49 15.46A8.5 8.5 0 0 1 5.49 4.54M15.18 6.82A4.5 4.5 0 0 1 15.18 13.18M18.51 4.54A8.5 8.5 0 0 1 18.51 15.46"/>';
 export const bulb = '<path d="M9 16.5v-1.2A6.5 6.5 0 1 1 15 15.3v1.2z"/><path d="M9.5 19.5h5M11 21.5h2"/>';
+export const bustMinus = '<circle cx="10" cy="7" r="3.5"/><path d="M2.5 21a7.5 7.5 0 0 1 15 0"/><path d="M16.5 11h5"/>';
+export const bustPlus = '<circle cx="10" cy="7" r="3.5"/><path d="M2.5 21a7.5 7.5 0 0 1 15 0"/><path d="M16.5 11h5M19 8.5v5"/>';
 export const bust = '<circle cx="12" cy="7" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>';
 export const busts = '<circle cx="9" cy="7.5" r="3.25"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0"/><circle cx="16.5" cy="6.25" r="2.5"/><path d="M16.5 13.75a5 5 0 0 1 5 5v1.75"/>';
 export const cable = '<rect x="11" y="5.5" width="8" height="7" rx="1.5"/><path d="M13 5.5V2.5h4v3"/><path d="M15 12.5v1a3 3 0 0 1-3 3H8a3 3 0 0 0-3 3V21"/>';
@@ -42,6 +46,9 @@ export const chevronsUp = '<path d="M19 11.75 12 5.25 5 11.75"/><path d="M19 18.
 export const chip = '<rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M10 2.5V6M14 2.5V6M10 18v3.5M14 18v3.5M2.5 10H6M2.5 14H6M18 10h3.5M18 14h3.5"/><path d="M9.25 9.25h.01"/>';
 export const circle = '<circle cx="12" cy="12" r="9"/>';
 export const clear = '<path d="M7 7l10 10M17 7 7 17"/>';
+export const clipboardCopy = '<path d="M8 5H5v16h14v-1.5M16 5h3v2"/><path d="M8 7V4.5h2a2 2 0 0 1 4 0h2V7z"/><path d="M21.5 13.5H10M13.25 10.25 10 13.5l3.25 3.25"/>';
+export const clipboardList = '<path d="M8 5H5v16h14V5h-3"/><path d="M8 7V4.5h2a2 2 0 0 1 4 0h2V7z"/><path d="M8.75 12h.01M12 12h3.25M8.75 16.5h.01M12 16.5h3.25"/>';
+export const clipboardPaste = '<path d="M8 5H5v16h14v-1.5M16 5h3v2"/><path d="M8 7V4.5h2a2 2 0 0 1 4 0h2V7z"/><path d="M10 13.5h11.5M18.25 10.25l3.25 3.25-3.25 3.25"/>';
 export const clock = '<circle cx="12" cy="12" r="9"/><path d="M12 6.25V12h3.5"/>';
 export const cloudDownload = '<path style="stroke: var(--icon-cloud, currentColor)" d="M9.5 19H7a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9.5a4.75 4.75 0 0 1 0 9.5h-2.5"/><path d="M12 12.5V21M9 18l3 3 3-3"/>';
 export const cloudUpload = '<path style="stroke: var(--icon-cloud, currentColor)" d="M9.5 19H7a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9.5a4.75 4.75 0 0 1 0 9.5h-2.5"/><path d="M12 21V12.5M9 15.5l3-3 3 3"/>';
@@ -52,10 +59,14 @@ export const copyPlus = '<rect x="3.5" y="8" width="12" height="13" rx="1.5"/><p
 export const copy = '<rect x="3.5" y="8" width="12" height="13" rx="1.5"/><path d="M8.5 8V4.5A1.5 1.5 0 0 1 10 3h9a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5h-3.5"/><path d="M7.5 12.5h4M7.5 16.5h4"/>';
 export const crosshair = '<circle cx="12" cy="12" r="6.5"/><path d="M12 2.5V8M21.5 12H16M12 21.5V16M2.5 12H8"/><path d="M12 12h.01"/>';
 export const dashedCircle = '<path d="M13.95 3.21A9 9 0 0 1 16.84 4.41M19.59 7.16A9 9 0 0 1 20.79 10.05M20.79 13.95A9 9 0 0 1 19.59 16.84M16.84 19.59A9 9 0 0 1 13.95 20.79M10.05 20.79A9 9 0 0 1 7.16 19.59M4.41 16.84A9 9 0 0 1 3.21 13.95M3.21 10.05A9 9 0 0 1 4.41 7.16M7.16 4.41A9 9 0 0 1 10.05 3.21"/>';
+export const databaseBolt = '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.4 2.5 2.55 6 2.9M20 5.5v2"/><path d="M4 12c0 1.4 2.5 2.55 6 2.9"/><path d="M17.5 11.5 14 16.5h6l-3.5 5"/>';
 export const database = '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.66 3.58 3 8 3s8-1.34 8-3v-13"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>';
 export const divide = '<path d="M4.5 12h15"/><circle cx="12" cy="5.75" r="1.25"/><circle cx="12" cy="18.25" r="1.25"/><path d="M12 5.75h.01M12 18.25h.01"/>';
 export const dotCircle = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.25"/><path d="M12 12h.01"/>';
 export const download = '<path d="M12 3.5v10.5M7.75 9.75 12 14l4.25-4.25"/><path d="M3.5 15.5 5 20.5h14l1.5-5"/>';
+export const driveDownload = '<rect x="3" y="13.5" width="18" height="7" rx="1.5"/><path d="M6.5 17h5M17.5 17h.01"/><path d="M12 2.5v7.5M8.75 6.75 12 10l3.25-3.25"/>';
+export const driveUpload = '<rect x="3" y="13.5" width="18" height="7" rx="1.5"/><path d="M6.5 17h5M17.5 17h.01"/><path d="M12 10V2.5M8.75 5.75 12 2.5l3.25 3.25"/>';
+export const drive = '<rect x="3" y="13.5" width="18" height="7" rx="1.5"/><path d="M6.5 17h5M17.5 17h.01"/><path d="M3.5 14 6 5h12l2.5 9"/>';
 export const envelopeKey = '<path d="M11.5 19H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><path d="M3.5 6.5 12 12.5l8.5-6"/><circle cx="14.5" cy="18" r="2.5"/><path d="M17 18h4v2M19 18v1.5"/>';
 export const envelope = '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 12.5l8.5-6"/><path d="M3.5 18.5l6-5M20.5 18.5l-6-5"/>';
 export const exit = '<path d="M12 9V3.5h8v17h-8V15"/><path d="M16.5 12h.01"/><path d="M14 12H3.5"/><path d="M7.25 8.25 3.5 12l3.75 3.75"/>';
@@ -69,6 +80,7 @@ export const flag = '<path d="M5 21V3.5"/><path d="M5 4.5h14l-3.5 4.25L19 13H5"/
 export const flask = '<path d="M8.5 3.5h7"/><path d="M10 3.5V10l-5.5 10.5h15L14 10V3.5"/><path d="M7.38 15h9.24"/>';
 export const floppy = '<path d="M4 5a1.5 1.5 0 0 1 1.5-1.5h11L20 7v11.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 3.5V8h7V3.5"/><path d="M7.5 20v-6h9v6"/>';
 export const fold = '<path d="M7 3.5 12 8l5-4.5"/><path d="M4.5 12h15"/><path d="M7 20.5 12 16l5 4.5"/>';
+export const folderBranch = '<path d="M3.5 19.5v-14a1 1 0 0 1 1-1h4.25l2 2.5h8.75a1 1 0 0 1 1 1v11.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M9 10.5V15"/><circle cx="9" cy="16.5" r="1"/><circle cx="15.25" cy="11.5" r="1"/><path d="M9 14.5c0-1.75 2-3 5.25-3"/>';
 export const folderOpen = '<path d="M3.5 19V5.5a1 1 0 0 1 1-1h4.25l2 2.5h7.25a1 1 0 0 1 1 1V10"/><path d="M3.5 19 6.5 10h15l-3 9z"/>';
 export const funnel = '<path d="M3.5 4.5h17l-6.5 7.5v6.5l-4 2v-8.5z"/>';
 export const gauge = '<path d="M4.21 18.5A9 9 0 1 1 19.79 18.5"/><circle cx="12" cy="14" r="1"/><path d="M12 14l4.25-4.25"/>';
@@ -81,10 +93,12 @@ export const hash = '<path d="M10.5 3.5 7.5 20.5M16.5 3.5l-3 17M5.5 9h14M4.5 15h
 export const history = '<path d="M10.61 4.12A8 8 0 1 1 4 12M12.62 1.25 10.61 4.12 13.48 6.13"/><path d="M12 7.75V12h3"/>';
 export const info = '<circle cx="12" cy="12" r="9"/><path d="M10.5 11H12v5.5"/><path d="M12 7.5h.01"/>';
 export const inverted = '<path d="M2.75 12h11.5"/><circle cx="17.75" cy="12" r="3.5"/>';
+export const key = '<circle cx="7" cy="11" r="4.25"/><path d="M11.25 11H21v4.5M16.5 11v3.5"/>';
 export const landscape = '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="9.5" r="1.5"/><path d="M3 17l5-5 5 5 3-3 4.5 4.5"/>';
 export const layers = '<path d="M12 4 21 9 12 14 3 9z"/><path d="M6 13.33 3 15l9 5 9-5-3-1.67"/>';
 export const layout = '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M13 4v16M13 11h8"/>';
 export const ledger = '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8.5 3v18"/><path d="M11.5 7.5h5M11.5 11.5h5M11.5 15.5h5"/>';
+export const lifebuoy = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M11 3.06v5.59M13 3.06v5.59M20.94 11h-5.59M20.94 13h-5.59M13 20.94v-5.59M11 20.94v-5.59M3.06 13h5.59M3.06 11h5.59"/>';
 export const lineChart = '<path d="M3.5 3.5v17h17"/><path d="M7.5 15.5l4-5 3.5 3 5.5-7.5"/>';
 export const link = '<path d="M8.42 17.97 12.67 13.72A2.75 2.75 0 0 0 8.78 9.83L4.53 14.08A2.75 2.75 0 0 0 8.42 17.97z"/><path d="M15.22 14.17 19.47 9.92A2.75 2.75 0 0 0 15.58 6.03L11.33 10.28A2.75 2.75 0 0 0 15.22 14.17z"/>';
 export const listCheck = '<path d="M3.5 6h17M3.5 12h7M3.5 18h7"/><path d="M13.5 15.25 16 17.75 20.5 12"/>';
@@ -94,19 +108,29 @@ export const listPlus = '<path d="M3.5 6h17M3.5 12h7M3.5 18h7"/><path d="M17 11.
 export const listX = '<path d="M3.5 6h17M3.5 12h7M3.5 18h7"/><path d="M14.25 12.25l5.5 5.5M19.75 12.25l-5.5 5.5"/>';
 export const list = '<path d="M10.5 6h10M10.5 12h10M10.5 18h10"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>';
 export const lock = '<path d="M5.5 11h13v4a6.5 6.5 0 0 1-13 0z"/><path d="M8.5 11V6.5a3.5 3.5 0 0 1 7 0V11"/><path d="M12 14.75v2"/>';
+export const magnifierFrame = '<path d="M3.5 7.5v-2a2 2 0 0 1 2-2h2M16.5 3.5h2a2 2 0 0 1 2 2v2M20.5 16.5v2a2 2 0 0 1-2 2h-2M7.5 20.5h-2a2 2 0 0 1-2-2v-2"/><circle cx="11" cy="11" r="3.5"/><path d="M13.5 13.5l3 3"/>';
 export const magnifier = '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.25 15.25 20.5 20.5"/>';
 export const mapMarker = '<path d="M12 21c-4.5-4.25-7-7.75-7-11.5a7 7 0 0 1 14 0c0 3.75-2.5 7.25-7 11.5z"/><circle cx="12" cy="9.5" r="2.5"/>';
 export const menu = '<path d="M4.5 6h15M4.5 12h15M4.5 18h15"/>';
 export const merge = '<circle cx="6.5" cy="5" r="2.25"/><circle cx="17.5" cy="5" r="2.25"/><circle cx="12" cy="19" r="2.25"/><path d="M6.5 7.25V8a5.5 5.5 0 0 0 11 0v-.75"/><path d="M12 13.5v3.25"/>';
 export const minus = '<path d="M4.5 12h15"/>';
+export const monitor = '<rect x="3" y="3.5" width="18" height="13" rx="2"/><path d="M12 16.5V19M7 20.75C8.25 19.6 9.9 19 12 19s3.75.6 5 1.75"/><path d="M7 10.5l3-3"/>';
 export const moon = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>';
 export const more = '<circle cx="12" cy="5.5" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="12" cy="18.5" r="1.25"/><path d="M12 5.5h.01M12 12h.01M12 18.5h.01"/>';
 export const morse = '<rect x="3" y="17" width="18" height="3" rx="1"/><circle cx="17.5" cy="11.5" r="2"/><path d="M5 15l10.5-3M8 17v-2.5M5 5.5h.01M9.5 5.5h5M19 5.5h.01"/>';
 export const network = '<path d="M3 12h18"/><path d="M6.5 8.5V12M17.5 8.5V12M12 12v3.5"/><circle cx="6.5" cy="6" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/>';
 export const overcast = '<path style="stroke: var(--icon-sun, currentColor)" d="M6.12 10.99A3.5 3.5 0 0 1 11.78 6.88"/><path style="stroke: var(--icon-sun, currentColor)" d="M9 2v1.5M2 9h1.5M4.05 4.05l1.06 1.06M13.95 4.05l-1.06 1.06M3.75 13.65l1.06-1.06"/><path style="stroke: var(--icon-cloud, currentColor)" d="M8.5 21a3.5 3.5 0 0 1-.5-6.96A4.75 4.75 0 0 1 17.2 12.5a4.25 4.25 0 0 1 .3 8.5z"/>';
+export const pageCode = '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M10.25 11.25 8.5 14l1.75 2.75M13.75 11.25 15.5 14l-1.75 2.75"/>';
+export const pageDiff = '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M12 8.75v4.5M9.5 11h5M9.5 17.5h5"/>';
+export const pageDown = '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M12 10.5v7M9.25 14.75 12 17.5l2.75-2.75"/>';
+export const pagePlus = '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M12 11v6M9 14h6"/>';
+export const pageUp = '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M12 17.5v-7M9.25 13.25 12 10.5l2.75 2.75"/>';
+export const pageX = '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9.75 11.75l4.5 4.5M14.25 11.75l-4.5 4.5"/>';
 export const page = '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 12.5h6M9 16.5h4"/>';
+export const palette = '<path d="M12 4C6.5 4 2.5 7.5 2.5 12s4 8 9 8c2 0 2.75-1.25 2.25-2.75s.25-2.75 2-2.75h2.25c2 0 3.5-1 3.5-3C21.5 7 17.5 4 12 4z"/><path d="M7 12h.01M10.25 8.25h.01M15.5 8.75h.01"/>';
 export const paperclip = '<path d="M13 8.5v7.5a1.75 1.75 0 0 1-3.5 0V6.25a2.75 2.75 0 0 1 5.5 0V16.5a4.25 4.25 0 0 1-8.5 0V9"/>';
 export const pause = '<rect x="6.25" y="4.75" width="3.75" height="14.5" rx="1"/><rect x="14" y="4.75" width="3.75" height="14.5" rx="1"/>';
+export const penNib = '<rect x="8.5" y="2.5" width="7" height="4.5" rx="1"/><path d="M9 7 6 13l6 8.5 6-8.5-3-6"/><path d="M12 21v-7"/><circle cx="12" cy="12.5" r="1"/>';
 export const pencil = '<path d="M15.5 5 19 8.5 9.5 18 4.5 19.5 6 14.5z"/><path d="M13.5 7l3.5 3.5"/>';
 export const pinStruck = '<path d="M13.77 4.58 19.42 10.23"/><path d="M14.83 5.64 10.94 9.53 5.64 10.59 13.41 18.36 14.47 13.06 18.36 9.17z"/><path d="M9.53 14.47 4.58 19.42"/><path d="M3 3l18 18"/>';
 export const pin = '<path d="M13.77 4.58 19.42 10.23"/><path d="M14.83 5.64 10.94 9.53 5.64 10.59 13.41 18.36 14.47 13.06 18.36 9.17z"/><path d="M9.53 14.47 4.58 19.42"/>';
@@ -115,12 +139,16 @@ export const play = '<path d="M7.5 4.75 19 12 7.5 19.25z"/>';
 export const plug = '<path d="M9 7.5V3.5M15 7.5V3.5"/><path d="M6 7.5h12v3a6 6 0 0 1-12 0z"/><path d="M12 16.5v5"/>';
 export const plus = '<path d="M12 4.5v15M4.5 12h15"/>';
 export const portico = '<path d="M3 9.5 12 4l9 5.5z"/><path d="M7 12.5V20M12 12.5V20M17 12.5V20"/><path d="M3 20h18"/>';
+export const pullRequest = '<circle cx="5.5" cy="18.5" r="2.25"/><path d="M5.5 16.25V13a5 5 0 0 1 5-5H15M12 5l3 3-3 3"/><path d="M19.5 3.5v17"/>';
 export const pulse = '<path d="M2.5 12.5H6l1.25-2 1.25 2H10l2-8.5 2.5 16 2-7.5h5"/>';
 export const pump = '<path d="M15.48 10A6.5 6.5 0 1 1 10 7H20.5V10z"/><circle cx="10" cy="13.5" r="1.75"/>';
 export const questionCircle = '<circle cx="12" cy="12" r="9"/><path d="M8.75 9.25C8.75 7.5 10 6.5 12 6.5s3.25 1 3.25 2.75c0 2.25-3.25 2-3.25 4"/><path d="M12 16.5h.01"/>';
+export const radar = '<circle cx="12" cy="12" r="9"/><path d="M20.69 9.67 12 12 15.8 3.84"/><circle cx="8.25" cy="14.25" r="1"/>';
 export const redo = '<path d="M13.39 4.12A8 8 0 1 0 20 12M11.38 1.25 13.39 4.12 10.52 6.13"/>';
 export const refresh = '<path d="M5.07 16A8 8 0 0 1 17.14 5.87M16.84 2.38 17.14 5.87 13.66 6.18"/><path d="M18.93 8A8 8 0 0 1 6.86 18.13M7.16 21.62 6.86 18.13 10.34 17.82"/>';
 export const rewind = '<path d="M21 5.25 13.5 12 21 18.75z"/><path d="M10.5 5.25 3 12 10.5 18.75z"/>';
+export const robot = '<path d="M9 3.5h6M12 3.5V8"/><rect x="4" y="8" width="16" height="12.5" rx="3"/><path d="M9 13h.01M15 13h.01"/><path d="M9.5 16.75h5"/>';
+export const ruler = '<rect x="2.5" y="7.5" width="19" height="9" rx="1"/><path d="M7.25 7.5v3M12 7.5v4.5M16.75 7.5v3"/>';
 export const safe = '<rect x="3" y="3.5" width="18" height="15.5" rx="2"/><path d="M7 19v1.5M17 19v1.5"/><circle cx="10.5" cy="11.25" r="3.5"/><path d="M10.5 11.25h.01"/><path d="M17 8.5v5.5"/>';
 export const schemeSystem = '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M10 16l-1 4h6l-1-4"/>';
 export const seal = '<path d="M13.6 3.96A1.8 1.8 0 0 1 16.56 5.18 1.8 1.8 0 0 1 18.82 7.44 1.8 1.8 0 0 1 20.04 10.4 1.8 1.8 0 0 1 20.04 13.6 1.8 1.8 0 0 1 18.82 16.56 1.8 1.8 0 0 1 16.56 18.82 1.8 1.8 0 0 1 13.6 20.04 1.8 1.8 0 0 1 10.4 20.04 1.8 1.8 0 0 1 7.44 18.82 1.8 1.8 0 0 1 5.18 16.56 1.8 1.8 0 0 1 3.96 13.6 1.8 1.8 0 0 1 3.96 10.4 1.8 1.8 0 0 1 5.18 7.44 1.8 1.8 0 0 1 7.44 5.18 1.8 1.8 0 0 1 10.4 3.96 1.8 1.8 0 0 1 13.6 3.96z"/><circle cx="12" cy="12" r="4"/>';
@@ -133,11 +161,13 @@ export const shield = '<path d="M12 3 19.5 6v5.5c0 4.5-3 7.75-7.5 9.5-4.5-1.75-7
 export const shuffle = '<path d="M3.5 7H7c4 0 6 10 10 10h3.5M3.5 17H7c4 0 6-10 10-10h3.5"/><path d="M18 4.5 20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5"/>';
 export const sidebarClose = '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M16.5 9l-3 3 3 3"/>';
 export const sidebar = '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>';
+export const signal = '<path d="M4 19.5v-2.5M9.33 19.5V13M14.67 19.5V9M20 19.5V4.5"/>';
 export const skipBack = '<path d="M19 4.75 8.5 12 19 19.25z"/><path d="M4.5 4.75v14.5z"/>';
 export const skipForward = '<path d="M5 4.75 15.5 12 5 19.25z"/><path d="M19.5 4.75v14.5z"/>';
 export const slashSquare = '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M15.5 8.5l-7 7"/>';
 export const sliders = '<path d="M3.5 7.5H13M18 7.5h2.5"/><circle cx="15.5" cy="7.5" r="2.5"/><path d="M3.5 16.5H6M11 16.5h9.5"/><circle cx="8.5" cy="16.5" r="2.5"/>';
 export const solenoid = '<rect x="3" y="6.5" width="12" height="11" rx="1.5"/><path d="M6 17.5L8 6.5M10 17.5L12 6.5M15 12h6M21 9v6"/>';
+export const sparkles = '<path d="M10 5.5c.9 4.6 2.9 6.6 7.5 7.5-4.6.9-6.6 2.9-7.5 7.5-.9-4.6-2.9-6.6-7.5-7.5 4.6-.9 6.6-2.9 7.5-7.5z"/><path d="M19 3v5M16.5 5.5h5"/><path d="M19.5 19.5h.01"/>';
 export const speaker = '<path d="M4 9.5h3L11 6v12l-4-3.5H4z"/><path d="M14.5 9.5a3.5 3.5 0 0 1 0 5M17 6.5a7.5 7.5 0 0 1 0 11"/>';
 export const speechBubble = '<path d="M3 4h18v13H10l-5 4v-4H3z"/><path d="M7.5 8.5h9M7.5 12.5h5"/>';
 export const spinner = '<path d="M3.36 9.48A9 9 0 0 1 20.64 9.48M20.64 14.52A9 9 0 0 1 3.36 14.52"/>';
@@ -161,17 +191,21 @@ export const trash = '<path d="M4 6.5h16"/><path d="M9.5 6.5v-2h5v2"/><path d="M
 export const tunnel = '<path d="M3.5 20v-8a8.5 8.5 0 0 1 17 0v8"/><path d="M8.5 20v-7a3.5 3.5 0 0 1 7 0v7"/><path d="M2.5 20h19"/>';
 export const undo = '<path d="M10.61 4.12A8 8 0 1 1 4 12M12.62 1.25 10.61 4.12 13.48 6.13"/>';
 export const unfold = '<path d="M7 8l5-4.5L17 8"/><path d="M4.5 12h15"/><path d="M7 16l5 4.5 5-4.5"/>';
+export const unlink = '<path d="M10.5 15.89 8.42 17.97A2.75 2.75 0 0 1 4.53 14.08L6.61 12"/><path d="M13.5 8.11 15.58 6.03A2.75 2.75 0 0 1 19.47 9.92L17.39 12"/><path d="M7 5.5l1.75 1.75M15.25 16.75 17 18.5"/>';
 export const unlock = '<path d="M5.5 11h13v4a6.5 6.5 0 0 1-13 0z"/><path d="M8.5 11V6.5a3.5 3.5 0 0 1 6.8-1.2"/><path d="M12 14.75v2"/>';
 export const unplug = '<path d="M10.94 8.82 13.77 5.99M15.18 13.06 18.01 10.23"/><path d="M8.82 6.7 17.3 15.18 15.18 17.3A6 6 0 0 1 6.7 8.82z"/><path d="M6.7 17.3 4.93 19.07"/><path d="M15.18 3.87 20.13 8.82"/>';
 export const upload = '<path d="M12 14V3.5M7.75 7.75 12 3.5l4.25 4.25"/><path d="M3.5 15.5 5 20.5h14l1.5-5"/>';
+export const wand = '<path d="M15 3c.72 3.68 2.32 5.28 6 6-3.68.72-5.28 2.32-6 6-.72-3.68-2.32-5.28-6-6 3.68-.72 5.28-2.32 6-6z"/><path d="M3.5 20.5 9.5 14.5"/><path d="M5.5 5.5h.01M18.5 18.5h.01"/>';
 export const window = '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M6.75 7h.01M10.25 7h.01"/>';
 export const wireless = '<path d="M12 18.5h.01"/><path d="M9.17 15.67A4 4 0 0 1 14.83 15.67M6.34 12.84A8 8 0 0 1 17.66 12.84M3.51 10.01A12 12 0 0 1 20.49 10.01"/>';
 export const workflow = '<rect x="2.5" y="3.5" width="6" height="6" rx="1"/><path d="M8.5 6.5H12v11h3.5"/><rect x="15.5" y="14.5" width="6" height="6" rx="1"/>';
+export const wrench = '<path d="M17.46 3.36 13.91 6.91 17.09 10.09 20.64 6.54A5.5 5.5 0 0 1 13.54 13.64L7.19 19.99A2.25 2.25 0 0 1 4.01 16.81L10.36 10.46A5.5 5.5 0 0 1 17.46 3.36z"/>';
 export const xCircle = '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>';
 export const x = '<path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>';
 
 export const bodies: Record<IconName, string> = {
   alert,
+  archive,
   "arrow-down-circle": arrowDownCircle,
   "arrow-down-line": arrowDownLine,
   "arrow-down": arrowDown,
@@ -185,9 +219,12 @@ export const bodies: Record<IconName, string> = {
   bolt,
   book,
   bookmark,
+  "box-in": boxIn,
   branch,
   broadcast,
   bulb,
+  "bust-minus": bustMinus,
+  "bust-plus": bustPlus,
   bust,
   busts,
   cable,
@@ -210,6 +247,9 @@ export const bodies: Record<IconName, string> = {
   chip,
   circle,
   clear,
+  "clipboard-copy": clipboardCopy,
+  "clipboard-list": clipboardList,
+  "clipboard-paste": clipboardPaste,
   clock,
   "cloud-download": cloudDownload,
   "cloud-upload": cloudUpload,
@@ -220,10 +260,14 @@ export const bodies: Record<IconName, string> = {
   copy,
   crosshair,
   "dashed-circle": dashedCircle,
+  "database-bolt": databaseBolt,
   database,
   divide,
   "dot-circle": dotCircle,
   download,
+  "drive-download": driveDownload,
+  "drive-upload": driveUpload,
+  drive,
   "envelope-key": envelopeKey,
   envelope,
   exit,
@@ -237,6 +281,7 @@ export const bodies: Record<IconName, string> = {
   flask,
   floppy,
   fold,
+  "folder-branch": folderBranch,
   "folder-open": folderOpen,
   funnel,
   gauge,
@@ -249,10 +294,12 @@ export const bodies: Record<IconName, string> = {
   history,
   info,
   inverted,
+  key,
   landscape,
   layers,
   layout,
   ledger,
+  lifebuoy,
   "line-chart": lineChart,
   link,
   "list-check": listCheck,
@@ -262,19 +309,29 @@ export const bodies: Record<IconName, string> = {
   "list-x": listX,
   list,
   lock,
+  "magnifier-frame": magnifierFrame,
   magnifier,
   "map-marker": mapMarker,
   menu,
   merge,
   minus,
+  monitor,
   moon,
   more,
   morse,
   network,
   overcast,
+  "page-code": pageCode,
+  "page-diff": pageDiff,
+  "page-down": pageDown,
+  "page-plus": pagePlus,
+  "page-up": pageUp,
+  "page-x": pageX,
   page,
+  palette,
   paperclip,
   pause,
+  "pen-nib": penNib,
   pencil,
   "pin-struck": pinStruck,
   pin,
@@ -283,12 +340,16 @@ export const bodies: Record<IconName, string> = {
   plug,
   plus,
   portico,
+  "pull-request": pullRequest,
   pulse,
   pump,
   "question-circle": questionCircle,
+  radar,
   redo,
   refresh,
   rewind,
+  robot,
+  ruler,
   safe,
   "scheme-system": schemeSystem,
   seal,
@@ -301,11 +362,13 @@ export const bodies: Record<IconName, string> = {
   shuffle,
   "sidebar-close": sidebarClose,
   sidebar,
+  signal,
   "skip-back": skipBack,
   "skip-forward": skipForward,
   "slash-square": slashSquare,
   sliders,
   solenoid,
+  sparkles,
   speaker,
   "speech-bubble": speechBubble,
   spinner,
@@ -329,12 +392,15 @@ export const bodies: Record<IconName, string> = {
   tunnel,
   undo,
   unfold,
+  unlink,
   unlock,
   unplug,
   upload,
+  wand,
   window,
   wireless,
   workflow,
+  wrench,
   "x-circle": xCircle,
   x,
 };
