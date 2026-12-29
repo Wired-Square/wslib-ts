@@ -56,6 +56,9 @@ test.each([
   ["arrow-left", "arrow-right", turns.half],
   ["arrow-down", "arrow-right", turns.clockwise],
   ["arrow-up", "arrow-right", turns.anticlockwise],
+  ["chevrons-right", "chevrons-left", turns.half],
+  ["chevrons-up", "chevrons-left", turns.clockwise],
+  ["swap-vertical", "swap", turns.clockwise],
 ] as const)("%s is %s turned about the centre", (name, base, turn) => {
   const points = (glyph: string) =>
     [...sources.find((source) => source.name === glyph)!.doc.querySelectorAll("path")].map((path) => {
@@ -83,15 +86,45 @@ test.each([
   ["copy-plus", "copy", 1],
   ["upload", "download", 1],
   ["cloud-download", "cloud-upload", 0],
-] as const)("%s keeps %s's outline, so the pair line up", (glyph, base, shape) => {
+  ["arrow-up-circle", "arrow-down-circle", 0],
+  ["dot-circle", "circle", 0],
+  ["play-circle", "circle", 0],
+  ["stop-circle", "circle", 0],
+  ["question-circle", "circle", 0],
+  ["check-square", "check-circle", 1],
+  ["slash-square", "check-square", 0],
+  ["list", "list-numbered", 0],
+  ["list-plus", "list-check", 0],
+  ["list-x", "list-check", 0],
+  ["window", "terminal", 0],
+  ["layout", "terminal", 0],
+  ["sidebar", "terminal", 0],
+  ["sidebar-close", "sidebar", 0],
+  ["sidebar-close", "sidebar", 1],
+  ["line-chart", "bar-chart", 0],
+  ["unfold", "fold", 1],
+] as const)("%s keeps %s's shape %i, so the pair line up", (glyph, base, shape) => {
   expect(markup(glyph)).toContain(markup(base)[shape]);
+});
+
+test.each([
+  ["redo", "undo"],
+  ["rewind", "fast-forward"],
+  ["skip-back", "skip-forward"],
+])("%s is %s mirrored", (name, base) => {
+  const outlines = (glyph: string) => shapes(glyph).map((shape) => shape.getAttribute("d")!);
+  const mirror = (d: string) =>
+    d.replace(/(A[\d.]+ [\d.]+ 0 [01]) ([01])|([\d.]+)( [\d.]+)/g, (_, arc, sweep, x, y) =>
+      arc ? `${arc} ${1 - sweep}` : `${Math.round((24 - x) * 100) / 100}${y}`,
+    );
+  expect(outlines(name)).toEqual(outlines(base).map(mirror));
 });
 
 test("toggle-off and toggle-on share the pill, so switching them moves only the knob", () => {
   expect(markup("toggle-on")[0]).toBe(markup("toggle-off")[0]);
 });
 
-test.each(["play", "stop", "pause", "star", "bookmark", "glasses"])("%s is closed outlines alone, so it fills as well as it strokes", (glyph) => {
+test.each(["play", "stop", "pause", "fast-forward", "rewind", "skip-back", "skip-forward", "star", "bookmark", "glasses"])("%s is closed outlines alone, so it fills as well as it strokes", (glyph) => {
   for (const shape of shapes(glyph)) {
     if (shape.tagName === "path") expect(shape.getAttribute("d")).toMatch(/^M[^Mz]*z$/);
     else expect(shape.tagName).toBe("rect");
