@@ -60,6 +60,10 @@ export type { PendingChangeProps } from "./PendingChange";
 export { PickFile } from "./PickFile";
 export type { PickFileProps } from "./PickFile";
 
+export { PlacePicture } from "./PlacePicture";
+export type { PlacePictureProps } from "./PlacePicture";
+export { readPicture } from "./square";
+
 export { Progress } from "./Progress";
 export type { ProgressProps } from "./Progress";
 

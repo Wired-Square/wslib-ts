@@ -2,6 +2,14 @@
 
 ## `@wired-square/kit`
 
+### 0.4.20
+
+- `PlacePicture` is a dialog that moves and sizes a picture in a square frame, by drag, pinch, wheel, arrow keys or a
+  slider, never past the picture's edge, and hands `onPlaced` a square JPEG redrawn from the pixels, with no EXIF. It
+  takes a `mask` of `circle` or `square`, the most pixels a side as `size`, the `background` behind transparent parts,
+  and its title, verb and hint. A refusal from `onPlaced` stays in the dialog, and nothing moves while it saves.
+- `readPicture` decodes a chosen file for it, refusing with a sentence one the browser cannot read as a picture.
+
 ### 0.4.19
 
 - `SchemePicker` takes `compact`: one button showing the current scheme's glyph, named "Colour scheme: Dark" say,

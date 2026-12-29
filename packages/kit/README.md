@@ -167,6 +167,28 @@ toast.bad(refusalMessage(err));
 in the dialog opened last while one is open, so a modal dialog never makes it inert. A toast raised while no `<Toasts />`
 is mounted is dropped, so a test mounts it beside the screen and finds the sentence with `text()`.
 
+## Pictures
+
+`PlacePicture` is a dialog that moves and sizes a picture in a square frame, by drag, pinch, wheel, arrow keys or a
+slider, and hands on a square JPEG. `readPicture` decodes a chosen file for it, refusing one that is not a picture:
+
+```tsx
+<PickFile
+  label="Choose a picture"
+  accept="image/*"
+  onFile={(file) => void readPicture(file).then(setPicture, (err) => setProblem(refusalMessage(err)))}
+  onProblem={setProblem}
+/>
+<Show when={picture()}>
+  {(chosen) => <PlacePicture picture={chosen()} onPlaced={upload} onClose={() => setPicture(undefined)} />}
+</Show>
+```
+
+The JPEG is redrawn from the pixels and carries no EXIF, so a photo's location is not sent. It is at most `size` a side,
+512 by default, over `background`, white by default. `mask="square"` drops the circle the frame shows; what is saved is
+the whole square under either. A refusal thrown from `onPlaced` stays in the dialog, and the picture is closed when the
+dialog goes, so read the file again to place it again.
+
 ## Browsers
 
 `Menu`, `Popover` and `Toasts` stand on the `popover` attribute, which sets the floor at WebKit 17 (Safari 17, and a
