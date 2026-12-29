@@ -1230,7 +1230,8 @@ select.app-field__input {
 }
 
 .app-colour-picker__preset:focus-visible,
-.app-colour-picker__range:focus-visible {
+.app-colour-picker__range:focus-visible,
+.app-place-picture__range:focus-visible {
   outline: none;
   box-shadow: var(--app-focus);
 }
@@ -1241,7 +1242,8 @@ select.app-field__input {
   gap: 0.5rem;
 }
 
-.app-colour-picker__range {
+.app-colour-picker__range,
+.app-place-picture__range {
   flex: 1;
   margin: 0;
   border-radius: var(--app-radius);
@@ -1278,6 +1280,76 @@ select.app-field__input {
 
   .app-colour-picker:disabled {
     border-color: GrayText;
+  }
+}
+
+/* --- place picture ------------------------------------------------------ */
+
+.app-place-picture {
+  position: relative;
+  inline-size: min(100%, 20rem, 50dvh);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--app-radius);
+  box-shadow: 0 0 0 1px var(--app-border-strong);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  forced-color-adjust: none;
+}
+
+.app-place-picture:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--app-border-strong), var(--app-focus);
+}
+
+.app-place-picture[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* The edge is drawn too: over a picture of the scrim's own colour the scrim alone does not show. */
+.app-place-picture--circle::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border: 1px solid var(--app-text);
+  border-radius: 50%;
+  box-shadow: 0 0 0 20rem var(--app-neutral-bg);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.app-place-picture__picture {
+  position: absolute;
+  max-inline-size: none;
+}
+
+.app-place-picture__size {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 0.5rem;
+}
+
+.app-place-picture__size .app-field__label {
+  margin: 0;
+}
+
+/* Tall enough for a thumb. */
+.app-place-picture__range {
+  block-size: 2.75rem;
+}
+
+@media (forced-colors: active) {
+  .app-place-picture {
+    box-shadow: 0 0 0 1px CanvasText;
+  }
+
+  .app-place-picture--circle::after {
+    border-color: CanvasText;
+    box-shadow: 0 0 0 20rem Canvas;
   }
 }
 
@@ -1879,7 +1951,7 @@ select.app-field__input {
 
 /* Forced colours drop the box-shadow ring. Last, to outrank `outline: none`. */
 @media (forced-colors: active) {
-  :is(.app-field__input, .app-btn, .app-tab, .app-menu__item, .app-popover__option, .app-switch, .app-colour-picker, .app-colour-picker__wheel, .app-colour-picker__preset, .app-colour-picker__range, .app-table [data-row-action], .app-search__clear):focus-visible,
+  :is(.app-field__input, .app-btn, .app-tab, .app-menu__item, .app-popover__option, .app-switch, .app-colour-picker, .app-colour-picker__wheel, .app-colour-picker__preset, .app-colour-picker__range, .app-place-picture, .app-place-picture__range, .app-table [data-row-action], .app-search__clear):focus-visible,
   .app-visually-hidden:focus-visible + .app-pick-file__label {
     outline: 2px solid Highlight;
   }
