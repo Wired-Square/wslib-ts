@@ -44,7 +44,7 @@ scripts/ci.sh
 ```
 
 `scripts/ci.sh` is the CI definition: the lockfile, the commit-message and dossier gates, no runtime dependencies in
-the packages but appliance-ui's `uqr`, no peers in tokens, appliance-types or chart, only the optional `@tauri-apps/api` in mcp-bridge and only the optional `solid-js` in canvas and icons and the optional `react` and `solid-js` in store, then `npm run check`. `--tag` adds `npm run floor`. Run it before every push,
+the packages but appliance-ui's `uqr`, no peers in tokens, appliance-types or chart, only the optional `solid-js` and `vitest` in kit, the optional `@tauri-apps/api` in mcp-bridge, the optional `react`, `react-dom` and `solid-js` in canvas, the optional `solid-js` in icons and the optional `react` and `solid-js` in store, then `npm run check`. `--tag` adds `npm run floor`. Run it before every push,
 once per clone:
 
 ```sh
@@ -52,9 +52,9 @@ git config core.hooksPath scripts/hooks
 ```
 
 `npm run floor` (needs the network) reruns the typecheck, the tests and the fixture in a temp install of the oldest
-versions the ranges claim, once per package: for the kit, solid-js 1.9.11, vitest 4.1.2, vite 6.4.1, and
+versions the ranges claim, once per package: for the kit, solid-js 1.9.11, vitest 3.2.0, vite 6.4.1, and
 vite-plugin-solid 2.11.10 with babel-preset-solid 1.9.10; for the canvas and the icons' Solid glyphs, the kit's floors; for the store, the kit's Solid floors and react and react-dom 19.0.0; for appliance-ui, the
-same Solid floors, vite 8.0.0, uqr 0.1.3, and the kit 0.3.5 and appliance-types 0.1.0, packed from this checkout
+same Solid floors, vite 8.0.0, uqr 0.1.3, and the kit 0.4.0 and appliance-types 0.1.5, packed from this checkout
 while it is at them and from the registry past them. The kit's and the canvas's runs leave appliance-ui out of the
 fixture.
 

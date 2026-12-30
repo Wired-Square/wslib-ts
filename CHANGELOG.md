@@ -2,6 +2,12 @@
 
 ## `@wired-square/kit`
 
+### 0.4.24
+
+- The optional `vitest` peer takes 3.2 as well as 4 and 5.
+- `solid-js` is an optional peer, as `./core` needs nothing installed beside it. An app that uses the components still
+  installs `solid-js` itself; one that leaves it out now fails at build rather than getting an install warning.
+
 ### 0.4.23
 
 - `SelectOrAdd` with no form around it closes its text box to the list on a click elsewhere, such as on a Save button,

@@ -18,6 +18,8 @@ Point the scope at the mirror in the app's `.npmrc`, with a read token:
 npm install @wired-square/kit solid-js
 ```
 
+An app that uses only `./core` leaves `solid-js` out.
+
 npm 10's `npm install` can fail with "Cannot read properties of null (reading 'edgesOut')" over the optional `vitest`
 peer. `npm ci` and npm 11 are unaffected.
 
@@ -274,8 +276,10 @@ its own `afterEach(unmountAll)`.
 
 ## Peers
 
-- `solid-js` ^1.9.11
-- `vitest` ^4.0.0 || ^5.0.0, optional, for `./testing` and `./testing/setup`
+- `solid-js` ^1.9.11, optional, for `.` and the `./testing` entries.
+- `vitest` ^3.2.0 || ^4.0.0 || ^5.0.0, optional, for `./testing` and `./testing/setup`.
+
+`./core` needs neither.
 
 ## Moved names
 
