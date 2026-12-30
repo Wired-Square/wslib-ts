@@ -310,6 +310,9 @@ It does not ask about a navigation with `replace`, as after a delete or a sign-o
 one to a path where `keptAt` says nothing is lost. It reads Back and Forward from the address bar, so it suits the
 router's `Router`, not its `HashRouter`.
 
+The router tells Back and Forward by an entry number it takes from `history.length`, which browsers stop at 50. Past
+that it reports neither, so nothing is asked, unless the app numbers its history entries itself.
+
 ## Testing
 
 With vitest and jsdom, name the setup in `setupFiles`, then mount and find things by their words:
