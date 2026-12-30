@@ -134,9 +134,13 @@ same wording:
 ```
 
 `onValue` hears only what was chosen or typed: `""` for the empty choice and as the text box opens, and the value held
-before when the Back button or Escape leaves it. A `value` outside `options` is listed after them. The text box closes
-when the caller changes `value` outside `onValue`, or when `options` gain the value typed, so refreshing both after a
-save returns to the list. It folds no capitals or spaces: what counts as the same wording is the app's rule.
+before when the Back button or Escape leaves it. A `value` outside `options` is listed after them, and stays there when
+another is chosen until the options change.
+
+The text box closes when the caller changes `value` outside `onValue`, or when `options` gain the value typed, so
+refreshing both after a save returns to the list. It closes too when the form around it is submitted with the box blank
+or holding a value already in `options`; a new value stays in the box, so a refused save can be corrected. It folds no
+capitals or spaces: what counts as the same wording is the app's rule.
 
 ## Menus
 

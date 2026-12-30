@@ -309,3 +309,117 @@ test("a Form submits from the text box and not from the back button", () => {
   field("Team").form!.requestSubmit();
   expect(act).toHaveBeenCalledOnce();
 });
+
+function inForm(value = "", options = ["Ann", "Bo"], onSubmit = (_held: string) => {}) {
+  const [held, setHeld] = createSignal(value);
+  const [inUse, setInUse] = createSignal<readonly string[]>(options);
+  const onValue = vi.fn(setHeld);
+  const [shown, setShown] = createSignal(true);
+  const root = mount(() => (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSubmit(held());
+      }}
+    >
+      {shown() && <SelectOrAdd label="Team" value={held()} onValue={onValue} options={inUse()} />}
+      <button>Save</button>
+    </form>
+  ));
+  return { form: root.querySelector("form")!, held, setInUse, setShown, onValue };
+}
+
+for (const [what, typed, words] of [
+  ["a value already in use", "Bo", "Bo"],
+  ["nothing", "", NONE],
+] as const) {
+  test(`a submit with ${what} in the text box closes it to the list, telling the caller nothing more`, () => {
+    const onSubmit = vi.fn();
+    const { form, held, onValue } = inForm("Ann", undefined, onSubmit);
+    choose(ADD);
+    form.addEventListener("submit", () => onSubmit(held()));
+    if (typed) type("Team", typed);
+    onValue.mockClear();
+    form.requestSubmit();
+    expect(listing()).toBe(true);
+    expect(chosen()).toBe(words);
+    expect(document.activeElement).toBe(control());
+    expect(onValue).not.toHaveBeenCalled();
+    expect(onSubmit.mock.calls, "handlers before and after the component's own").toEqual([[typed], [typed]]);
+  });
+}
+
+test("a submit from outside the text box closes it and leaves focus where it was", () => {
+  const { form } = inForm();
+  choose(ADD);
+  button("Save").focus();
+  form.requestSubmit();
+  expect(listing()).toBe(true);
+  expect(document.activeElement).toBe(button("Save"));
+});
+
+test("a submit with a new value keeps the text box open and focused, so a refused save can be corrected", () => {
+  const { form, held } = inForm();
+  choose(ADD);
+  type("Team", "Cy");
+  form.requestSubmit();
+  expect(listing()).toBe(false);
+  expect(document.activeElement).toBe(control());
+  expect(held()).toBe("Cy");
+});
+
+test("the text box listens to its form only while it is open", () => {
+  const { form, setShown } = inForm();
+  const added = vi.spyOn(form, "addEventListener");
+  const removed = vi.spyOn(form, "removeEventListener");
+  const listening = () => added.mock.calls.length - removed.mock.calls.length;
+  choose(ADD);
+  expect(listening()).toBe(1);
+  press("Escape");
+  expect(listening()).toBe(0);
+  choose(ADD);
+  setShown(false);
+  expect(added).toHaveBeenCalledTimes(2);
+  expect(listening()).toBe(0);
+});
+
+test("a value the caller gave leaves the list once new options lack it and another is chosen", () => {
+  const { setInUse } = teams("Old", ["Ann", "Old"]);
+  choose("Ann");
+  setInUse(["Old", "Ann"]);
+  expect(drawn(), "the same options in another order").toEqual([NONE, "Old", "Ann", ADD]);
+  setInUse(["Ann"]);
+  expect(drawn()).toEqual([NONE, "Ann", ADD]);
+  expect(chosen()).toBe("Ann");
+});
+
+test("a value outside the options stays listed as they load, and re-choosable across an equal refetch", () => {
+  const { setInUse } = teams("Old", []);
+  setInUse(["Ann", "Bo"]);
+  expect(chosen()).toBe("Old");
+  choose("Ann");
+  setInUse(["Ann", "Bo"]);
+  expect(drawn()).toEqual([NONE, "Ann", "Bo", "Old", ADD]);
+  setInUse(["Ann"]);
+  expect(drawn()).toEqual([NONE, "Ann", ADD]);
+});
+
+test("a save that swaps the held value for the typed one in the options lists only what is in use", () => {
+  const { setInUse } = adding("Old", ["Ann", "Old"]);
+  type("Team", "Cy");
+  setInUse(["Ann", "Cy"]);
+  expect(drawn()).toEqual([NONE, "Ann", "Cy", ADD]);
+  expect(chosen()).toBe("Cy");
+});
+
+test("going back after the options changed restores the held value, listed and re-choosable", () => {
+  const { setInUse } = teams("Old", ["Ann", "Bo"]);
+  choose("Bo");
+  choose(ADD);
+  type("Team", "Cy");
+  setInUse(["Ann"]);
+  press("Escape");
+  expect(chosen()).toBe("Bo");
+  choose("Ann");
+  expect(drawn()).toEqual([NONE, "Ann", "Bo", ADD]);
+});
