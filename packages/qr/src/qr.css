@@ -1,0 +1,16 @@
+/*
+ * The QR code's styles, in the `qr` cascade layer, so an app's unlayered rule
+ * wins whatever the import order.
+ */
+
+@layer qr {
+
+.app-qr-code {
+  width: 12rem;
+  max-width: 100%;
+  height: auto;
+  background: var(--app-qr-light);
+  fill: var(--app-qr-dark);
+}
+
+}

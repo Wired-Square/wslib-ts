@@ -1,9 +1,11 @@
 import "@wired-square/kit/theme.css";
 import "@wired-square/kit/kit.css";
+import "@wired-square/qr/qr.css";
 
 import { Button, Notice, Refusal as KitRefusal, Row, SchemePicker, ScreenBoundary, Section, Stack, Text, applyScheme } from "@wired-square/kit";
 import { Refusal, refusalMessage } from "@wired-square/kit/core";
 import { check } from "@wired-square/icons/solid";
+import { QrCode } from "@wired-square/qr";
 import { createSignal } from "solid-js";
 import type { JSX } from "solid-js";
 import { render } from "solid-js/web";
@@ -29,6 +31,7 @@ function App() {
             {presses()}
           </Text>
         </Row>
+        <QrCode value="https://example.test/" label="Link to the example" />
         <ScreenBoundary pathname={() => "/"}>
           <Refused />
         </ScreenBoundary>

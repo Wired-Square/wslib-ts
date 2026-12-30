@@ -920,6 +920,14 @@ trash, unlock and x. `./sprite.svg` holds each as a `<symbol id="icon-<name>">` 
 camelCase, behind the `solid` export condition, with `solid-js` an optional peer. `--icon-stroke` sets the stroke's
 width; `--icon-sun` and `--icon-cloud` colour the sun and cloud parts.
 
+## `@wired-square/qr`
+
+### 0.1.0
+
+`QrCode` draws `value` as an SVG QR code named by `label`, with medium error correction and a four-module border, in
+`--app-qr-dark` on `--app-qr-light` from kit's `theme.css`. It ships as TSX behind the `solid` export condition, its
+styles in `./qr.css` in the cascade layer `qr`. `solid-js` is its peer, and `uqr`, the encoder, its one dependency.
+
 ## `@wired-square/store`
 
 ### 0.1.0

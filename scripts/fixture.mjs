@@ -1,5 +1,5 @@
-// Builds fixtures/consumer against the kit, the canvas, the icons and appliance-ui as installed
-// packages: packed, so `files` is what ships, and copied into node_modules
+// Builds fixtures/consumer against the kit, the canvas, the icons, the QR code and appliance-ui as
+// installed packages: packed, so `files` is what ships, and copied into node_modules
 // rather than linked, since vite treats a linked workspace as the app's own
 // source and would prove nothing about the `solid` export condition.
 // KIT_MODULES names another node_modules to take solid-js, vite,
@@ -49,11 +49,10 @@ try {
   mkdirSync(join(modules, "@tauri-apps"));
   symlinkSync(join(repo, "node_modules/@tauri-apps/api"), join(modules, "@tauri-apps/api"), "dir");
   const fromDeps = (dep) => symlinkSync(join(existsSync(join(deps, dep)) ? deps : join(repo, "node_modules"), dep), join(modules, dep), "dir");
-  if (withUi) fromDeps("uqr");
   mkdirSync(join(modules, "@types"));
-  for (const dep of ["react", "react-dom", "@types/react", "@types/react-dom"]) fromDeps(dep);
+  for (const dep of ["uqr", "react", "react-dom", "@types/react", "@types/react-dom"]) fromDeps(dep);
 
-  const packed = ["@wired-square/kit", "@wired-square/tokens", "@wired-square/mcp-bridge", "@wired-square/appliance-types", "@wired-square/canvas", "@wired-square/chart", "@wired-square/icons", "@wired-square/store"];
+  const packed = ["@wired-square/kit", "@wired-square/tokens", "@wired-square/mcp-bridge", "@wired-square/appliance-types", "@wired-square/canvas", "@wired-square/chart", "@wired-square/icons", "@wired-square/store", "@wired-square/qr"];
   for (const name of withUi ? [...packed, "@wired-square/appliance-ui"] : packed) {
     const tarball = execFileSync("npm", ["pack", "--silent", "--pack-destination", work, "-w", name], {
       cwd: repo,
@@ -280,6 +279,7 @@ try {
       ["the kit", "/node_modules/@wired-square/kit/src/Notice.tsx"],
       ["the canvas", "/node_modules/@wired-square/canvas/src/Canvas.tsx"],
       ["the icons", "/node_modules/@wired-square/icons/src/solid.tsx"],
+      ["the QR code", "/node_modules/@wired-square/qr/src/QrCode.tsx"],
     ];
     if (withUi) compiled.push(["appliance-ui", "/node_modules/@wired-square/appliance-ui/src/screens/OutboundTrust.tsx"]);
     for (const [owner, url] of compiled) {
@@ -290,7 +290,7 @@ try {
     }
     await server.waitForRequestsIdle();
     const { optimized, discovered } = server.environments.client.depsOptimizer.metadata;
-    for (const name of ["@wired-square/appliance-ui", "@wired-square/canvas", "@wired-square/icons"]) {
+    for (const name of ["@wired-square/appliance-ui", "@wired-square/canvas", "@wired-square/icons", "@wired-square/qr"]) {
       if ([...Object.keys(optimized), ...Object.keys(discovered)].some((id) => id === name || id.startsWith(`${name}/src`))) {
         problems.push(`the dev server pre-bundles ${name}, outside Solid's transform`);
       }
@@ -319,6 +319,9 @@ try {
   }
   if (!css.some((text) => text.includes(".app-canvas__pane") && text.includes("--app-canvas-dot:"))) {
     problems.push("the built stylesheet is missing canvas.css or kit's canvas tokens");
+  }
+  if (!css.some((text) => text.includes(".app-qr-code") && text.includes("--app-qr-dark:"))) {
+    problems.push("the built stylesheet is missing qr.css or kit's QR tokens");
   }
   if (css.some((text) => /@font-face|url\(/.test(text))) problems.push("the built stylesheet loads a font or a URL");
   if (scripts.some((file) => /createElement\(["']style["']\)/.test(readFileSync(join(dist, "assets", file), "utf8")))) {
@@ -357,6 +360,9 @@ try {
   if (app.querySelector("svg.fixture-check > path")?.namespaceURI !== "http://www.w3.org/2000/svg") {
     problems.push("the built app did not draw the icons' Solid check as SVG");
   }
+  if (!app.querySelector(".app-qr-code > path")?.getAttribute("d").startsWith("M4 4h1v1h-1z")) {
+    problems.push("the built app did not draw the QR code");
+  }
   if (!app.textContent.includes("Refused through core") || !app.textContent.includes("Recognised by core")) {
     problems.push("a Refusal from core and one from the root are not one class in the built app");
   }
@@ -382,6 +388,6 @@ try {
 fail("consumer fixture", problems);
 console.log(
   withUi
-    ? "consumer fixture: built against the packed kit, canvas, icons and appliance-ui; the kit's and canvas's core, canvas/react, tokens, mcp-bridge, appliance-types, chart, icons, store and appliance-ui/vite imported in plain node"
-    : "consumer fixture: built against the packed kit, canvas and icons, without appliance-ui; the kit's and canvas's core, canvas/react, tokens, mcp-bridge, appliance-types, chart, icons and store imported in plain node",
+    ? "consumer fixture: built against the packed kit, canvas, icons, qr and appliance-ui; the kit's and canvas's core, canvas/react, tokens, mcp-bridge, appliance-types, chart, icons, store and appliance-ui/vite imported in plain node"
+    : "consumer fixture: built against the packed kit, canvas, icons and qr, without appliance-ui; the kit's and canvas's core, canvas/react, tokens, mcp-bridge, appliance-types, chart, icons and store imported in plain node",
 );

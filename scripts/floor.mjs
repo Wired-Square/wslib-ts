@@ -1,4 +1,4 @@
-// Runs the kit's, the canvas's, the icons' Solid, the store's and appliance-ui's tests, and the consumer fixture, at the
+// Runs the kit's, the canvas's, the icons' Solid, the store's, the QR code's and appliance-ui's tests, and the consumer fixture, at the
 // oldest versions their peer and dependency ranges claim, each installed into a
 // temp copy so the repo's tree is untouched. appliance-ui takes the kit and
 // appliance-types packed while the workspace sits at their floor, so the kit's
@@ -45,6 +45,14 @@ const sets = [
     fixture: { FIXTURE_KIT_ONLY: "1" },
   },
   {
+    name: "qr",
+    floor: { ...solid, uqr: "0.1.3" },
+    tools: ["jsdom", "typescript", "@types/node", "vitest", "vite"],
+    entries: ["src", "test", "tsconfig.json", "vitest.config.ts"],
+    test: ["npx", ["vitest", "run"]],
+    fixture: { FIXTURE_KIT_ONLY: "1" },
+  },
+  {
     name: "appliance-ui",
     floor: { ...solid, vite: "8.0.0", uqr: "0.1.3" },
     tools: ["typescript", "@types/node", "vitest"],
@@ -84,7 +92,7 @@ for (const set of sets) {
       if (version !== set.floor[dep]) throw new Error(`${dep} installed at ${version}, not ${set.floor[dep]}`);
     }
     console.log(`${set.name} floor: ${Object.entries(set.floor).map(([dep, v]) => `${dep}@${v}`).join(", ")}`);
-    run("npx", ["tsc", "-p", "tsconfig.build.json"]);
+    if (set.entries.includes("tsconfig.build.json")) run("npx", ["tsc", "-p", "tsconfig.build.json"]);
     run("npx", ["tsc", "-p", "."]);
     run("npx", ["tsc", "-p", "test"]);
     run(...set.test);
