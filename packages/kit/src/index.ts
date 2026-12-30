@@ -90,6 +90,9 @@ export type { Selection } from "./selection";
 export { Select } from "./Select";
 export type { SelectProps } from "./Select";
 
+export { SelectOrAdd } from "./SelectOrAdd";
+export type { SelectOrAddProps } from "./SelectOrAdd";
+
 export { ShownOnce } from "./ShownOnce";
 export type { ShownOnceProps } from "./ShownOnce";
 
