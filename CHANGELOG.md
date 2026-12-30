@@ -2,6 +2,12 @@
 
 ## `@wired-square/kit`
 
+### 0.4.23
+
+- `SelectOrAdd` with no form around it closes its text box to the list on a click elsewhere, such as on a Save button,
+  while the box is blank or holds a value already in `options`. It stayed open after a save that changed neither
+  `value` nor `options`.
+
 ### 0.4.22
 
 - `SelectOrAdd`'s text box closes to the list when the form around it is submitted with the box blank or holding a value

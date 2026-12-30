@@ -17,7 +17,10 @@ export interface SelectOrAddProps {
   value: string;
   /** Called with the value chosen or typed, `""` when the text box opens, and the value held before when it is left. */
   onValue: (value: string) => void;
-  /** The values already in use. The text box closes when they gain the typed one, or its form is submitted with one of them. */
+  /**
+   * The values already in use. The text box closes when they gain the typed one, or when its form is submitted, or with
+   * no form a click lands elsewhere, while it is blank or holds one of them.
+   */
   options: readonly string[];
   /** The choice of no value; "Not given" by default. */
   empty?: string | undefined;
@@ -102,13 +105,23 @@ export function SelectOrAdd(props: SelectOrAddProps) {
 
   // Saving a value already in use, or none, may change neither `value` nor `options`.
   createEffect(() => {
-    const form = adding() && input.form;
-    if (!form) return;
-    const onSubmit = () => {
+    if (!adding()) return;
+    const form = input.form;
+    const closeIfNothingNew = () => {
       if (props.value === "" || props.options.includes(props.value)) close();
     };
-    form.addEventListener("submit", onSubmit);
-    onCleanup(() => form.removeEventListener("submit", onSubmit));
+    if (form) {
+      form.addEventListener("submit", closeIfNothingNew);
+      onCleanup(() => form.removeEventListener("submit", closeIfNothingNew));
+      return;
+    }
+    const onClick = (e: MouseEvent) => {
+      // A text selection dragged out of the box ends in a click outside it, with focus still inside.
+      if (!e.composedPath().includes(root) && !root.contains(document.activeElement)) closeIfNothingNew();
+    };
+    // Not on blur: closing before the mouse is up could move the button being pressed.
+    document.addEventListener("click", onClick, true);
+    onCleanup(() => document.removeEventListener("click", onClick, true));
   });
 
   const listed = createMemo(() => [...new Set([...props.options, given(), props.value])].filter(Boolean));
