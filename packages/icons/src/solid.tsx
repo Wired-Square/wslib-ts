@@ -91,12 +91,75 @@ export const barChart = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const batteryBang = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <rect x="2.5" y="6" width="16" height="12" rx="2"/>
+    <path d="M21.5 10.5v3"/>
+    <path d="M10.5 9.25v2.5M10.5 15h.01"/>
+  </Glyph>
+);
+
+export const batteryCharging = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <rect x="2.5" y="6" width="16" height="12" rx="2"/>
+    <path d="M21.5 10.5v3"/>
+    <path d="M11.75 9 8.5 12.25h4L9.25 15.5"/>
+  </Glyph>
+);
+
+export const batteryFull = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <rect x="2.5" y="6" width="16" height="12" rx="2"/>
+    <path d="M21.5 10.5v3"/>
+    <path d="M6.5 10v4M10.5 10v4M14.5 10v4"/>
+  </Glyph>
+);
+
+export const batteryLow = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <rect x="2.5" y="6" width="16" height="12" rx="2"/>
+    <path d="M21.5 10.5v3"/>
+    <path d="M6.5 10v4"/>
+  </Glyph>
+);
+
+export const battery = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <rect x="2.5" y="6" width="16" height="12" rx="2"/>
+    <path d="M21.5 10.5v3"/>
+  </Glyph>
+);
+
+export const bellStruck = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M6 17V11a6 6 0 0 1 12 0v6"/>
+    <path d="M3.5 17h17"/>
+    <path d="M12 5V3M10.5 20.5h3"/>
+    <path d="M3 3l18 18"/>
+  </Glyph>
+);
+
+export const bell = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M6 17V11a6 6 0 0 1 12 0v6"/>
+    <path d="M3.5 17h17"/>
+    <path d="M12 5V3M10.5 20.5h3"/>
+  </Glyph>
+);
+
 export const binary = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M5.5 5 7.5 3.5v7"/>
     <rect x="13.5" y="3.5" width="5" height="7" rx="2.5"/>
     <rect x="5.5" y="13.5" width="5" height="7" rx="2.5"/>
     <path d="M16.5 15 18.5 13.5v7"/>
+  </Glyph>
+);
+
+export const boltStruck = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M14 2.5 5.5 13.5h6l-1.5 8 8.5-11h-6z"/>
+    <path d="M3 3l18 18"/>
   </Glyph>
 );
 
@@ -144,10 +207,27 @@ export const broadcast = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const bulbStruck = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M9 16.5v-1.2A6.5 6.5 0 1 1 15 15.3v1.2z"/>
+    <path d="M9.5 19.5h5M11 21.5h2"/>
+    <path d="M3 3l18 18"/>
+  </Glyph>
+);
+
 export const bulb = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M9 16.5v-1.2A6.5 6.5 0 1 1 15 15.3v1.2z"/>
     <path d="M9.5 19.5h5M11 21.5h2"/>
+  </Glyph>
+);
+
+export const bus = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <rect x="4.5" y="3" width="15" height="15.5" rx="2"/>
+    <path d="M4.5 12h15"/>
+    <path d="M8 15.25h.01M16 15.25h.01"/>
+    <path d="M7.5 18.5V21M16.5 18.5V21M2 7.5v3M22 7.5v3"/>
   </Glyph>
 );
 
@@ -205,6 +285,24 @@ export const calendar = (props: IconProps = {}) => (
     <path d="M7.5 3.5v4M16.5 3.5v4"/>
     <path d="M3 11h18"/>
     <path d="M7.5 14.5h.01M12 14.5h.01M16.5 14.5h.01M7.5 17.5h.01M12 17.5h.01"/>
+  </Glyph>
+);
+
+export const carFront = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M6 10.5 8 4.5h8l2 6"/>
+    <rect x="4" y="10.5" width="16" height="7.5" rx="1.5"/>
+    <path d="M8 14.25h.01M16 14.25h.01"/>
+    <path d="M6.5 18v2.5M17.5 18v2.5"/>
+  </Glyph>
+);
+
+export const car = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M4.75 17H2.5V9a2 2 0 0 1 2-2H12l4 5 3.5.75a2.5 2.5 0 0 1 2 2.5V17h-2.25M9.25 17h5.5"/>
+    <path d="M2.5 12H16"/>
+    <circle cx="7" cy="17" r="2.25"/>
+    <circle cx="17" cy="17" r="2.25"/>
   </Glyph>
 );
 
@@ -367,6 +465,13 @@ export const cloudDownload = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const cloudRain = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path class="ws-icon-cloud" d="M7 19a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9.5a4.75 4.75 0 0 1 0 9.5"/>
+    <path d="M10.25 13v5M13.75 16v5"/>
+  </Glyph>
+);
+
 export const cloudUpload = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path class="ws-icon-cloud" d="M9.5 19H7a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9.5a4.75 4.75 0 0 1 0 9.5h-2.5"/>
@@ -395,6 +500,14 @@ export const compare = (props: IconProps = {}) => (
     <path d="M18 16.75V4"/>
     <path d="M9.5 9.5h5M12.5 7.5l2 2-2 2"/>
     <path d="M14.5 14.5h-5M11.5 12.5l-2 2 2 2"/>
+  </Glyph>
+);
+
+export const connector = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M7 10V3h10v7"/>
+    <rect x="5" y="10" width="14" height="11" rx="2"/>
+    <path d="M10 6v1M14 6v1"/>
   </Glyph>
 );
 
@@ -454,6 +567,22 @@ export const divide = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const doorClosed = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M5.5 19.5V3h13v16.5M2.5 19.5h3M18.5 19.5h3"/>
+    <path d="M5.5 19.5h13"/>
+    <path d="M15 11.5h.01"/>
+  </Glyph>
+);
+
+export const doorOpen = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M5.5 19.5V3h13v16.5M2.5 19.5h3M18.5 19.5h3"/>
+    <path d="M5.5 3 13 5.5V22l-7.5-2.5"/>
+    <path d="M9.75 13h.01"/>
+  </Glyph>
+);
+
 export const dotCircle = (props: IconProps = {}) => (
   <Glyph {...props}>
     <circle cx="12" cy="12" r="9"/>
@@ -490,6 +619,20 @@ export const drive = (props: IconProps = {}) => (
     <rect x="3" y="13.5" width="18" height="7" rx="1.5"/>
     <path d="M6.5 17h5M17.5 17h.01"/>
     <path d="M3.5 14 6 5h12l2.5 9"/>
+  </Glyph>
+);
+
+export const droplet = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M12 2.75C15.5 6.75 18.5 10.25 18.5 14.25a6.5 6.5 0 0 1-13 0C5.5 10.25 8.5 6.75 12 2.75z"/>
+    <path d="M9 14.25a3 3 0 0 0 3 3"/>
+  </Glyph>
+);
+
+export const droplets = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M8.5 7.5C11 10.25 13.5 12.75 13.5 16a5 5 0 0 1-10 0C3.5 12.75 6 10.25 8.5 7.5z"/>
+    <path d="M17.5 2.75c1.6 1.9 3.25 3.75 3.25 5.75a3.25 3.25 0 0 1-6.5 0c0-2 1.65-3.85 3.25-5.75z"/>
   </Glyph>
 );
 
@@ -571,6 +714,12 @@ export const flag = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const flame = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M12.5 2.5c.5 4 6 6 6 11.75a6.75 6.75 0 0 1-13.5 0c0-2.5 1.25-4.25 2.5-5.5.25 1.5 1 2.5 2.25 2.75C9.25 8 10.5 5 12.5 2.5z"/>
+  </Glyph>
+);
+
 export const flask = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M8.5 3.5h7"/>
@@ -609,6 +758,14 @@ export const folderOpen = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M3.5 19V5.5a1 1 0 0 1 1-1h4.25l2 2.5h7.25a1 1 0 0 1 1 1V10"/>
     <path d="M3.5 19 6.5 10h15l-3 9z"/>
+  </Glyph>
+);
+
+export const fuelPump = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M4.5 20.5v-15a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v15"/>
+    <path d="M2.5 20.5h13M4.5 10h9"/>
+    <path d="M13.5 13h1a2 2 0 0 1 2 2v1.5a2 2 0 0 0 4 0V9L17 5.5"/>
   </Glyph>
 );
 
@@ -1042,6 +1199,21 @@ export const portico = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const powerStruck = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M12 3v8"/>
+    <path d="M7.41 6.45A8 8 0 1 0 16.59 6.45"/>
+    <path d="M3 3l18 18"/>
+  </Glyph>
+);
+
+export const power = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M12 3v8"/>
+    <path d="M7.41 6.45A8 8 0 1 0 16.59 6.45"/>
+  </Glyph>
+);
+
 export const pullRequest = (props: IconProps = {}) => (
   <Glyph {...props}>
     <circle cx="5.5" cy="18.5" r="2.25"/>
@@ -1074,8 +1246,9 @@ export const questionCircle = (props: IconProps = {}) => (
 export const radar = (props: IconProps = {}) => (
   <Glyph {...props}>
     <circle cx="12" cy="12" r="9"/>
-    <path d="M20.69 9.67 12 12 15.8 3.84"/>
-    <circle cx="8.25" cy="14.25" r="1"/>
+    <path d="M12 12 17.79 5.11"/>
+    <path d="M11.17 7.27A4.8 4.8 0 0 0 8.91 15.68"/>
+    <circle cx="14.75" cy="15.75" r="1"/>
   </Glyph>
 );
 
@@ -1089,6 +1262,15 @@ export const refresh = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M5.07 16A8 8 0 0 1 17.14 5.87M16.84 2.38 17.14 5.87 13.66 6.18"/>
     <path d="M18.93 8A8 8 0 0 1 6.86 18.13M7.16 21.62 6.86 18.13 10.34 17.82"/>
+  </Glyph>
+);
+
+export const remoteAccount = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M12 4H5a2 2 0 0 0-2 2v12.5a2 2 0 0 0 2 2h12.5a2 2 0 0 0 2-2V12"/>
+    <path d="M14.5 9.5l6-6M15.5 3.5h5v5"/>
+    <circle cx="9.5" cy="11" r="2"/>
+    <path d="M5.25 20.5a4.25 4.25 0 0 1 8.5 0"/>
   </Glyph>
 );
 
@@ -1184,6 +1366,14 @@ export const shield = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const shortRange = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <rect x="2.5" y="5.5" width="3.5" height="13" rx="1"/>
+    <rect x="18" y="5.5" width="3.5" height="13" rx="1"/>
+    <path d="M9.25 9a6 6 0 0 1 0 6M14.75 9a6 6 0 0 0 0 6"/>
+  </Glyph>
+);
+
 export const shuffle = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M3.5 7H7c4 0 6 10 10 10h3.5M3.5 17H7c4 0 6-10 10-10h3.5"/>
@@ -1242,6 +1432,13 @@ export const sliders = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const snowflake = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M12 2.75 12 21.25M20.01 7.38 3.99 16.62M3.99 7.38 20.01 16.63"/>
+    <path d="M9.95 4.57 12 6 14.05 4.57M4.54 10.06 6.8 9 6.59 6.51M6.59 17.49 6.8 15 4.54 13.94M14.05 19.43 12 18 9.95 19.43M19.46 13.94 17.2 15 17.41 17.49M17.41 6.51 17.2 9 19.46 10.06"/>
+  </Glyph>
+);
+
 export const solenoid = (props: IconProps = {}) => (
   <Glyph {...props}>
     <rect x="3" y="6.5" width="12" height="11" rx="1.5"/>
@@ -1254,6 +1451,13 @@ export const sparkles = (props: IconProps = {}) => (
     <path d="M10 5.5c.9 4.6 2.9 6.6 7.5 7.5-4.6.9-6.6 2.9-7.5 7.5-.9-4.6-2.9-6.6-7.5-7.5 4.6-.9 6.6-2.9 7.5-7.5z"/>
     <path d="M19 3v5M16.5 5.5h5"/>
     <path d="M19.5 19.5h.01"/>
+  </Glyph>
+);
+
+export const speakerX = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M4 9.5h3L11 6v12l-4-3.5H4z"/>
+    <path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>
   </Glyph>
 );
 
@@ -1368,6 +1572,31 @@ export const text = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const thermometerCold = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M4.5 13V5.25a2.5 2.5 0 0 1 5 0V13a4.5 4.5 0 1 1-5 0z"/>
+    <path d="M7 14.5v2.25"/>
+    <path d="M17 3.5 17 11.5M20.46 5.5 13.54 9.5M13.54 5.5 20.46 9.5"/>
+  </Glyph>
+);
+
+export const thermometerHot = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M4.5 13V5.25a2.5 2.5 0 0 1 5 0V13a4.5 4.5 0 1 1-5 0z"/>
+    <path d="M7 6v10.75"/>
+    <circle class="ws-icon-sun" cx="17" cy="7.5" r="1.75"/>
+    <path class="ws-icon-sun" d="M17 2.75h.01M21.75 7.5h.01M17 12.25h.01M12.25 7.5h.01M20.36 4.14h.01M20.36 10.86h.01M13.64 10.86h.01M13.64 4.14h.01"/>
+  </Glyph>
+);
+
+export const thermometer = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M4.5 13V5.25a2.5 2.5 0 0 1 5 0V13a4.5 4.5 0 1 1-5 0z"/>
+    <path d="M7 10v6.75"/>
+    <path d="M13.5 5.5h6M13.5 9.5h3.5M13.5 13.5h6"/>
+  </Glyph>
+);
+
 export const tiles = (props: IconProps = {}) => (
   <Glyph {...props}>
     <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/>
@@ -1469,11 +1698,33 @@ export const wand = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const waves = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M3 6.5c3-3 6-3 9 0s6 3 9 0M3 12c3-3 6-3 9 0s6 3 9 0M3 17.5c3-3 6-3 9 0s6 3 9 0"/>
+  </Glyph>
+);
+
+export const wind = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M3 8.5h8a2.75 2.75 0 1 0-2.75-2.75"/>
+    <path d="M3 13h15a3 3 0 1 0-3-3"/>
+    <path d="M6.5 17.5h7"/>
+  </Glyph>
+);
+
 export const window = (props: IconProps = {}) => (
   <Glyph {...props}>
     <rect x="3" y="4" width="18" height="16" rx="2"/>
     <path d="M3 10h18"/>
     <path d="M6.75 7h.01M10.25 7h.01"/>
+  </Glyph>
+);
+
+export const wirelessStruck = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M12 18.5h.01"/>
+    <path d="M9.17 15.67A4 4 0 0 1 14.83 15.67M6.34 12.84A8 8 0 0 1 17.66 12.84M3.51 10.01A12 12 0 0 1 20.49 10.01"/>
+    <path d="M3 3l18 18"/>
   </Glyph>
 );
 

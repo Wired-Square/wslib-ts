@@ -75,6 +75,11 @@ const markup = (glyph: string) => shapes(glyph).map((shape) => shape.outerHTML);
 test.each([
   ["eye-struck", "eye"],
   ["pin-struck", "pin"],
+  ["bell-struck", "bell"],
+  ["bolt-struck", "bolt"],
+  ["bulb-struck", "bulb"],
+  ["power-struck", "power"],
+  ["wireless-struck", "wireless"],
 ])("%s is %s with a strike over it, so swapping them moves nothing", (struck, glyph) => {
   expect(markup(struck).slice(0, -1)).toEqual(markup(glyph));
 });
@@ -125,6 +130,18 @@ test.each([
   ["database-bolt", "database", 0],
   ["bust-plus", "bust-minus", 0],
   ["bust-plus", "bust-minus", 1],
+  ["battery-bang", "battery", 0],
+  ["battery-bang", "battery", 1],
+  ["battery-charging", "battery", 0],
+  ["battery-charging", "battery", 1],
+  ["battery-full", "battery", 0],
+  ["battery-full", "battery", 1],
+  ["battery-low", "battery", 0],
+  ["battery-low", "battery", 1],
+  ["speaker-x", "speaker", 0],
+  ["door-open", "door-closed", 0],
+  ["thermometer-cold", "thermometer", 0],
+  ["thermometer-hot", "thermometer", 0],
 ] as const)("%s keeps %s's shape %i, so the pair line up", (glyph, base, shape) => {
   expect(markup(glyph)).toContain(markup(base)[shape]);
 });
