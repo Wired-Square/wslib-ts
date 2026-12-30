@@ -763,6 +763,30 @@ and no peers.
 
 ## `@wired-square/icons`
 
+### 0.5.0
+
+- `circle`, `dot-circle`, `arrow-up-circle`, `play-circle`, `stop-circle`, `question-circle`, `check-square`,
+  `slash-square`, `check-double` and `divide`, for marks and states; `swap`, `swap-vertical`, `arrow-down-line`,
+  `chevrons-left`, `chevrons-right`, `chevrons-up`, `expand`, `fold` and `unfold`, for moving and resizing; `redo`,
+  `undo` mirrored.
+- `fast-forward`, `rewind`, `skip-back` and `skip-forward`, for playback; they draw filled too.
+- `list`, `list-check`, `list-filter`, `list-plus` and `list-x`; `grid`, `tiles`, `grip`, `window`, `sidebar`,
+  `sidebar-close`, `layout`, `sliders`, `bar-chart`, `line-chart`, `workflow`, `shapes`, `text-select`, `target` and
+  `crosshair`, for layout, charts and picking things out.
+- `page-code`, `page-diff`, `page-down`, `page-plus`, `page-up` and `page-x`, on `page`'s outline; `clipboard-copy`,
+  `clipboard-list` and `clipboard-paste`; `archive`, `box-in`, `drive`, `drive-download`, `drive-upload`,
+  `database-bolt`, `folder-branch`, `pull-request` and `unlink`, for files, storage and versions.
+- `key`, `lifebuoy`, `monitor`, `palette`, `pen-nib`, `radar`, `ruler`, `magnifier-frame`, `signal`, `sparkles`,
+  `wand`, `wrench`, `robot`, `bust-minus` and `bust-plus`, for tools and people.
+- `battery`, `battery-low`, `battery-full`, `battery-charging` and `battery-bang`, on one shell; `thermometer`,
+  `thermometer-cold` and `thermometer-hot`, on one tube; `door-closed` and `door-open`, in one frame; `power`, `bell`,
+  `droplet`, `droplets`, `flame`, `snowflake`, `waves`, `wind`, `cloud-rain`, `car`, `car-front`, `bus` and
+  `fuel-pump`, for states on a dashboard. `cloud-rain` takes `--icon-cloud`, and `thermometer-hot`'s sun `--icon-sun`.
+- `bell-struck`, `bolt-struck`, `bulb-struck`, `power-struck` and `wireless-struck`, each its glyph with a strike over
+  it, and `speaker-x`, so swapping them moves nothing.
+- `short-range`, `connector` and `remote-account`, plain pictures of a short-range radio link, a plug-in connector and
+  an account elsewhere, for use where a third party's mark would otherwise stand.
+
 ### 0.4.0
 
 - `shield`, `shield-bang` and `shield-check`, on one outline, for protection and its states; `pin` and `pin-struck`,
