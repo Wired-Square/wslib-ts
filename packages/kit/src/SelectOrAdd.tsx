@@ -1,4 +1,4 @@
-import { For, Show, createComputed, createEffect, createMemo, createSignal, createUniqueId, on, untrack } from "solid-js";
+import { For, Show, createComputed, createEffect, createMemo, createSignal, createUniqueId, on, onCleanup, untrack } from "solid-js";
 import { cx } from "@wired-square/kit/core";
 
 import { Button } from "./Button";
@@ -17,7 +17,7 @@ export interface SelectOrAddProps {
   value: string;
   /** Called with the value chosen or typed, `""` when the text box opens, and the value held before when it is left. */
   onValue: (value: string) => void;
-  /** The values already in use. The text box closes when a save brings the typed one into them. */
+  /** The values already in use. The text box closes when they gain the typed one, or its form is submitted with one of them. */
   options: readonly string[];
   /** The choice of no value; "Not given" by default. */
   empty?: string | undefined;
@@ -28,6 +28,8 @@ export interface SelectOrAddProps {
   /** The text box's. */
   maxlength?: number | undefined;
 }
+
+const sameMembers = (a: Set<string>, b: Set<string>) => a.size === b.size && [...a].every((member) => b.has(member));
 
 /** A labelled `<select>` of the values already in use, its last choice a text box for a new one. */
 export function SelectOrAdd(props: SelectOrAddProps) {
@@ -42,6 +44,7 @@ export function SelectOrAdd(props: SelectOrAddProps) {
   const [adding, setAdding] = createSignal(false);
   const [given, setGiven] = createSignal(untrack(() => props.value));
   let latest = given();
+  let inUse = new Set(untrack(() => props.options));
   let held = "";
   let telling = false;
   let movesFocus = false;
@@ -60,6 +63,8 @@ export function SelectOrAdd(props: SelectOrAddProps) {
     movesFocus = withFocus;
     setAdding(toAdding);
   };
+
+  const close = () => swap(false, root.contains(document.activeElement));
 
   const startAdding = () => {
     held = props.value;
@@ -83,13 +88,27 @@ export function SelectOrAdd(props: SelectOrAddProps) {
   // A write inside `onValue` runs this before `tell` returns, so `telling` marks a change as the component's own.
   createComputed(() => {
     const value = props.value;
-    const options = [...props.options];
+    const options = new Set(props.options);
     const callerChanged = !telling && value !== latest;
-    const gained = !telling && value !== "" && options.includes(value) && !knownWhileAdding.has(value);
+    const gained = !telling && value !== "" && options.has(value) && !knownWhileAdding.has(value);
+    const optionsChanged = !telling && !sameMembers(options, inUse);
+    const staysOpen = untrack(adding) && !callerChanged && !gained;
     latest = value;
+    inUse = options;
     for (const option of options) knownWhileAdding.add(option);
-    if (callerChanged) setGiven(value);
-    if (untrack(adding) && (callerChanged || gained)) swap(false, root.contains(document.activeElement));
+    if (callerChanged || optionsChanged) setGiven(staysOpen ? held : value);
+    if (untrack(adding) && !staysOpen) close();
+  });
+
+  // Saving a value already in use, or none, may change neither `value` nor `options`.
+  createEffect(() => {
+    const form = adding() && input.form;
+    if (!form) return;
+    const onSubmit = () => {
+      if (props.value === "" || props.options.includes(props.value)) close();
+    };
+    form.addEventListener("submit", onSubmit);
+    onCleanup(() => form.removeEventListener("submit", onSubmit));
   });
 
   const listed = createMemo(() => [...new Set([...props.options, given(), props.value])].filter(Boolean));
