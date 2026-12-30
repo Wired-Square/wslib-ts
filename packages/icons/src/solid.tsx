@@ -159,7 +159,7 @@ export const binary = (props: IconProps = {}) => (
 export const boltStruck = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M14 2.5 5.5 13.5h6l-1.5 8 8.5-11h-6z"/>
-    <path d="M3 3l18 18"/>
+    <path d="M3 3l3.5 3.5M17.5 17.5 21 21"/>
   </Glyph>
 );
 

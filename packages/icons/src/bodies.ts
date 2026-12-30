@@ -22,7 +22,7 @@ export const battery = '<rect x="2.5" y="6" width="16" height="12" rx="2"/><path
 export const bellStruck = '<path d="M6 17V11a6 6 0 0 1 12 0v6"/><path d="M3.5 17h17"/><path d="M12 5V3M10.5 20.5h3"/><path d="M3 3l18 18"/>';
 export const bell = '<path d="M6 17V11a6 6 0 0 1 12 0v6"/><path d="M3.5 17h17"/><path d="M12 5V3M10.5 20.5h3"/>';
 export const binary = '<path d="M5.5 5 7.5 3.5v7"/><rect x="13.5" y="3.5" width="5" height="7" rx="2.5"/><rect x="5.5" y="13.5" width="5" height="7" rx="2.5"/><path d="M16.5 15 18.5 13.5v7"/>';
-export const boltStruck = '<path d="M14 2.5 5.5 13.5h6l-1.5 8 8.5-11h-6z"/><path d="M3 3l18 18"/>';
+export const boltStruck = '<path d="M14 2.5 5.5 13.5h6l-1.5 8 8.5-11h-6z"/><path d="M3 3l3.5 3.5M17.5 17.5 21 21"/>';
 export const bolt = '<path d="M14 2.5 5.5 13.5h6l-1.5 8 8.5-11h-6z"/>';
 export const book = '<path d="M12 6.5C10 4.75 7 4.25 3 4.75v13.5c4-.5 7 0 9 1.75 2-1.75 5-2.25 9-1.75V4.75c-4-.5-7 0-9 1.75z"/><path d="M12 6.5V20"/>';
 export const bookmark = '<path d="M6.5 3.5h11v17l-5.5-4.5-5.5 4.5z"/>';

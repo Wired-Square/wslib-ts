@@ -763,6 +763,11 @@ and no peers.
 
 ## `@wired-square/icons`
 
+### 0.5.1
+
+- `bolt-struck` is redrawn with its strike behind the bolt, so the two no longer merge at text size. The bolt stays
+  where `bolt` has it.
+
 ### 0.5.0
 
 - `circle`, `dot-circle`, `arrow-up-circle`, `play-circle`, `stop-circle`, `question-circle`, `check-square`,
