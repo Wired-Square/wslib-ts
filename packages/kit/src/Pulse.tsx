@@ -1,5 +1,7 @@
-import { Show, createEffect, createSignal, on, onCleanup } from "solid-js";
+import { Show, createEffect, on } from "solid-js";
 import { ago, cx } from "@wired-square/kit/core";
+
+import { useNow } from "./useNow";
 
 export interface PulseProps {
   /** Any value whose identity changes per event; a running total beats a timestamp, which two events can share. */
@@ -49,9 +51,7 @@ export function FeedStatus(props: FeedStatusProps) {
 }
 
 function Age(props: { of: number }) {
-  const [now, setNow] = createSignal(Date.now());
-  const timer = setInterval(() => setNow(Date.now()), 1_000);
-  onCleanup(() => clearInterval(timer));
+  const now = useNow(1_000);
   // Hidden from the live region, which would otherwise announce it every second.
   return (
     <span class="app-muted" aria-hidden="true">

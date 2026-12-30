@@ -1,9 +1,10 @@
-import { createContext, createEffect, createSignal, onCleanup, useContext } from "solid-js";
+import { createContext, createMemo, createSignal, useContext } from "solid-js";
 import type { JSX } from "solid-js";
 
 import { Button } from "./Button";
 import { formatWhen } from "@wired-square/kit/core";
 import type { DateMode, RelativeWording } from "./format";
+import { useNow } from "./useNow";
 
 export interface DateModesProps {
   /** The mode shown first; default `local`. */
@@ -42,20 +43,13 @@ export function useDateModes(): Omit<Modes, "cycle"> {
 /** How every `When` below shows its time, with one clock ticking each second only while that is relative. */
 export function DateModes(props: DateModesProps) {
   const [mode, setMode] = createSignal<DateMode>(props.initial ?? "local");
-  const [now, setNow] = createSignal(Date.now());
-
-  createEffect(() => {
-    if (mode() !== "relative") return;
-    setNow(Date.now());
-    const timer = setInterval(() => setNow(Date.now()), 1_000);
-    onCleanup(() => clearInterval(timer));
-  });
+  const clock = createMemo(() => (mode() === "relative" ? useNow(1_000) : Date.now));
 
   return (
     <Modes.Provider
       value={{
         mode,
-        now,
+        now: () => clock()(),
         get locale() {
           return props.locale;
         },

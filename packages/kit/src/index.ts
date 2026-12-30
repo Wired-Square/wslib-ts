@@ -127,6 +127,8 @@ export { Toasts, toast } from "./Toast";
 export { Toggle } from "./Toggle";
 export type { ToggleProps } from "./Toggle";
 
+export { useNow } from "./useNow";
+
 export { Views, routed, viewOf } from "./Views";
 export type { Routed, View, ViewsProps } from "./Views";
 

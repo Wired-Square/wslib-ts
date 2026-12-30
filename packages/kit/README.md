@@ -181,6 +181,16 @@ value below its heading; `lead="over"` leads with the upper, as a name with a no
 <Td><StackedCell lead="over" over={rule.name} under={rule.summary} /></Td>
 ```
 
+## Ages
+
+`useNow(intervalMs)` is the time as a signal, for a value that goes stale on its own. Every caller with the same
+interval shares one clock, which stops while the page is hidden and is right at once when it is shown again:
+
+```tsx
+const now = useNow(1_000);
+<Text tone="muted">{ago(reading().at, now())}</Text>;
+```
+
 ## Toasts
 
 Mount `<Toasts />` once at the app's root, inside any `IconSet`, and raise a sentence from anywhere, with no owner

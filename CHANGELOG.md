@@ -6,6 +6,9 @@
 
 - `StackedCell` puts two short lines in one table cell, with both in its tooltip. The lower leads, or the upper with
   `lead="over"`, in the default ink whatever the cell's colour.
+- `useNow(intervalMs)` is the time as a signal, one clock per interval however many callers, stopped while the page is
+  hidden and right at once when it is shown again. `FeedStatus`'s age and `DateModes`' relative times share it, so they
+  no longer tick on a hidden page.
 
 ### 0.4.24
 
