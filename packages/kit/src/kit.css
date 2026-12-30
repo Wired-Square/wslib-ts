@@ -454,6 +454,10 @@ select.app-field__input {
   resize: vertical;
 }
 
+.app-select-or-add > .app-field__input {
+  flex: 1 1 12rem;
+}
+
 /* The file input is clipped, not `display: none`, so it keeps its tab stop; the
    ring is drawn on the label, which is what is seen. */
 .app-pick-file__label {

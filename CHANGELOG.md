@@ -2,6 +2,13 @@
 
 ## `@wired-square/kit`
 
+### 0.4.21
+
+- `SelectOrAdd` is a labelled dropdown of the values already in use whose last choice swaps it for a text box, so people
+  pick the same wording and can still add one. The Back button or Escape returns to the list and the value held before,
+  leaving a dialog around it open. The box closes by itself when the caller changes `value`, or when `options` gain the
+  value typed, as after a save. A `value` outside `options` is listed after them.
+
 ### 0.4.20
 
 - `PlacePicture` is a dialog that moves and sizes a picture in a square frame, by drag, pinch, wheel, arrow keys or a

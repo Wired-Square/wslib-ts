@@ -124,6 +124,20 @@ app writes the same classes and data attributes:
 </FieldGroup>
 ```
 
+## A list that can grow
+
+`SelectOrAdd` offers the values already in use and, as its last choice, a text box for a new one, so people pick the
+same wording:
+
+```tsx
+<SelectOrAdd label="Department" options={departments()} value={department()} onValue={setDepartment} maxlength={80} />
+```
+
+`onValue` hears only what was chosen or typed: `""` for the empty choice and as the text box opens, and the value held
+before when the Back button or Escape leaves it. A `value` outside `options` is listed after them. The text box closes
+when the caller changes `value` outside `onValue`, or when `options` gain the value typed, so refreshing both after a
+save returns to the list. It folds no capitals or spaces: what counts as the same wording is the app's rule.
+
 ## Menus
 
 A `Menu` holds `MenuItem`, `MenuItemCheckbox`, `MenuItemRadio` and `MenuItemUnavailable`, which the arrows, Home and
