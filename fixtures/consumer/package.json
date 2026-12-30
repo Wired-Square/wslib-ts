@@ -10,6 +10,7 @@
     "@wired-square/canvas": "*",
     "@wired-square/icons": "*",
     "@wired-square/kit": "*",
+    "@wired-square/qr": "*",
     "solid-js": "^1.9.17"
   },
   "devDependencies": {

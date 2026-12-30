@@ -12,8 +12,8 @@ covers using them, and `CONTRIBUTING.md` working on and publishing them.
   `CHANGELOG.md` holds a section per package.
 - `scripts/` holds the gates, the release and the mirror; repo tooling needs
   Node 22.18 or later.
-- The kit, appliance-ui, the canvas and the icons' `./solid` ship TSX source
-  behind a `solid` export condition. The kit's and the canvas's `./core`, the
+- The kit, appliance-ui, the canvas, `qr` and the icons' `./solid` ship TSX
+  source behind a `solid` export condition. The kit's and the canvas's `./core`, the
   canvas's `./react`, appliance-ui's `./vite`, the icons' names and sprite,
   tokens, mcp-bridge, appliance-types, chart and the store compile to `dist/`.
 
@@ -51,7 +51,8 @@ covers using them, and `CONTRIBUTING.md` working on and publishing them.
 - A dependency earns its place: security-critical code, a spec we would
   otherwise track, a platform binding, the ecosystem's foundation, or more
   than an afternoon's work. Otherwise write it. The packages have no runtime
-  `dependencies`, only peers, except appliance-ui's `uqr`, a QR encoder.
+  `dependencies`, only peers, except appliance-ui's and `qr`'s `uqr`, a QR
+  encoder.
   The canvas's peers, solid-js, react and react-dom, and the kit's, solid-js
   and vitest, are optional, so either's `./core` alone needs nothing; the
   icons' solid-js and the store's react and solid-js are optional too.

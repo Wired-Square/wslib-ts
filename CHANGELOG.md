@@ -2,6 +2,21 @@
 
 ## `@wired-square/kit`
 
+### 0.4.25
+
+- `StackedCell` puts two short lines in one table cell, with both in its tooltip. The lower leads, or the upper with
+  `lead="over"`, in the default ink whatever the cell's colour.
+- `useNow(intervalMs)` is the time as a signal, one clock per interval however many callers, stopped while the page is
+  hidden and right at once when it is shown again. `FeedStatus`'s age and `DateModes`' relative times share it, so they
+  no longer tick on a hidden page.
+- `passkeysWork`, `answerWithPasskey` and `makePasskey`, in `./core` too, pass a server's WebAuthn JSON to the browser
+  and its credential back, throwing the caller's sentence as a `Refusal` when the browser gives none. The options take
+  generated wire types, whose enumerations are plain strings, without a cast.
+- `createProof` retries an act each time the person confirms it is them after the server asks, and refuses it when they
+  give up. Acts that wait at once share one prompt.
+- `LeaveGuard` asks before the page is left, closed or reloaded while there is something to lose. It takes the router's
+  `useBeforeLeave` as a prop, so the kit has no router peer.
+
 ### 0.4.24
 
 - The optional `vitest` peer takes 3.2 as well as 4 and 5.
@@ -904,6 +919,14 @@ trash, unlock and x. `./sprite.svg` holds each as a `<symbol id="icon-<name>">` 
 `./glyphs/<name>.svg` each alone. `.` exports `ICON_NAMES` and `IconName`; `./solid` one function per glyph, in
 camelCase, behind the `solid` export condition, with `solid-js` an optional peer. `--icon-stroke` sets the stroke's
 width; `--icon-sun` and `--icon-cloud` colour the sun and cloud parts.
+
+## `@wired-square/qr`
+
+### 0.1.0
+
+`QrCode` draws `value` as an SVG QR code named by `label`, with medium error correction and a four-module border, in
+`--app-qr-dark` on `--app-qr-light` from kit's `theme.css`. It ships as TSX behind the `solid` export condition, its
+styles in `./qr.css` in the cascade layer `qr`. `solid-js` is its peer, and `uqr`, the encoder, its one dependency.
 
 ## `@wired-square/store`
 

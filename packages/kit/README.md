@@ -28,7 +28,7 @@ peer. `npm ci` and npm 11 are unaffected.
 | Subpath | What |
 |---|---|
 | `.` | The components and their helpers, as TSX |
-| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, and the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex` |
+| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex`, and `passkeysWork`, `answerWithPasskey` and `makePasskey` |
 | `./testing` | `mount`, `unmountAll`, `button`, `field`, `type` and `text`, as TSX |
 | `./testing/setup` | A vitest `setupFiles` entry for jsdom, as TSX |
 | `./testing/polyfills` | What jsdom lacks that the components stand on, with no `afterEach`, as TSX |
@@ -174,6 +174,23 @@ scope="rowgroup">` spanning every column of the head:
 </Table>
 ```
 
+`StackedCell` puts two short lines in one cell, so the column needs only the width of the longer. The lower leads, as a
+value below its heading; `lead="over"` leads with the upper, as a name with a note below:
+
+```tsx
+<Td><StackedCell lead="over" over={rule.name} under={rule.summary} /></Td>
+```
+
+## Ages
+
+`useNow(intervalMs)` is the time as a signal, for a value that goes stale on its own. Every caller with the same
+interval shares one clock, which stops while the page is hidden and is right at once when it is shown again:
+
+```tsx
+const now = useNow(1_000);
+<Text tone="muted">{ago(reading().at, now())}</Text>;
+```
+
 ## Toasts
 
 Mount `<Toasts />` once at the app's root, inside any `IconSet`, and raise a sentence from anywhere, with no owner
@@ -249,6 +266,52 @@ Throw `Refusal` with a sentence written for a person, and `Form`, `Confirm`, `cr
 `ScreenBoundary` and `PendingChange` show it as it is. Anything else thrown shows a fixed sentence and is logged. Mark a
 request nothing answered with `new Refusal(message, { unanswered: true })`. A transport's own error class can extend
 `Refusal`.
+
+## Passkeys and proof
+
+`answerWithPasskey` and `makePasskey` hand a server's WebAuthn options, as JSON, to the browser and give back the
+credential as JSON. The sentence each takes is the `Refusal` thrown when the browser gives no credential, since its own
+error says only that the person cancelled or no passkey matched. Offer either only where `passkeysWork()`, which is
+false outside a secure context:
+
+```ts
+await signIn(await answerWithPasskey(options, "No passkey was used. Try again when you are ready."));
+```
+
+`createProof` is for a server that asks the person to confirm it is them before some acts. Make one for the app, wrap
+each such act in `proved`, and show a prompt while `asked()` is defined, calling it with `true` once they have
+confirmed or `false` when they give up:
+
+```tsx
+export const { proved, asked } = createProof({
+  needsProof: (error) => error instanceof ApiError && error.code === "reauthentication_required",
+  refused: "Not done: that needs you to confirm it is you first.",
+});
+
+<Show when={asked()}>{(answer) => <ProveItsYou onProved={() => answer()(true)} onClose={() => answer()(false)} />}</Show>;
+await proved(() => removePasskey(id));
+```
+
+Acts that wait at once share one prompt, and its answer settles them all.
+
+## Leaving with something unsaved
+
+`LeaveGuard` asks before the page is left, closed or reloaded while `when` holds. Its children say what is lost, and
+`title` and `verb` reword the question. The kit has no router, so the app hands it `useBeforeLeave` from
+`@solidjs/router`, 0.15 or 1.0:
+
+```tsx
+<LeaveGuard when={dirty()} useBeforeLeave={useBeforeLeave} keptAt={(path) => path.startsWith("/messages/")}>
+  Your changes to this rule are not saved.
+</LeaveGuard>
+```
+
+It does not ask about a navigation with `replace`, as after a delete or a sign-out, one that stays on the same path, or
+one to a path where `keptAt` says nothing is lost. It reads Back and Forward from the address bar, so it suits the
+router's `Router`, not its `HashRouter`.
+
+The router tells Back and Forward by an entry number it takes from `history.length`, which browsers stop at 50. Past
+that it reports neither, so nothing is asked, unless the app numbers its history entries itself.
 
 ## Testing
 

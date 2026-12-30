@@ -43,6 +43,9 @@ export type { KitIcons } from "./icons";
 export { Grid, GridSpan, Row, Stack } from "./Layout";
 export type { GridProps, GridSpanProps, LayoutElement, RowProps, Space, StackProps } from "./Layout";
 
+export { LeaveGuard } from "./LeaveGuard";
+export type { LeaveEvent, LeaveGuardProps } from "./LeaveGuard";
+
 export { Loaded } from "./Loaded";
 
 export { Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, MenuNotice, MenuSeparator } from "./Menu";
@@ -66,6 +69,9 @@ export { readPicture } from "./square";
 
 export { Progress } from "./Progress";
 export type { ProgressProps } from "./Progress";
+
+export { createProof } from "./proof";
+export type { Proof, ProofAnswer, ProofOptions } from "./proof";
 
 export { FeedStatus, Pulse } from "./Pulse";
 export type { FeedStatusProps, PulseProps } from "./Pulse";
@@ -96,6 +102,9 @@ export type { SelectOrAddProps } from "./SelectOrAdd";
 export { ShownOnce } from "./ShownOnce";
 export type { ShownOnceProps } from "./ShownOnce";
 
+export { StackedCell } from "./StackedCell";
+export type { StackedCellProps } from "./StackedCell";
+
 export { StatusMark } from "./StatusMark";
 export type { StatusMarkProps } from "./StatusMark";
 
@@ -123,6 +132,8 @@ export { Toasts, toast } from "./Toast";
 
 export { Toggle } from "./Toggle";
 export type { ToggleProps } from "./Toggle";
+
+export { useNow } from "./useNow";
 
 export { Views, routed, viewOf } from "./Views";
 export type { Routed, View, ViewsProps } from "./Views";
