@@ -278,6 +278,22 @@ false outside a secure context:
 await signIn(await answerWithPasskey(options, "No passkey was used. Try again when you are ready."));
 ```
 
+`createProof` is for a server that asks the person to confirm it is them before some acts. Make one for the app, wrap
+each such act in `proved`, and show a prompt while `asked()` is defined, calling it with `true` once they have
+confirmed or `false` when they give up:
+
+```tsx
+export const { proved, asked } = createProof({
+  needsProof: (error) => error instanceof ApiError && error.code === "reauthentication_required",
+  refused: "Not done: that needs you to confirm it is you first.",
+});
+
+<Show when={asked()}>{(answer) => <ProveItsYou onProved={() => answer()(true)} onClose={() => answer()(false)} />}</Show>;
+await proved(() => removePasskey(id));
+```
+
+Acts that wait at once share one prompt, and its answer settles them all.
+
 ## Testing
 
 With vitest and jsdom, name the setup in `setupFiles`, then mount and find things by their words:

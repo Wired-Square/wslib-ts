@@ -67,6 +67,9 @@ export { readPicture } from "./square";
 export { Progress } from "./Progress";
 export type { ProgressProps } from "./Progress";
 
+export { createProof } from "./proof";
+export type { Proof, ProofAnswer, ProofOptions } from "./proof";
+
 export { FeedStatus, Pulse } from "./Pulse";
 export type { FeedStatusProps, PulseProps } from "./Pulse";
 

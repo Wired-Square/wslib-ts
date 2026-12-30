@@ -12,6 +12,8 @@
 - `passkeysWork`, `answerWithPasskey` and `makePasskey`, in `./core` too, pass a server's WebAuthn JSON to the browser
   and its credential back, throwing the caller's sentence as a `Refusal` when the browser gives none. The options take
   generated wire types, whose enumerations are plain strings, without a cast.
+- `createProof` retries an act each time the person confirms it is them after the server asks, and refuses it when they
+  give up. Acts that wait at once share one prompt.
 
 ### 0.4.24
 
