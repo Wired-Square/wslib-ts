@@ -96,6 +96,9 @@ export type { SelectOrAddProps } from "./SelectOrAdd";
 export { ShownOnce } from "./ShownOnce";
 export type { ShownOnceProps } from "./ShownOnce";
 
+export { StackedCell } from "./StackedCell";
+export type { StackedCellProps } from "./StackedCell";
+
 export { StatusMark } from "./StatusMark";
 export type { StatusMarkProps } from "./StatusMark";
 

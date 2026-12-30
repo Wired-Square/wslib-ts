@@ -2,6 +2,11 @@
 
 ## `@wired-square/kit`
 
+### 0.4.25
+
+- `StackedCell` puts two short lines in one table cell, with both in its tooltip. The lower leads, or the upper with
+  `lead="over"`, in the default ink whatever the cell's colour.
+
 ### 0.4.24
 
 - The optional `vitest` peer takes 3.2 as well as 4 and 5.

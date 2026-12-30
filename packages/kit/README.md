@@ -174,6 +174,13 @@ scope="rowgroup">` spanning every column of the head:
 </Table>
 ```
 
+`StackedCell` puts two short lines in one cell, so the column needs only the width of the longer. The lower leads, as a
+value below its heading; `lead="over"` leads with the upper, as a name with a note below:
+
+```tsx
+<Td><StackedCell lead="over" over={rule.name} under={rule.summary} /></Td>
+```
+
 ## Toasts
 
 Mount `<Toasts />` once at the app's root, inside any `IconSet`, and raise a sentence from anywhere, with no owner
