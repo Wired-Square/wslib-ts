@@ -423,3 +423,57 @@ test("going back after the options changed restores the held value, listed and r
   choose("Ann");
   expect(drawn()).toEqual([NONE, "Ann", "Bo", ADD]);
 });
+
+function clickOutside(focusing = true) {
+  const save = document.createElement("button");
+  document.body.append(save);
+  save.addEventListener("click", (e) => e.stopPropagation());
+  if (focusing) save.focus();
+  save.click();
+  save.remove();
+}
+
+for (const [what, typed, words] of [
+  ["a value already in use", "Bo", "Bo"],
+  ["nothing", "", NONE],
+] as const) {
+  test(`with no form, a click elsewhere with ${what} in the text box closes it, telling the caller nothing more`, () => {
+    const { onValue } = adding("Ann");
+    if (typed) type("Team", typed);
+    onValue.mockClear();
+    clickOutside();
+    expect(listing()).toBe(true);
+    expect(chosen()).toBe(words);
+    expect(onValue).not.toHaveBeenCalled();
+  });
+}
+
+test("with no form, a click elsewhere with a new value keeps the text box open", () => {
+  const { held } = adding();
+  type("Team", "Cy");
+  clickOutside();
+  expect(listing()).toBe(false);
+  expect(held()).toBe("Cy");
+});
+
+test("with no form, a text selection dragged out of the text box leaves it open", () => {
+  adding();
+  type("Team", "Bo");
+  clickOutside(false);
+  expect(listing()).toBe(false);
+});
+
+test("with no form, the back button restores the held value even where a click leaves it unfocused", () => {
+  const { held } = adding("Ann");
+  control().blur();
+  button(BACK).click();
+  expect(listing()).toBe(true);
+  expect(held()).toBe("Ann");
+});
+
+test("in a form, only a submit closes the text box, not a click elsewhere", () => {
+  inForm();
+  choose(ADD);
+  clickOutside();
+  expect(listing()).toBe(false);
+});
