@@ -294,6 +294,22 @@ await proved(() => removePasskey(id));
 
 Acts that wait at once share one prompt, and its answer settles them all.
 
+## Leaving with something unsaved
+
+`LeaveGuard` asks before the page is left, closed or reloaded while `when` holds. Its children say what is lost, and
+`title` and `verb` reword the question. The kit has no router, so the app hands it `useBeforeLeave` from
+`@solidjs/router`, 0.15 or 1.0:
+
+```tsx
+<LeaveGuard when={dirty()} useBeforeLeave={useBeforeLeave} keptAt={(path) => path.startsWith("/messages/")}>
+  Your changes to this rule are not saved.
+</LeaveGuard>
+```
+
+It does not ask about a navigation with `replace`, as after a delete or a sign-out, one that stays on the same path, or
+one to a path where `keptAt` says nothing is lost. It reads Back and Forward from the address bar, so it suits the
+router's `Router`, not its `HashRouter`.
+
 ## Testing
 
 With vitest and jsdom, name the setup in `setupFiles`, then mount and find things by their words:

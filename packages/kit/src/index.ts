@@ -43,6 +43,9 @@ export type { KitIcons } from "./icons";
 export { Grid, GridSpan, Row, Stack } from "./Layout";
 export type { GridProps, GridSpanProps, LayoutElement, RowProps, Space, StackProps } from "./Layout";
 
+export { LeaveGuard } from "./LeaveGuard";
+export type { LeaveEvent, LeaveGuardProps } from "./LeaveGuard";
+
 export { Loaded } from "./Loaded";
 
 export { Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, MenuNotice, MenuSeparator } from "./Menu";

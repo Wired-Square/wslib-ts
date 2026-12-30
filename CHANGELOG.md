@@ -14,6 +14,8 @@
   generated wire types, whose enumerations are plain strings, without a cast.
 - `createProof` retries an act each time the person confirms it is them after the server asks, and refuses it when they
   give up. Acts that wait at once share one prompt.
+- `LeaveGuard` asks before the page is left, closed or reloaded while there is something to lose. It takes the router's
+  `useBeforeLeave` as a prop, so the kit has no router peer.
 
 ### 0.4.24
 
