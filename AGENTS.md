@@ -52,9 +52,9 @@ covers using them, and `CONTRIBUTING.md` working on and publishing them.
   otherwise track, a platform binding, the ecosystem's foundation, or more
   than an afternoon's work. Otherwise write it. The packages have no runtime
   `dependencies`, only peers, except appliance-ui's `uqr`, a QR encoder.
-  The canvas's peers, solid-js, react and react-dom, are optional, so
-  `./core` alone needs nothing; the icons' solid-js and the store's react
-  and solid-js are optional too.
+  The canvas's peers, solid-js, react and react-dom, and the kit's, solid-js
+  and vitest, are optional, so either's `./core` alone needs nothing; the
+  icons' solid-js and the store's react and solid-js are optional too.
 - No component names a colour; every value it draws is an `--app-*` token.
   A new token or export arrives only with the component that needs it.
 - When a name moves between packages, the old home re-exports it for one

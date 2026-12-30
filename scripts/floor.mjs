@@ -14,7 +14,7 @@ const solid = { "solid-js": "1.9.11", "vite-plugin-solid": "2.11.10", "babel-pre
 const sets = [
   {
     name: "kit",
-    floor: { ...solid, vitest: "4.1.2", vite: "6.4.1" },
+    floor: { ...solid, vitest: "3.2.0", vite: "6.4.1" },
     tools: ["jsdom", "typescript", "@types/node"],
     entries: ["src", "test", "tsconfig.json", "tsconfig.build.json", "vitest.config.ts"],
     test: ["npx", ["vitest", "run"]],

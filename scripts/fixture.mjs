@@ -21,8 +21,8 @@ const deps = process.env.KIT_MODULES ?? join(repo, "node_modules");
 const { build, createServer } = await import(pathToFileURL(join(deps, "vite/dist/node/index.js")).href);
 // Real path: vite 6 refuses to serve a file whose resolved path lies outside a symlinked root, as macOS's tmpdir is.
 const work = realpathSync(mkdtempSync(join(tmpdir(), "kit-consumer-")));
-// Apart from `work`, so that node finds no solid-js or react up the tree from the canvas's core.
-const bare = mkdtempSync(join(tmpdir(), "canvas-core-"));
+// Apart from `work`, so that node finds no solid-js or react up the tree from a package that should need neither.
+const bare = mkdtempSync(join(tmpdir(), "kit-bare-"));
 const problems = [];
 const withUi = !process.env.FIXTURE_KIT_ONLY;
 
@@ -63,6 +63,15 @@ try {
     execFileSync("tar", ["-xzf", join(work, tarball), "-C", join(modules, name), "--strip-components", "1"]);
   }
 
+  const runsAlone = (name, script) => {
+    cpSync(join(modules, name), join(bare, "node_modules", name), { recursive: true });
+    try {
+      return execFileSync("node", ["--input-type=module", "-e", script], { cwd: bare, encoding: "utf8" }) === "true";
+    } catch {
+      return false;
+    }
+  };
+
   const plain = `
     const { Refusal, unanswered } = await import("@wired-square/kit/core");
     const refusal = new Refusal("x", { unanswered: true });
@@ -71,6 +80,7 @@ try {
   if (execFileSync("node", ["--input-type=module", "-e", plain], { cwd: work, encoding: "utf8" }) !== "true") {
     problems.push("plain node imported @wired-square/kit/core, but its Refusal misbehaved");
   }
+  if (!runsAlone("@wired-square/kit", plain)) problems.push("@wired-square/kit/core needs a package beside it, where it should need none");
 
   const tokens = `
     const { light, dark } = await import("@wired-square/tokens");
@@ -104,8 +114,7 @@ try {
     problems.push("plain node imported @wired-square/canvas/core, but its floatingAnchors misbehaved");
   }
   if (!existsSync(join(modules, "@wired-square/canvas/dist/core.d.ts"))) problems.push("the packed canvas's core carries no types");
-  cpSync(join(modules, "@wired-square/canvas"), join(bare, "node_modules/@wired-square/canvas"), { recursive: true });
-  if (execFileSync("node", ["--input-type=module", "-e", canvasCore], { cwd: bare, encoding: "utf8" }) !== "true") {
+  if (!runsAlone("@wired-square/canvas", canvasCore)) {
     problems.push("@wired-square/canvas/core needs a package beside it, where it should need neither solid-js nor react");
   }
 
@@ -196,8 +205,7 @@ try {
     store.setState((s) => ({ count: s.count + 1 }));
     process.stdout.write(String(seen.join() === "0,1" && store.getState().label === "a" && shallow([1], [1])));
   `;
-  cpSync(join(modules, "@wired-square/store"), join(bare, "node_modules/@wired-square/store"), { recursive: true });
-  if (execFileSync("node", ["--input-type=module", "-e", store], { cwd: bare, encoding: "utf8" }) !== "true") {
+  if (!runsAlone("@wired-square/store", store)) {
     problems.push("plain node imported @wired-square/store alone, but its store misbehaved");
   }
   const bindings = `
