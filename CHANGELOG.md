@@ -9,6 +9,9 @@
 - `useNow(intervalMs)` is the time as a signal, one clock per interval however many callers, stopped while the page is
   hidden and right at once when it is shown again. `FeedStatus`'s age and `DateModes`' relative times share it, so they
   no longer tick on a hidden page.
+- `passkeysWork`, `answerWithPasskey` and `makePasskey`, in `./core` too, pass a server's WebAuthn JSON to the browser
+  and its credential back, throwing the caller's sentence as a `Refusal` when the browser gives none. The options take
+  generated wire types, whose enumerations are plain strings, without a cast.
 
 ### 0.4.24
 

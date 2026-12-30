@@ -28,7 +28,7 @@ peer. `npm ci` and npm 11 are unaffected.
 | Subpath | What |
 |---|---|
 | `.` | The components and their helpers, as TSX |
-| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, and the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex` |
+| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex`, and `passkeysWork`, `answerWithPasskey` and `makePasskey` |
 | `./testing` | `mount`, `unmountAll`, `button`, `field`, `type` and `text`, as TSX |
 | `./testing/setup` | A vitest `setupFiles` entry for jsdom, as TSX |
 | `./testing/polyfills` | What jsdom lacks that the components stand on, with no `afterEach`, as TSX |
@@ -266,6 +266,17 @@ Throw `Refusal` with a sentence written for a person, and `Form`, `Confirm`, `cr
 `ScreenBoundary` and `PendingChange` show it as it is. Anything else thrown shows a fixed sentence and is logged. Mark a
 request nothing answered with `new Refusal(message, { unanswered: true })`. A transport's own error class can extend
 `Refusal`.
+
+## Passkeys and proof
+
+`answerWithPasskey` and `makePasskey` hand a server's WebAuthn options, as JSON, to the browser and give back the
+credential as JSON. The sentence each takes is the `Refusal` thrown when the browser gives no credential, since its own
+error says only that the person cancelled or no passkey matched. Offer either only where `passkeysWork()`, which is
+false outside a secure context:
+
+```ts
+await signIn(await answerWithPasskey(options, "No passkey was used. Try again when you are ready."));
+```
 
 ## Testing
 
