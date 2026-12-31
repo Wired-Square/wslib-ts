@@ -501,6 +501,12 @@ export const cog = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const coil = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M3 3H15A4.5 4.5 0 0 1 15 12H9A4.5 4.5 0 0 0 9 21H21"/>
+  </Glyph>
+);
+
 export const compare = (props: IconProps = {}) => (
   <Glyph {...props}>
     <circle cx="6" cy="5" r="2.25"/>
@@ -1087,6 +1093,12 @@ export const network = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const notEqual = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M3 8h18M3 16h18M7 21 17 3"/>
+  </Glyph>
+);
+
 export const overcast = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path class="ws-icon-sun" d="M6.12 10.99A3.5 3.5 0 0 1 11.78 6.88"/>
@@ -1272,6 +1284,14 @@ export const pump = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M15.48 10A6.5 6.5 0 1 1 10 7H20.5V10z"/>
     <circle cx="10" cy="13.5" r="1.75"/>
+  </Glyph>
+);
+
+export const pylonLarge = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M5.5 21.5 11 2.5h2l5.5 19"/>
+    <path d="M5 8V6h14v2M2.5 13v-2h19v2"/>
+    <path d="M9 13.5 18.5 21.5M15 13.5 5.5 21.5"/>
   </Glyph>
 );
 

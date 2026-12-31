@@ -849,6 +849,8 @@ and no peers.
 
 - `house`, `floorplan`, `access-card` and `hvac`, for a building, its plan, its door cards and its heating and cooling;
   `pylon` and `generator`, for the grid connection and backup power.
+- `pylon-large`, a second pylon with two arms, for about 40px and up, where `pylon`'s one arm looks bare; `coil`, a run
+  of buried pipe, for a ground loop; and `not-equal`.
 
 ### 0.5.1
 

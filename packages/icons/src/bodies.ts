@@ -68,6 +68,7 @@ export const cloudRain = '<path style="stroke: var(--icon-cloud, currentColor)" 
 export const cloudUpload = '<path style="stroke: var(--icon-cloud, currentColor)" d="M9.5 19H7a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9.5a4.75 4.75 0 0 1 0 9.5h-2.5"/><path d="M12 21V12.5M9 15.5l3-3 3 3"/>';
 export const cloud = '<path style="stroke: var(--icon-cloud, currentColor)" d="M7 19a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9.5a4.75 4.75 0 0 1 0 9.5z"/>';
 export const cog = '<path d="M9.84 5.34 10.02 2.71 13.98 2.71 14.16 5.34 16.68 6.8 19.06 5.64 21.04 9.06 18.85 10.54 18.85 13.46 21.04 14.94 19.06 18.36 16.68 17.2 14.16 18.66 13.98 21.29 10.02 21.29 9.84 18.66 7.32 17.2 4.94 18.36 2.96 14.94 5.15 13.46 5.15 10.54 2.96 9.06 4.94 5.64 7.32 6.8z"/><circle cx="12" cy="12" r="3"/>';
+export const coil = '<path d="M3 3H15A4.5 4.5 0 0 1 15 12H9A4.5 4.5 0 0 0 9 21H21"/>';
 export const compare = '<circle cx="6" cy="5" r="2.25"/><path d="M6 7.25V20"/><circle cx="18" cy="19" r="2.25"/><path d="M18 16.75V4"/><path d="M9.5 9.5h5M12.5 7.5l2 2-2 2"/><path d="M14.5 14.5h-5M11.5 12.5l-2 2 2 2"/>';
 export const connector = '<path d="M7 10V3h10v7"/><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M10 6v1M14 6v1"/>';
 export const copyPlus = '<rect x="3.5" y="8" width="12" height="13" rx="1.5"/><path d="M8.5 8V4.5A1.5 1.5 0 0 1 10 3h9a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5h-3.5"/><path d="M9.5 12v5M7 14.5h5"/>';
@@ -144,6 +145,7 @@ export const moon = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"
 export const more = '<circle cx="12" cy="5.5" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="12" cy="18.5" r="1.25"/><path d="M12 5.5h.01M12 12h.01M12 18.5h.01"/>';
 export const morse = '<rect x="3" y="17" width="18" height="3" rx="1"/><circle cx="17.5" cy="11.5" r="2"/><path d="M5 15l10.5-3M8 17v-2.5M5 5.5h.01M9.5 5.5h5M19 5.5h.01"/>';
 export const network = '<path d="M3 12h18"/><path d="M6.5 8.5V12M17.5 8.5V12M12 12v3.5"/><circle cx="6.5" cy="6" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/>';
+export const notEqual = '<path d="M3 8h18M3 16h18M7 21 17 3"/>';
 export const overcast = '<path style="stroke: var(--icon-sun, currentColor)" d="M6.12 10.99A3.5 3.5 0 0 1 11.78 6.88"/><path style="stroke: var(--icon-sun, currentColor)" d="M9 2v1.5M2 9h1.5M4.05 4.05l1.06 1.06M13.95 4.05l-1.06 1.06M3.75 13.65l1.06-1.06"/><path style="stroke: var(--icon-cloud, currentColor)" d="M8.5 21a3.5 3.5 0 0 1-.5-6.96A4.75 4.75 0 0 1 17.2 12.5a4.25 4.25 0 0 1 .3 8.5z"/>';
 export const pageCode = '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M10.25 11.25 8.5 14l1.75 2.75M13.75 11.25 15.5 14l-1.75 2.75"/>';
 export const pageDiff = '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M12 8.75v4.5M9.5 11h5M9.5 17.5h5"/>';
@@ -169,6 +171,7 @@ export const power = '<path d="M12 3v8"/><path d="M7.41 6.45A8 8 0 1 0 16.59 6.4
 export const pullRequest = '<circle cx="5.5" cy="18.5" r="2.25"/><path d="M5.5 16.25V13a5 5 0 0 1 5-5H15M12 5l3 3-3 3"/><path d="M19.5 3.5v17"/>';
 export const pulse = '<path d="M2.5 12.5H6l1.25-2 1.25 2H10l2-8.5 2.5 16 2-7.5h5"/>';
 export const pump = '<path d="M15.48 10A6.5 6.5 0 1 1 10 7H20.5V10z"/><circle cx="10" cy="13.5" r="1.75"/>';
+export const pylonLarge = '<path d="M5.5 21.5 11 2.5h2l5.5 19"/><path d="M5 8V6h14v2M2.5 13v-2h19v2"/><path d="M9 13.5 18.5 21.5M15 13.5 5.5 21.5"/>';
 export const pylon = '<path d="M4.5 21.5 12 2.5l7.5 19"/><path d="M3 9.5v-2h18v2"/><path d="M8.5 12.5 18.5 20M15.5 12.5 5.5 20"/>';
 export const questionCircle = '<circle cx="12" cy="12" r="9"/><path d="M8.75 9.25C8.75 7.5 10 6.5 12 6.5s3.25 1 3.25 2.75c0 2.25-3.25 2-3.25 4"/><path d="M12 16.5h.01"/>';
 export const radar = '<circle cx="12" cy="12" r="9"/><path d="M12 12 17.79 5.11"/><path d="M11.17 7.27A4.8 4.8 0 0 0 8.91 15.68"/><circle cx="14.75" cy="15.75" r="1"/>';
@@ -307,6 +310,7 @@ export const bodies: Record<IconName, string> = {
   "cloud-upload": cloudUpload,
   cloud,
   cog,
+  coil,
   compare,
   connector,
   "copy-plus": copyPlus,
@@ -383,6 +387,7 @@ export const bodies: Record<IconName, string> = {
   more,
   morse,
   network,
+  "not-equal": notEqual,
   overcast,
   "page-code": pageCode,
   "page-diff": pageDiff,
@@ -408,6 +413,7 @@ export const bodies: Record<IconName, string> = {
   "pull-request": pullRequest,
   pulse,
   pump,
+  "pylon-large": pylonLarge,
   pylon,
   "question-circle": questionCircle,
   radar,
