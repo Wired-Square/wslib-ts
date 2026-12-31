@@ -8,6 +8,8 @@
   keeps the edit until a reset; `perField` does that for each field on its own, and `differs` replaces the comparison.
 - `createRowList` is that over a list whose order means nothing, with `patch`, `add`, `remove` and `changes`.
   `canonicalText`, in `./core` too, is the text it compares rows by, for a `comparable` of the app's own.
+- `RowList` draws editable rows under one line of headings, or a heading over each cell in a narrow container. A patched
+  row keeps its inputs, so typing keeps the focus.
 
 ### 0.4.25
 

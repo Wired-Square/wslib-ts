@@ -79,6 +79,9 @@ export type { FeedStatusProps, PulseProps } from "./Pulse";
 export { createRowList } from "./editableRows";
 export type { EditableRows, RowListOptions } from "./editableRows";
 
+export { RowList } from "./RowList";
+export type { RowColumn, RowListProps } from "./RowList";
+
 export { SchemePicker } from "./SchemePicker";
 
 export { ScreenBoundary } from "./ScreenBoundary";

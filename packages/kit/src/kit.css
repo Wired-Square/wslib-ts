@@ -1857,6 +1857,48 @@ select.app-field__input {
   color: var(--app-text);
 }
 
+/* --- editable rows ------------------------------------------------------ */
+
+.app-row-list {
+  container-type: inline-size;
+}
+
+.app-row-list__grid {
+  display: grid;
+  gap: var(--app-space-md) var(--app-space-sm);
+}
+
+.app-row-list__row {
+  display: grid;
+  row-gap: var(--app-space-sm);
+}
+
+.app-row-list__row > .app-btn {
+  justify-self: start;
+}
+
+.app-row-list__head {
+  display: none;
+}
+
+@container (min-width: 40rem) {
+  .app-row-list__grid {
+    grid-template-columns: var(--row-list-tracks);
+  }
+
+  .app-row-list__head,
+  .app-row-list__row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: end;
+  }
+
+  .app-row-list__caption {
+    display: none;
+  }
+}
+
 /* --- for screen readers only -------------------------------------------- */
 
 /* Not `display: none`, which would remove it from the accessibility tree too. */

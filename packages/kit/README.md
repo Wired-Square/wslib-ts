@@ -311,7 +311,27 @@ follow the server while another is being edited, so saving the one cannot put th
 
 `createRowList` is the same over a list, with `patch`, `add` and `remove`. The order of the rows is not a difference.
 `comparable` picks what of a row is compared, such as a row without its nulls, and `normalise` puts a row right as it is
-patched or added. `changes()` is every row once any has changed, and `undefined` until then.
+patched or added. `changes()` is every row once any has changed, and `undefined` until then. `RowList` draws it, under
+one line of headings, or with a heading over each cell where its container is under 40rem wide:
+
+```tsx
+const pins = createRowList(() => props.door.pins);
+<RowList
+  rows={pins.rows()}
+  empty={<Text tone="subtle">No pins yet.</Text>}
+  columns={[
+    {
+      heading: "Name",
+      cell: (row, index) => (
+        <Field label="Name" labelHidden value={row().name} onValue={(name) => pins.patch(index, { name })} />
+      ),
+    },
+    { track: "auto", cell: (_, index) => <Button onClick={() => pins.remove(index)}>Remove</Button> },
+  ]}
+/>;
+```
+
+The list fills its container's width, so it needs a parent that has one: a flex item sized by its contents collapses it.
 
 ## Leaving with something unsaved
 
