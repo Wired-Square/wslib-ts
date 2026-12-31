@@ -3,6 +3,7 @@ import type { IconName } from "./index.js";
 
 export const VIEW_BOX = "0 0 24 24";
 
+export const accessCard = '<rect x="4.5" y="2.5" width="15" height="19" rx="2"/><path d="M10 6.5h4"/><circle cx="12" cy="12.5" r="2"/><path d="M7.75 21.5a4.25 4.25 0 0 1 8.5 0"/>';
 export const alert = '<path d="M12 3 21 21H3Z"/><path d="M12 10v5"/><path d="M12 18h.01"/>';
 export const archive = '<path d="M3 4h18v5H3z"/><path d="M5 9v11.5h14V9"/><rect x="9" y="12.5" width="6" height="3" rx="1.5"/>';
 export const arrowDownCircle = '<circle cx="12" cy="12" r="9"/><path d="M12 7.25v9.5"/><path d="M15.9 13.13 12 16.75 8.1 13.13"/>';
@@ -67,6 +68,7 @@ export const cloudRain = '<path style="stroke: var(--icon-cloud, currentColor)" 
 export const cloudUpload = '<path style="stroke: var(--icon-cloud, currentColor)" d="M9.5 19H7a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9.5a4.75 4.75 0 0 1 0 9.5h-2.5"/><path d="M12 21V12.5M9 15.5l3-3 3 3"/>';
 export const cloud = '<path style="stroke: var(--icon-cloud, currentColor)" d="M7 19a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 9.5a4.75 4.75 0 0 1 0 9.5z"/>';
 export const cog = '<path d="M9.84 5.34 10.02 2.71 13.98 2.71 14.16 5.34 16.68 6.8 19.06 5.64 21.04 9.06 18.85 10.54 18.85 13.46 21.04 14.94 19.06 18.36 16.68 17.2 14.16 18.66 13.98 21.29 10.02 21.29 9.84 18.66 7.32 17.2 4.94 18.36 2.96 14.94 5.15 13.46 5.15 10.54 2.96 9.06 4.94 5.64 7.32 6.8z"/><circle cx="12" cy="12" r="3"/>';
+export const coil = '<path d="M3 3H15A4.5 4.5 0 0 1 15 12H9A4.5 4.5 0 0 0 9 21H21"/>';
 export const compare = '<circle cx="6" cy="5" r="2.25"/><path d="M6 7.25V20"/><circle cx="18" cy="19" r="2.25"/><path d="M18 16.75V4"/><path d="M9.5 9.5h5M12.5 7.5l2 2-2 2"/><path d="M14.5 14.5h-5M11.5 12.5l-2 2 2 2"/>';
 export const connector = '<path d="M7 10V3h10v7"/><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M10 6v1M14 6v1"/>';
 export const copyPlus = '<rect x="3.5" y="8" width="12" height="13" rx="1.5"/><path d="M8.5 8V4.5A1.5 1.5 0 0 1 10 3h9a1.5 1.5 0 0 1 1.5 1.5V15a1.5 1.5 0 0 1-1.5 1.5h-3.5"/><path d="M9.5 12v5M7 14.5h5"/>';
@@ -97,6 +99,7 @@ export const film = '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M
 export const flag = '<path d="M5 21V3.5"/><path d="M5 4.5h14l-3.5 4.25L19 13H5"/>';
 export const flame = '<path d="M12.5 2.5c.5 4 6 6 6 11.75a6.75 6.75 0 0 1-13.5 0c0-2.5 1.25-4.25 2.5-5.5.25 1.5 1 2.5 2.25 2.75C9.25 8 10.5 5 12.5 2.5z"/>';
 export const flask = '<path d="M8.5 3.5h7"/><path d="M10 3.5V10l-5.5 10.5h15L14 10V3.5"/><path d="M7.38 15h9.24"/>';
+export const floorplan = '<path d="M9.5 20.5h-6v-17h17v17H14"/><path d="M3.5 12.5H7M11.5 12.5h9M12.5 3.5V8"/>';
 export const floppy = '<path d="M4 5a1.5 1.5 0 0 1 1.5-1.5h11L20 7v11.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 3.5V8h7V3.5"/><path d="M7.5 20v-6h9v6"/>';
 export const fold = '<path d="M7 3.5 12 8l5-4.5"/><path d="M4.5 12h15"/><path d="M7 20.5 12 16l5 4.5"/>';
 export const folderBranch = '<path d="M3.5 19.5v-14a1 1 0 0 1 1-1h4.25l2 2.5h8.75a1 1 0 0 1 1 1v11.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M9 10.5V15"/><circle cx="9" cy="16.5" r="1"/><circle cx="15.25" cy="11.5" r="1"/><path d="M9 14.5c0-1.75 2-3 5.25-3"/>';
@@ -104,6 +107,7 @@ export const folderOpen = '<path d="M3.5 19V5.5a1 1 0 0 1 1-1h4.25l2 2.5h7.25a1 
 export const fuelPump = '<path d="M4.5 20.5v-15a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v15"/><path d="M2.5 20.5h13M4.5 10h9"/><path d="M13.5 13h1a2 2 0 0 1 2 2v1.5a2 2 0 0 0 4 0V9L17 5.5"/>';
 export const funnel = '<path d="M3.5 4.5h17l-6.5 7.5v6.5l-4 2v-8.5z"/>';
 export const gauge = '<path d="M4.21 18.5A9 9 0 1 1 19.79 18.5"/><circle cx="12" cy="14" r="1"/><path d="M12 14l4.25-4.25"/>';
+export const generator = '<rect x="2.5" y="6.5" width="19" height="12" rx="1.5"/><path d="M6 18.5v2.5M18 18.5v2.5M16 6.5V3h3"/><path d="M12.75 9.25 9.75 12.5h4.5l-3 3.25"/>';
 export const glasses = '<rect x="2.5" y="9.5" width="8" height="7" rx="3"/><rect x="13.5" y="9.5" width="8" height="7" rx="3"/><path d="M10.5 12c1-1 2-1 3 0-1-1-2-1-3 0z"/>';
 export const globe = '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/>';
 export const grid = '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.25h17M3.5 14.75h17M9.25 3.5v17M14.75 3.5v17"/>';
@@ -111,6 +115,8 @@ export const grip = '<circle cx="8.5" cy="5.5" r="1.25"/><circle cx="8.5" cy="12
 export const handset = '<path d="M7.05 3.51L10.23 6.7 9.17 9.17A6.08 6.08 0 0 0 14.83 14.83L17.3 13.77 20.49 16.95 18.01 19.42A14.64 14.64 0 0 1 4.58 5.99z"/>';
 export const hash = '<path d="M10.5 3.5 7.5 20.5M16.5 3.5l-3 17M5.5 9h14M4.5 15h14"/>';
 export const history = '<path d="M10.61 4.12A8 8 0 1 1 4 12M12.62 1.25 10.61 4.12 13.48 6.13"/><path d="M12 7.75V12h3"/>';
+export const house = '<path d="M2.5 11.5 12 3.5l9.5 8"/><path d="M5 9.5v11h14v-11"/><path d="M9.75 20.5v-6h4.5v6"/>';
+export const hvac = '<rect x="2.5" y="3.5" width="19" height="9" rx="2"/><path d="M6.5 8.5h11"/><path d="M7 16c-2 2 1.5 3 0 5M12.5 16c-2 2 1.5 3 0 5M18 16c-2 2 1.5 3 0 5"/>';
 export const info = '<circle cx="12" cy="12" r="9"/><path d="M10.5 11H12v5.5"/><path d="M12 7.5h.01"/>';
 export const inverted = '<path d="M2.75 12h11.5"/><circle cx="17.75" cy="12" r="3.5"/>';
 export const key = '<circle cx="7" cy="11" r="4.25"/><path d="M11.25 11H21v4.5M16.5 11v3.5"/>';
@@ -139,6 +145,7 @@ export const moon = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"
 export const more = '<circle cx="12" cy="5.5" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="12" cy="18.5" r="1.25"/><path d="M12 5.5h.01M12 12h.01M12 18.5h.01"/>';
 export const morse = '<rect x="3" y="17" width="18" height="3" rx="1"/><circle cx="17.5" cy="11.5" r="2"/><path d="M5 15l10.5-3M8 17v-2.5M5 5.5h.01M9.5 5.5h5M19 5.5h.01"/>';
 export const network = '<path d="M3 12h18"/><path d="M6.5 8.5V12M17.5 8.5V12M12 12v3.5"/><circle cx="6.5" cy="6" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/>';
+export const notEqual = '<path d="M3 8h18M3 16h18M7 21 17 3"/>';
 export const overcast = '<path style="stroke: var(--icon-sun, currentColor)" d="M6.12 10.99A3.5 3.5 0 0 1 11.78 6.88"/><path style="stroke: var(--icon-sun, currentColor)" d="M9 2v1.5M2 9h1.5M4.05 4.05l1.06 1.06M13.95 4.05l-1.06 1.06M3.75 13.65l1.06-1.06"/><path style="stroke: var(--icon-cloud, currentColor)" d="M8.5 21a3.5 3.5 0 0 1-.5-6.96A4.75 4.75 0 0 1 17.2 12.5a4.25 4.25 0 0 1 .3 8.5z"/>';
 export const pageCode = '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M10.25 11.25 8.5 14l1.75 2.75M13.75 11.25 15.5 14l-1.75 2.75"/>';
 export const pageDiff = '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M12 8.75v4.5M9.5 11h5M9.5 17.5h5"/>';
@@ -164,6 +171,8 @@ export const power = '<path d="M12 3v8"/><path d="M7.41 6.45A8 8 0 1 0 16.59 6.4
 export const pullRequest = '<circle cx="5.5" cy="18.5" r="2.25"/><path d="M5.5 16.25V13a5 5 0 0 1 5-5H15M12 5l3 3-3 3"/><path d="M19.5 3.5v17"/>';
 export const pulse = '<path d="M2.5 12.5H6l1.25-2 1.25 2H10l2-8.5 2.5 16 2-7.5h5"/>';
 export const pump = '<path d="M15.48 10A6.5 6.5 0 1 1 10 7H20.5V10z"/><circle cx="10" cy="13.5" r="1.75"/>';
+export const pylonLarge = '<path d="M5.5 21.5 11 2.5h2l5.5 19"/><path d="M5 8V6h14v2M2.5 13v-2h19v2"/><path d="M9 13.5 18.5 21.5M15 13.5 5.5 21.5"/>';
+export const pylon = '<path d="M4.5 21.5 12 2.5l7.5 19"/><path d="M3 9.5v-2h18v2"/><path d="M8.5 12.5 18.5 20M15.5 12.5 5.5 20"/>';
 export const questionCircle = '<circle cx="12" cy="12" r="9"/><path d="M8.75 9.25C8.75 7.5 10 6.5 12 6.5s3.25 1 3.25 2.75c0 2.25-3.25 2-3.25 4"/><path d="M12 16.5h.01"/>';
 export const radar = '<circle cx="12" cy="12" r="9"/><path d="M12 12 17.79 5.11"/><path d="M11.17 7.27A4.8 4.8 0 0 0 8.91 15.68"/><circle cx="14.75" cy="15.75" r="1"/>';
 export const redo = '<path d="M13.39 4.12A8 8 0 1 0 20 12M11.38 1.25 13.39 4.12 10.52 6.13"/>';
@@ -236,6 +245,7 @@ export const xCircle = '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6
 export const x = '<path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>';
 
 export const bodies: Record<IconName, string> = {
+  "access-card": accessCard,
   alert,
   archive,
   "arrow-down-circle": arrowDownCircle,
@@ -300,6 +310,7 @@ export const bodies: Record<IconName, string> = {
   "cloud-upload": cloudUpload,
   cloud,
   cog,
+  coil,
   compare,
   connector,
   "copy-plus": copyPlus,
@@ -330,6 +341,7 @@ export const bodies: Record<IconName, string> = {
   flag,
   flame,
   flask,
+  floorplan,
   floppy,
   fold,
   "folder-branch": folderBranch,
@@ -337,6 +349,7 @@ export const bodies: Record<IconName, string> = {
   "fuel-pump": fuelPump,
   funnel,
   gauge,
+  generator,
   glasses,
   globe,
   grid,
@@ -344,6 +357,8 @@ export const bodies: Record<IconName, string> = {
   handset,
   hash,
   history,
+  house,
+  hvac,
   info,
   inverted,
   key,
@@ -372,6 +387,7 @@ export const bodies: Record<IconName, string> = {
   more,
   morse,
   network,
+  "not-equal": notEqual,
   overcast,
   "page-code": pageCode,
   "page-diff": pageDiff,
@@ -397,6 +413,8 @@ export const bodies: Record<IconName, string> = {
   "pull-request": pullRequest,
   pulse,
   pump,
+  "pylon-large": pylonLarge,
+  pylon,
   "question-circle": questionCircle,
   radar,
   redo,

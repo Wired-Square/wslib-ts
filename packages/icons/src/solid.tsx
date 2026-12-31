@@ -9,6 +9,15 @@ const Glyph = (props: IconProps) => {
   return <svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={own.class ? `ws-icon ${own.class}` : "ws-icon"} {...rest} />;
 };
 
+export const accessCard = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <rect x="4.5" y="2.5" width="15" height="19" rx="2"/>
+    <path d="M10 6.5h4"/>
+    <circle cx="12" cy="12.5" r="2"/>
+    <path d="M7.75 21.5a4.25 4.25 0 0 1 8.5 0"/>
+  </Glyph>
+);
+
 export const alert = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M12 3 21 21H3Z"/>
@@ -492,6 +501,12 @@ export const cog = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const coil = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M3 3H15A4.5 4.5 0 0 1 15 12H9A4.5 4.5 0 0 0 9 21H21"/>
+  </Glyph>
+);
+
 export const compare = (props: IconProps = {}) => (
   <Glyph {...props}>
     <circle cx="6" cy="5" r="2.25"/>
@@ -728,6 +743,13 @@ export const flask = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const floorplan = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M9.5 20.5h-6v-17h17v17H14"/>
+    <path d="M3.5 12.5H7M11.5 12.5h9M12.5 3.5V8"/>
+  </Glyph>
+);
+
 export const floppy = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M4 5a1.5 1.5 0 0 1 1.5-1.5h11L20 7v11.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/>
@@ -783,6 +805,14 @@ export const gauge = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const generator = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <rect x="2.5" y="6.5" width="19" height="12" rx="1.5"/>
+    <path d="M6 18.5v2.5M18 18.5v2.5M16 6.5V3h3"/>
+    <path d="M12.75 9.25 9.75 12.5h4.5l-3 3.25"/>
+  </Glyph>
+);
+
 export const glasses = (props: IconProps = {}) => (
   <Glyph {...props}>
     <rect x="2.5" y="9.5" width="8" height="7" rx="3"/>
@@ -834,6 +864,22 @@ export const history = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M10.61 4.12A8 8 0 1 1 4 12M12.62 1.25 10.61 4.12 13.48 6.13"/>
     <path d="M12 7.75V12h3"/>
+  </Glyph>
+);
+
+export const house = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M2.5 11.5 12 3.5l9.5 8"/>
+    <path d="M5 9.5v11h14v-11"/>
+    <path d="M9.75 20.5v-6h4.5v6"/>
+  </Glyph>
+);
+
+export const hvac = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <rect x="2.5" y="3.5" width="19" height="9" rx="2"/>
+    <path d="M6.5 8.5h11"/>
+    <path d="M7 16c-2 2 1.5 3 0 5M12.5 16c-2 2 1.5 3 0 5M18 16c-2 2 1.5 3 0 5"/>
   </Glyph>
 );
 
@@ -1047,6 +1093,12 @@ export const network = (props: IconProps = {}) => (
   </Glyph>
 );
 
+export const notEqual = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M3 8h18M3 16h18M7 21 17 3"/>
+  </Glyph>
+);
+
 export const overcast = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path class="ws-icon-sun" d="M6.12 10.99A3.5 3.5 0 0 1 11.78 6.88"/>
@@ -1232,6 +1284,22 @@ export const pump = (props: IconProps = {}) => (
   <Glyph {...props}>
     <path d="M15.48 10A6.5 6.5 0 1 1 10 7H20.5V10z"/>
     <circle cx="10" cy="13.5" r="1.75"/>
+  </Glyph>
+);
+
+export const pylonLarge = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M5.5 21.5 11 2.5h2l5.5 19"/>
+    <path d="M5 8V6h14v2M2.5 13v-2h19v2"/>
+    <path d="M9 13.5 18.5 21.5M15 13.5 5.5 21.5"/>
+  </Glyph>
+);
+
+export const pylon = (props: IconProps = {}) => (
+  <Glyph {...props}>
+    <path d="M4.5 21.5 12 2.5l7.5 19"/>
+    <path d="M3 9.5v-2h18v2"/>
+    <path d="M8.5 12.5 18.5 20M15.5 12.5 5.5 20"/>
   </Glyph>
 );
 
