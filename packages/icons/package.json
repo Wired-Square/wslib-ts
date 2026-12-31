@@ -33,14 +33,15 @@
     "dist",
     "src/solid.tsx",
     "icons.css",
-    "preview.svg"
+    "preview.svg",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "registry": "https://forge.wiredsquare.com/api/packages/wired-square/npm/"
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && node ../../scripts/icons.mjs --dist",
-    "prepack": "npm run build",
+    "prepack": "npm run build && node ../../scripts/changelog.mjs",
     "test": "vitest run"
   },
   "peerDependencies": {

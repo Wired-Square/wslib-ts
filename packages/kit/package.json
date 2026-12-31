@@ -1,6 +1,6 @@
 {
   "name": "@wired-square/kit",
-  "version": "0.4.28",
+  "version": "0.4.29",
   "description": "SolidJS components, tokens and test helpers for Wired Square's browser apps.",
   "license": "MIT",
   "repository": {
@@ -39,14 +39,15 @@
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "registry": "https://forge.wiredsquare.com/api/packages/wired-square/npm/"
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
-    "prepack": "npm run build",
+    "prepack": "npm run build && node ../../scripts/changelog.mjs",
     "test": "vitest run"
   },
   "peerDependencies": {

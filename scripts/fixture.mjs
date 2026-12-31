@@ -60,6 +60,7 @@ try {
     }).trim();
     mkdirSync(join(modules, name));
     execFileSync("tar", ["-xzf", join(work, tarball), "-C", join(modules, name), "--strip-components", "1"]);
+    if (!existsSync(join(modules, name, "CHANGELOG.md"))) problems.push(`the packed ${name} carries no CHANGELOG.md`);
   }
 
   const runsAlone = (name, script) => {

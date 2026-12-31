@@ -20,12 +20,14 @@
     "./qr.css": "./src/qr.css"
   },
   "files": [
-    "src"
+    "src",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "registry": "https://forge.wiredsquare.com/api/packages/wired-square/npm/"
   },
   "scripts": {
+    "prepack": "node ../../scripts/changelog.mjs",
     "test": "vitest run"
   },
   "dependencies": {
