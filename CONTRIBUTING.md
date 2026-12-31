@@ -68,8 +68,9 @@ and appliance-types, chart and the store typechecked under NodeNext.
 
 ## Releasing a package
 
-Bump the package's `version` and give `CHANGELOG.md` a heading for it in the PR. Once that is merged, on `main`, with
-the [release settings](#release-settings) in `.env`:
+Bump the package's `version` and give `CHANGELOG.md` a heading for it in the PR. `prepack` writes the package's section
+to a `CHANGELOG.md` of its own, gitignored, which the tarball carries. Once that is merged, on `main`,
+with the [release settings](#release-settings) in `.env`:
 
 ```sh
 scripts/release.sh kit --execute
