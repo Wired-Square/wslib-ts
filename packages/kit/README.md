@@ -29,7 +29,7 @@ peer. `npm ci` and npm 11 are unaffected.
 |---|---|
 | `.` | The components and their helpers, as TSX |
 | `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex`, `passkeysWork`, `answerWithPasskey` and `makePasskey`, `canonicalText` and `maskPartial` |
-| `./testing` | `mount`, `unmountAll`, `button`, `field`, `type` and `text`, as TSX |
+| `./testing` | `mount`, `unmountAll`, `button`, `field`, `type`, `text`, `openMenu`, `chooseItem` and `itemDisabled`, as TSX |
 | `./testing/setup` | A vitest `setupFiles` entry for jsdom, as TSX |
 | `./testing/polyfills` | What jsdom lacks that the components stand on, with no `afterEach`, as TSX |
 | `./theme.css` | The `--app-*` tokens |
@@ -379,6 +379,15 @@ import { button, mount, text } from "@wired-square/kit/testing";
 
 mount(() => <Settings />, { wrap: (screen) => <Router>{screen()}</Router> });
 button("Save").click();
+```
+
+`openMenu` opens a `Menu` by its `aria-label`, and `chooseItem` and `itemDisabled` find an item of the open one by its
+words, a disabled item's `why` included. Each takes the whole of them as a string, or a pattern:
+
+```tsx
+openMenu("Actions for alpha");
+expect(itemDisabled(/^Restart/)).toBe(true);
+chooseItem("Rename");
 ```
 
 A helper that puts its own provider around a caller's `wrap` passes it as `around`, and `mount` still returns what
