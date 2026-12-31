@@ -479,6 +479,12 @@ test("a disabled MenuItem whose why is null is greyed with no reason under its l
   expect(document.querySelector(".app-menu__item")!.outerHTML).toMatch(/aria-disabled="true"[^>]*>Renew<\/button>$/);
 });
 
+test("a Menu starts its words at the start, whatever the alignment of the table cell around it", () => {
+  const css = read("kit.css");
+  expect(rule(css, ".app-menu")).toMatch(/text-align: start;/);
+  expect(rule(css, ".app-menu__item"), "a button centres its own").toMatch(/text-align: start;/);
+});
+
 test("a Notice given nothing draws nothing, and one given words draws them in its tone's live region", () => {
   for (const nothing of [undefined, null, false, true, "", [], [undefined, ""]]) {
     expect(mount(() => <Notice tone="bad">{nothing}</Notice>).innerHTML, String(nothing)).toBe("");
