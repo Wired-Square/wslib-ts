@@ -2,6 +2,12 @@
 
 ## `@wired-square/kit`
 
+### 0.4.27
+
+- `Select` takes `options`, a list of `{ value, label, disabled }` drawn in place of its children, and `onValue` then
+  gets their own type. The choice follows `value` as the options arrive, are replaced or change order, and is blank
+  while none matches. With no `value`, replacing the options keeps the person's choice while it is still offered.
+
 ### 0.4.26
 
 - `createServerDraft` is an editable copy of a value the server owns. It follows the server until it is edited, then

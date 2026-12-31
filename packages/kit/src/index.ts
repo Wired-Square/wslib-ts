@@ -103,7 +103,7 @@ export { createSelection } from "./selection";
 export type { Selection } from "./selection";
 
 export { Select } from "./Select";
-export type { SelectProps } from "./Select";
+export type { SelectOption, SelectProps } from "./Select";
 
 export { SelectOrAdd } from "./SelectOrAdd";
 export type { SelectOrAddProps } from "./SelectOrAdd";
