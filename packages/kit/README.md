@@ -204,6 +204,20 @@ const now = useNow(1_000);
 <Text tone="muted">{ago(reading().at, now())}</Text>;
 ```
 
+## Battery gauge
+
+`BatteryGauge` draws a battery filled to `level`, a percent, with a bolt while `flow` is `charging`, an arrow while it is
+`discharging` and no mark while it is left out. It is read as one phrase, here "House battery: 62%, charging":
+
+```tsx
+<BatteryGauge label="House battery" level={62} flow="charging" colour="var(--app-good)" />
+```
+
+With `level` left out, or not a finite number, it is read as "unknown" and its outline is dashed, where 0% is solid and
+empty. `colour` is any CSS colour, `var(--app-accent)` by default. The outline takes the colour of the text around it,
+and the mark is `--app-gauge-mark` edged in `--app-gauge-mark-edge`, the same in either scheme. It is 1.5rem wide, and
+`class` sets another width, 18px or more; the height follows.
+
 ## Toasts
 
 Mount `<Toasts />` once at the app's root, inside any `IconSet`, and raise a sentence from anywhere, with no owner

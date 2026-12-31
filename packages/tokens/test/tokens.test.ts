@@ -33,7 +33,7 @@ test("subtle text is quieter than muted, and still meets WCAG AA on the page and
   }
 });
 
-test("caps tracking and the 2xl and 3xl steps are tokens with light defaults only, 83 tokens in all", () => {
+test("caps tracking and the 2xl and 3xl steps are tokens with light defaults only", () => {
   deepEqual(
     Object.fromEntries(Object.entries(json).filter(([name]) => /^--app-(caps-tracking|(font-size|line-height)-[23]xl)$/.test(name))),
     {
@@ -44,7 +44,12 @@ test("caps tracking and the 2xl and 3xl steps are tokens with light defaults onl
       "--app-line-height-3xl": { light: "1.75rem" },
     },
   );
-  equal(Object.keys(json).length, 83);
+});
+
+test("a battery gauge's mark is the same in both schemes, 85 tokens in all", () => {
+  deepEqual(json["--app-gauge-mark"], { light: "#ffffff" });
+  deepEqual(json["--app-gauge-mark-edge"], { light: "#1a1f24" });
+  equal(Object.keys(json).length, 85);
 });
 
 test("light and dark hold the same values as tokens.json", () => {

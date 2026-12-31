@@ -166,6 +166,14 @@ export const groups = [
     },
   },
   {
+    heading: "battery gauge",
+    note: "The mark and its edge, the same in either scheme: the fill under it can be any colour.",
+    tokens: {
+      "--app-gauge-mark": { light: "#ffffff" },
+      "--app-gauge-mark-edge": { light: "#1a1f24" },
+    },
+  },
+  {
     heading: "canvas",
     note: "The board canvas, its dot grid, the line drawn while connecting, and its controls and minimap.",
     tokens: {

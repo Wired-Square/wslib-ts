@@ -8,6 +8,9 @@ export type { Action } from "./action";
 export { Badge, Badges } from "./Badge";
 export type { BadgeProps } from "./Badge";
 
+export { BatteryGauge } from "./BatteryGauge";
+export type { BatteryGaugeProps } from "./BatteryGauge";
+
 export { Button, IconButton } from "./Button";
 export type { ButtonProps, ButtonTone, IconButtonProps } from "./Button";
 
