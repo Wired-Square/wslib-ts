@@ -218,6 +218,17 @@ toast.bad(refusalMessage(err));
 in the dialog opened last while one is open, so a modal dialog never makes it inert. A toast raised while no `<Toasts />`
 is mounted is dropped, so a test mounts it beside the screen and finds the sentence with `text()`.
 
+`toast.clear()` takes down every toast. Call it when the location changes, so that one page's failure is not read as the
+next page's:
+
+```tsx
+const location = useLocation();
+createEffect(on(() => location.pathname, toast.clear, { defer: true }));
+```
+
+A toast raised before the location changes is cleared too, so raise it after: from the new page's `onMount`, say. The line
+after `navigate()` is too early, since in `@solidjs/router` 0.15 and 1.0 it returns before the location changes.
+
 ## Pictures
 
 `PlacePicture` is a dialog that moves and sizes a picture in a square frame, by drag, pinch, wheel, arrow keys or a

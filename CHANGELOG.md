@@ -2,6 +2,11 @@
 
 ## `@wired-square/kit`
 
+### 0.4.28
+
+- `toast.clear()` takes down every toast, for an app to call when the location changes, so that one page's failure is not
+  read as the next page's.
+
 ### 0.4.27
 
 - `Select` takes `options`, a list of `{ value, label, disabled }` drawn in place of its children, and `onValue` then
@@ -12,6 +17,7 @@
   be narrower than their content, so a long value truncates or wraps rather than overflowing. Neither implies the other.
 - `Toggle` takes `labelShown`, which draws its label beside the switch, where a click on the words turns it too. `field()`
   in `./testing` finds a switch, or any input, by its `aria-label` as well.
+- A double-click on a `Toggle`'s shown label no longer selects its words.
 - `NothingYet` takes `action`, an element under the note, such as a button that adds the first one.
 
 ### 0.4.26
