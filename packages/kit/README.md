@@ -218,16 +218,23 @@ toast.bad(refusalMessage(err));
 in the dialog opened last while one is open, so a modal dialog never makes it inert. A toast raised while no `<Toasts />`
 is mounted is dropped, so a test mounts it beside the screen and finds the sentence with `text()`.
 
-`toast.clear()` takes down every toast. Call it when the location changes, so that one page's failure is not read as the
-next page's:
+`toast.clear()` takes down every toast not raised with `keep`. Call it when the location changes, so that one page's
+failure is not read as the next page's:
 
 ```tsx
 const location = useLocation();
 createEffect(on(() => location.pathname, toast.clear, { defer: true }));
 ```
 
-A toast raised before the location changes is cleared too, so raise it after: from the new page's `onMount`, say. The line
-after `navigate()` is too early, since in `@solidjs/router` 0.15 and 1.0 it returns before the location changes.
+To raise a toast and then navigate, give it `keep`, and it shows on the new page:
+
+```tsx
+toast.good("Host added", { keep: true });
+navigate("/hosts");
+```
+
+`keep` outlasts one `clear()` only, so a redirect that changes the location a second time clears the toast. It does not
+extend the 5 s of `good` and `neutral`.
 
 ## Pictures
 

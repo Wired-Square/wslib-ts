@@ -12,21 +12,26 @@ interface Raised {
 }
 
 const [raised, setRaised] = createSignal<readonly Raised[]>([]);
+const kept = new Set<number>();
 let lastId = 0;
 let raise: (() => void) | undefined;
 
 const dismiss = (id: number) => setRaised((all) => all.filter((t) => t.id !== id));
-const clear = () => void setRaised([]);
+const clear = () => {
+  setRaised((all) => all.filter((t) => kept.has(t.id)));
+  kept.clear();
+};
 
-const toned = (tone: Tone) => (sentence: string) => {
+const toned = (tone: Tone) => (sentence: string, { keep }: { keep?: boolean | undefined } = {}) => {
   if (!raise) return;
   const id = ++lastId;
+  if (keep) kept.add(id);
   setRaised((all) => [...all, { id, tone, sentence }]);
   if (tone === "good" || tone === "neutral") setTimeout(() => dismiss(id), 5_000);
   raise();
 };
 
-/** A sentence shown by `<Toasts />`: `good` and `neutral` leave after 5 s, `warn` and `bad` stay until dismissed. `clear` takes down every one. */
+/** A sentence shown by `<Toasts />`: `good` and `neutral` leave after 5 s, `warn` and `bad` stay until dismissed. `clear` takes down every one but those raised with `keep`, which fall to the `clear` after. */
 export const toast = { good: toned("good"), warn: toned("warn"), bad: toned("bad"), neutral: toned("neutral"), clear };
 
 /**
@@ -83,6 +88,7 @@ export function Toasts() {
       observer.disconnect();
       raise = undefined;
       region.remove();
+      kept.clear();
       clear();
     });
   });

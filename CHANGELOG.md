@@ -2,6 +2,12 @@
 
 ## `@wired-square/kit`
 
+### 0.4.29
+
+- `toast.good`, `warn`, `bad` and `neutral` take `{ keep: true }`, for a toast raised just before navigating: it outlasts
+  the next `toast.clear()` and is taken down by the one after. The 5 s of `good` and `neutral` is unchanged.
+- The package carries a `CHANGELOG.md`, holding its own section of the repository's.
+
 ### 0.4.28
 
 - `toast.clear()` takes down every toast, for an app to call when the location changes, so that one page's failure is not
