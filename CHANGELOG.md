@@ -845,6 +845,11 @@ and no peers.
 
 ## `@wired-square/icons`
 
+### 0.6.0
+
+- `house`, `floorplan`, `access-card` and `hvac`, for a building, its plan, its door cards and its heating and cooling;
+  `pylon` and `generator`, for the grid connection and backup power.
+
 ### 0.5.1
 
 - `bolt-struck` is redrawn with its strike behind the bolt, so the two no longer merge at text size. The bolt stays
