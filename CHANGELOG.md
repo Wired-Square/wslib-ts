@@ -2,6 +2,11 @@
 
 ## `@wired-square/kit`
 
+### 0.4.26
+
+- `createServerDraft` is an editable copy of a value the server owns. It follows the server until it is edited, then
+  keeps the edit until a reset; `perField` does that for each field on its own, and `differs` replaces the comparison.
+
 ### 0.4.25
 
 - `StackedCell` puts two short lines in one table cell, with both in its tooltip. The lower leads, or the upper with

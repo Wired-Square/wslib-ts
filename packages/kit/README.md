@@ -294,6 +294,21 @@ await proved(() => removePasskey(id));
 
 Acts that wait at once share one prompt, and its answer settles them all.
 
+## Editing what the server owns
+
+`createServerDraft` is an editable copy of a value the server owns, for a form that stays up while its query refetches.
+An untouched draft follows the server, and an edited one keeps its text until it is saved or reset:
+
+```tsx
+const [draft, setDraft, dirty, reset] = createServerDraft(() => toDraft(props.door));
+<Field label="Name" value={draft().name} onValue={(name) => setDraft((held) => ({ ...held, name }))} />;
+<Button disabled={!dirty()} onClick={reset}>Discard</Button>;
+```
+
+`differs` replaces the comparison, which is `unchanged`'s by default: it decides both what an edit is and whether the
+server's value has moved, so an edit to a field it ignores is not kept. With `perField`, an object's untouched fields
+follow the server while another is being edited, so saving the one cannot put the others back.
+
 ## Leaving with something unsaved
 
 `LeaveGuard` asks before the page is left, closed or reloaded while `when` holds. Its children say what is lost, and
