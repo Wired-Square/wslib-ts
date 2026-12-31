@@ -122,6 +122,12 @@
   --app-console-writer-4: #8a2f9e;
   --app-console-writer-5: #2f6f9e;
 
+  /* --- battery gauge ---------------------------------------------------- */
+  /* The mark and its edge, the same in either scheme: the fill under it can be
+   * any colour. */
+  --app-gauge-mark: #ffffff;
+  --app-gauge-mark-edge: #1a1f24;
+
   /* --- canvas ----------------------------------------------------------- */
   /* The board canvas, its dot grid, the line drawn while connecting, and its
    * controls and minimap. */

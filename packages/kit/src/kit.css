@@ -1696,6 +1696,55 @@ select.app-field__input {
   }
 }
 
+/* --- battery gauge ------------------------------------------------------ */
+
+.app-battery-gauge {
+  flex: none;
+  width: 1.5rem;
+  vertical-align: middle;
+}
+
+.app-battery-gauge__cap {
+  fill: var(--app-text-muted);
+}
+
+.app-battery-gauge__outline {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.5;
+}
+
+/* Sixteen dashes in the outline's `pathLength` of 160, so none is cut where it closes; the offset centres one at the top. */
+.app-battery-gauge--unknown .app-battery-gauge__outline {
+  stroke-dasharray: 6 4;
+  stroke-dashoffset: 3.7;
+}
+
+.app-battery-gauge__fill {
+  fill: var(--battery-gauge-fill, var(--app-accent));
+}
+
+.app-battery-gauge__mark {
+  fill: var(--app-gauge-mark);
+  stroke: var(--app-gauge-mark-edge);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* An SVG shape's own paint is not forced. */
+@media (forced-colors: active) {
+  .app-battery-gauge__cap,
+  .app-battery-gauge__fill {
+    fill: CanvasText;
+  }
+
+  .app-battery-gauge__mark {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+}
+
 /* --- search ------------------------------------------------------------- */
 
 .app-search {

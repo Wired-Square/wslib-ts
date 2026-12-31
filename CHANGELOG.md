@@ -2,6 +2,13 @@
 
 ## `@wired-square/kit`
 
+### 0.4.30
+
+- `BatteryGauge` (`label`, `level`, `flow`, `colour`): an upright battery filled to its percent in a colour the app
+  picks, with a bolt while charging and an arrow while discharging. It is read as one phrase, such as "House battery:
+  62%, charging". A `level` left out is read as unknown and drawn with a dashed outline, apart from an empty one.
+- `theme.css` defines tokens 0.8.0's two new tokens.
+
 ### 0.4.29
 
 - `toast.good`, `warn`, `bad` and `neutral` take `{ keep: true }`, for a toast raised just before navigating: it outlasts
@@ -408,6 +415,11 @@ The component kit from a prior appliance, as its own package.
 - `@wired-square/kit/core`: the modules with no JSX, compiled to JavaScript for plain node.
 
 ## `@wired-square/tokens`
+
+### 0.8.0
+
+Two tokens for `@wired-square/kit` 0.4.30's `BatteryGauge`, light values only, so its mark is white with a dark edge in
+either scheme: `--app-gauge-mark` and `--app-gauge-mark-edge`. 85 tokens in all.
 
 ### 0.7.0
 

@@ -1,7 +1,7 @@
 import type { JSX } from "solid-js";
 import { expect, expectTypeOf, test } from "vitest";
 
-import { Badge, Button, Form, IconSet, Menu, Progress, SchemePicker, Section, TextArea } from "../src/index";
+import { Badge, BatteryGauge, Button, Form, IconSet, Menu, Progress, SchemePicker, Section, TextArea } from "../src/index";
 import type * as kit from "../src/index";
 import { mount } from "../src/testing";
 import type { MountOptions } from "../src/testing";
@@ -51,6 +51,10 @@ test("a prop given undefined is drawn as one left out", () => {
   const act = async () => {};
   for (const [given, leftOut] of [
     [() => <Badge tone="good" variant={undefined}>On</Badge>, () => <Badge tone="good">On</Badge>],
+    [
+      () => <BatteryGauge label="Shed" level={undefined} flow={undefined} colour={undefined} class={undefined} />,
+      () => <BatteryGauge label="Shed" />,
+    ],
     [() => <Button tone={undefined}>Save</Button>, () => <Button>Save</Button>],
     [() => <Form act={act} verb={undefined}>Name</Form>, () => <Form act={act}>Name</Form>],
     [() => <Progress label="Copying" value={0.5} max={undefined} />, () => <Progress label="Copying" value={0.5} />],
