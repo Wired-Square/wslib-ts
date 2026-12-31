@@ -6,6 +6,8 @@
 
 - `createServerDraft` is an editable copy of a value the server owns. It follows the server until it is edited, then
   keeps the edit until a reset; `perField` does that for each field on its own, and `differs` replaces the comparison.
+- `createRowList` is that over a list whose order means nothing, with `patch`, `add`, `remove` and `changes`.
+  `canonicalText`, in `./core` too, is the text it compares rows by, for a `comparable` of the app's own.
 
 ### 0.4.25
 

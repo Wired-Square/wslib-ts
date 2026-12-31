@@ -76,6 +76,9 @@ export type { Proof, ProofAnswer, ProofOptions } from "./proof";
 export { FeedStatus, Pulse } from "./Pulse";
 export type { FeedStatusProps, PulseProps } from "./Pulse";
 
+export { createRowList } from "./editableRows";
+export type { EditableRows, RowListOptions } from "./editableRows";
+
 export { SchemePicker } from "./SchemePicker";
 
 export { ScreenBoundary } from "./ScreenBoundary";

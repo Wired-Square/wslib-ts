@@ -11,4 +11,4 @@ export { Refusal, refusalMessage, unanswered } from "./refusal.js";
 export { SCHEME_KEY, applyScheme, chooseScheme, storedScheme } from "./scheme.js";
 export type { Scheme } from "./scheme.js";
 export { applyTheme } from "./theme.js";
-export { unchanged } from "./unchanged.js";
+export { canonicalText, unchanged } from "./unchanged.js";

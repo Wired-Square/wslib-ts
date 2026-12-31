@@ -28,7 +28,7 @@ peer. `npm ci` and npm 11 are unaffected.
 | Subpath | What |
 |---|---|
 | `.` | The components and their helpers, as TSX |
-| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex`, and `passkeysWork`, `answerWithPasskey` and `makePasskey` |
+| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex`, `passkeysWork`, `answerWithPasskey` and `makePasskey`, and `canonicalText` |
 | `./testing` | `mount`, `unmountAll`, `button`, `field`, `type` and `text`, as TSX |
 | `./testing/setup` | A vitest `setupFiles` entry for jsdom, as TSX |
 | `./testing/polyfills` | What jsdom lacks that the components stand on, with no `afterEach`, as TSX |
@@ -308,6 +308,10 @@ const [draft, setDraft, dirty, reset] = createServerDraft(() => toDraft(props.do
 `differs` replaces the comparison, which is `unchanged`'s by default: it decides both what an edit is and whether the
 server's value has moved, so an edit to a field it ignores is not kept. With `perField`, an object's untouched fields
 follow the server while another is being edited, so saving the one cannot put the others back.
+
+`createRowList` is the same over a list, with `patch`, `add` and `remove`. The order of the rows is not a difference.
+`comparable` picks what of a row is compared, such as a row without its nulls, and `normalise` puts a row right as it is
+patched or added. `changes()` is every row once any has changed, and `undefined` until then.
 
 ## Leaving with something unsaved
 
