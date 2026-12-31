@@ -132,6 +132,10 @@ test("a disabled Toggle's shown label is dimmed as the switch is, under a not-al
   expect(drawn(false)).toEqual(["1", "pointer"]);
 });
 
+test("a double-click on a Toggle's shown label selects no text", () => {
+  expect(rule(read("kit.css"), ".app-toggle")).toMatch(/\n {2}user-select: none;/);
+});
+
 test("field() finds a switch by its label, shown or not", () => {
   mount(() => (
     <>
