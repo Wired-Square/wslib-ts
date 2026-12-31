@@ -3,6 +3,7 @@ import { expect, test, vi } from "vitest";
 
 import { IconSet, MaskedValue, maskPartial } from "../src/index";
 import { mount } from "../src/testing";
+import { read, rule } from "./css";
 
 const SECRET = "RD04A1B2C301";
 const eye = (root: HTMLElement) => root.querySelector("button")!;
@@ -95,4 +96,10 @@ test("the button draws the masked glyph at rest and the revealed one while held,
   expect(eye(root).textContent).toBe("shut");
   fire(eye(root), pointer("pointerdown"));
   expect(eye(root).textContent).toBe("open");
+});
+
+test("the page's letter spacing is not inherited, as the width set in ch would then cut the value short", () => {
+  const drawn = mount(() => <MaskedValue value={SECRET} label="card key" edges={2} />).querySelector(".app-masked > .app-text")!;
+  expect((drawn as HTMLElement).style.width).toBe("10ch");
+  expect(rule(read("kit.css"), ".app-masked > .app-text")).toContain("letter-spacing: 0;");
 });

@@ -1905,6 +1905,11 @@ select.app-field__input {
   max-width: 100%;
 }
 
+/* Its width is in `ch`, which leaves out letter spacing, so any inherited from the page would cut the end off. */
+.app-masked > .app-text {
+  letter-spacing: 0;
+}
+
 .app-masked__reveal {
   touch-action: none;
   -webkit-user-select: none;
