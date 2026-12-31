@@ -12,6 +12,7 @@
   be narrower than their content, so a long value truncates or wraps rather than overflowing. Neither implies the other.
 - `Toggle` takes `labelShown`, which draws its label beside the switch, where a click on the words turns it too. `field()`
   in `./testing` finds a switch, or any input, by its `aria-label` as well.
+- `NothingYet` takes `action`, an element under the note, such as a button that adds the first one.
 
 ### 0.4.26
 

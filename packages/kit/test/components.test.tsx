@@ -341,6 +341,22 @@ test("NothingYet shows its label under a picture a screen reader skips, and a no
   expect(noted.innerHTML).toContain('No widgets yet</p><p class="app-nothing-yet__note">Commission one to watch it.</p>');
 });
 
+test("NothingYet's action comes after its note, is created once, and leaves nothing behind when there is none", () => {
+  let created = 0;
+  const Add = () => {
+    created++;
+    return <button type="button">Add a widget</button>;
+  };
+  const [offered, setOffered] = createSignal(true);
+  const root = mount(() => (
+    <NothingYet label="No widgets yet" note="Commission one to watch it." action={offered() ? <Add /> : undefined} />
+  ));
+  expect(root.textContent).toBe("No widgets yetCommission one to watch it.Add a widget");
+  expect(created).toBe(1);
+  setOffered(false);
+  expect(root.innerHTML).toBe(mount(() => <NothingYet label="No widgets yet" note="Commission one to watch it." />).innerHTML);
+});
+
 test("a current MenuItem says so on the menu item itself, drawn bold as a selected option is, and another does not", () => {
   const html = mount(() => (
     <>

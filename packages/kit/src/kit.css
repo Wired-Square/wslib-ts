@@ -804,6 +804,10 @@ select.app-field__input {
   color: var(--app-text-muted);
 }
 
+.app-nothing-yet__action {
+  margin-block-start: var(--app-space-md);
+}
+
 /* --- scheme picker ------------------------------------------------------ */
 
 .app-scheme-picker {
