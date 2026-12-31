@@ -397,6 +397,9 @@ mount(() => <Settings />, { wrap: (screen) => <Router>{screen()}</Router> });
 button("Save").click();
 ```
 
+`field` finds a control by its label, or an input by its `aria-label`, so a `Toggle` is found whether or not its label
+is shown.
+
 `openMenu` opens a `Menu` by its `aria-label`, and `chooseItem` and `itemDisabled` find an item of the open one by its
 words, a disabled item's `why` included. Each takes the whole of them as a string, or a pattern:
 

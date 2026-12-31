@@ -1088,6 +1088,21 @@ select.app-field__input {
   }
 }
 
+.app-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--app-space-sm);
+  cursor: pointer;
+}
+
+.app-toggle:has(:disabled) {
+  cursor: not-allowed;
+}
+
+.app-toggle > :disabled + span {
+  opacity: 0.55;
+}
+
 /* --- segmented --------------------------------------------------------- */
 
 .app-segmented {

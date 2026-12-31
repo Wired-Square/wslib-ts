@@ -10,6 +10,8 @@
 - `Text` takes `tone="ink"`, the default ink whatever colour is inherited, and `italic`.
 - `Stack`, `Row` and `Text` take `grow`, to take the space left in the `Row` or `Stack` around them, and `shrink`, to
   be narrower than their content, so a long value truncates or wraps rather than overflowing. Neither implies the other.
+- `Toggle` takes `labelShown`, which draws its label beside the switch, where a click on the words turns it too. `field()`
+  in `./testing` finds a switch, or any input, by its `aria-label` as well.
 
 ### 0.4.26
 

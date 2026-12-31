@@ -12,10 +12,12 @@ export function button(text: string): HTMLButtonElement {
   return found;
 }
 
-/** The input the label reading `label` names. */
+/** The input the label reading `label` names, or whose `aria-label` it is. */
 export function field(label: string): HTMLInputElement {
   const found = [...document.querySelectorAll("label")].find((l) => l.textContent?.trim() === label);
-  const input = found && (document.getElementById(found.htmlFor) ?? found.querySelector("input"));
+  const input = found
+    ? (document.getElementById(found.htmlFor) ?? found.querySelector("input"))
+    : named("input", (control) => control.getAttribute("aria-label"), label);
   if (!input) throw new Error(`no field labelled "${label}"`);
   return input as HTMLInputElement;
 }
