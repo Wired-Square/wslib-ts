@@ -3,6 +3,7 @@ export { cx } from "./cx.js";
 export { duration } from "./duration.js";
 export { ago, commaList, count, day, formatWhen, num, size, time, when } from "./format.js";
 export type { DateMode } from "./format.js";
+export { maskPartial } from "./mask.js";
 export { answerWithPasskey, makePasskey, passkeysWork } from "./passkey.js";
 export type { PasskeyCreationOptions } from "./passkey.js";
 export { placePopover } from "./placePopover.js";

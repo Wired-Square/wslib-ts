@@ -28,7 +28,7 @@ peer. `npm ci` and npm 11 are unaffected.
 | Subpath | What |
 |---|---|
 | `.` | The components and their helpers, as TSX |
-| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex`, `passkeysWork`, `answerWithPasskey` and `makePasskey`, and `canonicalText` |
+| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex`, `passkeysWork`, `answerWithPasskey` and `makePasskey`, `canonicalText` and `maskPartial` |
 | `./testing` | `mount`, `unmountAll`, `button`, `field`, `type` and `text`, as TSX |
 | `./testing/setup` | A vitest `setupFiles` entry for jsdom, as TSX |
 | `./testing/polyfills` | What jsdom lacks that the components stand on, with no `afterEach`, as TSX |
@@ -250,8 +250,9 @@ theme that way should switch to `applyTheme`.
 
 **`IconSet`** replaces the glyphs the kit draws: `schemeSystem`, `schemeLight`, `schemeDark`, `empty` (`NothingYet`),
 `more` (`Menu`'s trigger), `copy` (`CopyButton`), `clear` (`SearchInput`'s clear button and `Dialog`'s close button),
-`chevron` (after a `Menu` trigger given `chevron`), `check` (a checked `MenuItemCheckbox` or `MenuItemRadio`) and
-`good`, `warn`, `bad` and `neutral` (`StatusMark` and a toast's mark). Each
+`chevron` (after a `Menu` trigger given `chevron`), `check` (a checked `MenuItemCheckbox` or `MenuItemRadio`),
+`good`, `warn`, `bad` and `neutral` (`StatusMark` and a toast's mark), and `masked` and `revealed` (`MaskedValue`'s
+button, at rest and held). Each
 is a `() => JSX.Element`, and a nested set merges over the outer one.
 
 ```tsx
@@ -332,6 +333,18 @@ const pins = createRowList(() => props.door.pins);
 ```
 
 The list fills its container's width, so it needs a parent that has one: a flex item sized by its contents collapses it.
+
+## Sensitive values
+
+`MaskedValue` hides a value behind a mask that is as wide whatever the value's length. `edges` leaves that many
+characters showing at each end, and `canReveal` adds a button that shows the value while it is held. `maskPartial` is
+the same mask as a string, for a title or a toast:
+
+```tsx
+<MaskedValue value={card.key} label="card key" edges={2} canReveal={isAdmin()} />
+```
+
+The mask is only on the screen: the value is still in the page's memory, so send it only to those who may see it.
 
 ## Leaving with something unsaved
 

@@ -10,6 +10,8 @@
   `canonicalText`, in `./core` too, is the text it compares rows by, for a `comparable` of the app's own.
 - `RowList` draws editable rows under one line of headings, or a heading over each cell in a narrow container. A patched
   row keeps its inputs, so typing keeps the focus.
+- `MaskedValue` shows a sensitive value only while its button is held, behind a mask that does not give away its length.
+  `maskPartial`, in `./core` too, is the mask as a string. `IconSet` takes `masked` and `revealed`, both optional.
 
 ### 0.4.25
 

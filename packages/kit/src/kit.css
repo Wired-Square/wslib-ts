@@ -1899,6 +1899,18 @@ select.app-field__input {
   }
 }
 
+/* --- masked values ------------------------------------------------------ */
+
+.app-masked {
+  max-width: 100%;
+}
+
+.app-masked__reveal {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* --- for screen readers only -------------------------------------------- */
 
 /* Not `display: none`, which would remove it from the accessibility tree too. */

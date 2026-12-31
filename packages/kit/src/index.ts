@@ -48,6 +48,9 @@ export type { LeaveEvent, LeaveGuardProps } from "./LeaveGuard";
 
 export { Loaded } from "./Loaded";
 
+export { MaskedValue } from "./MaskedValue";
+export type { MaskedValueProps } from "./MaskedValue";
+
 export { Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, MenuNotice, MenuSeparator } from "./Menu";
 export type { MenuItemCheckProps, MenuItemProps, MenuItemUnavailableProps, MenuNoticeProps, MenuProps } from "./Menu";
 
