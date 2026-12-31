@@ -1,4 +1,4 @@
-import { createContext, useContext } from "solid-js";
+import { createContext, mergeProps, useContext } from "solid-js";
 import type { JSX } from "solid-js";
 
 import { glyphs } from "./glyphs";
@@ -55,6 +55,6 @@ const Icons = createContext<Required<KitIcons>>(defaults);
 export const useIcons = () => useContext(Icons);
 
 /** The glyphs the kit draws below it: `icons` over the nearest outer set. */
-export function IconSet(props: { icons: Partial<KitIcons>; children: JSX.Element }) {
-  return <Icons.Provider value={{ ...useIcons(), ...props.icons }}>{props.children}</Icons.Provider>;
+export function IconSet(props: { icons: { [K in keyof KitIcons]?: KitIcons[K] | undefined }; children: JSX.Element }) {
+  return <Icons.Provider value={mergeProps(useIcons(), props.icons)}>{props.children}</Icons.Provider>;
 }

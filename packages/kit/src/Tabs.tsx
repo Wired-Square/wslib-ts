@@ -16,9 +16,9 @@ export interface TabsProps<T extends string> {
   onChange: (id: T) => void;
   "aria-label": string;
   /** Which strip these ids belong to, when a screen has two. */
-  group?: string;
+  group?: string | undefined;
   /** `pill` for a strip of views inside one screen. */
-  variant?: "pill";
+  variant?: "pill" | undefined;
 }
 
 const scoped = (group: string | undefined, id: string) => (group ? `${group}-${id}` : id);
@@ -80,7 +80,7 @@ export function Tabs<T extends string>(props: TabsProps<T>) {
 export interface TabPanelProps<T extends string> {
   id: T;
   selected: T;
-  group?: string;
+  group?: string | undefined;
   children: JSX.Element;
 }
 

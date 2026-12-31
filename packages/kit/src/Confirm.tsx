@@ -13,12 +13,12 @@ export interface ConfirmProps {
   /** Name the act — "Power off", not "OK". */
   verb: string;
   /** A required reason: Confirm waits for it, and `act` gets it trimmed. */
-  reason?: { label: string; placeholder?: string };
+  reason?: { label: string; placeholder?: string | undefined } | undefined;
   /** Default `danger`. */
-  tone?: "danger" | "primary";
+  tone?: "danger" | "primary" | undefined;
   /** Resolve and the dialog closes; throw and it stays open with the refusal in it. */
   act: (reason: string) => Promise<void> | void;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
   onClose: () => void;
 }
 

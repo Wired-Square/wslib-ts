@@ -84,7 +84,7 @@ function relativeTo(at: Date, now: number, locale: string | undefined): string {
 export function formatWhen(
   at: Date,
   mode: DateMode,
-  options: { locale?: string | undefined; now?: number; relative?: RelativeWording | undefined } = {},
+  options: { locale?: string | undefined; now?: number | undefined; relative?: RelativeWording | undefined } = {},
 ): string {
   const { locale, now = Date.now(), relative } = options;
   if (mode === "relative") return relative ? relative(at, now) : relativeTo(at, now, locale);

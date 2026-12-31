@@ -5,12 +5,12 @@ import { cx } from "@wired-square/kit/core";
 export interface FieldProps extends JSX.InputHTMLAttributes<HTMLInputElement> {
   label: string;
   /** Kept for a screen reader and `field()`, and not drawn: for a control under a column heading. */
-  labelHidden?: boolean;
+  labelHidden?: boolean | undefined;
   hint?: string | undefined;
   /** Shown instead of the hint. */
   error?: string | undefined;
   /** Called with the value on every `input`, after the caller's own `onInput`. */
-  onValue?: (value: string) => void;
+  onValue?: ((value: string) => void) | undefined;
 }
 
 export function Field(props: FieldProps) {

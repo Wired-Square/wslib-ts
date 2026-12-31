@@ -7,7 +7,7 @@ import { Notice } from "./Notice";
 
 export interface ScreenBoundaryProps {
   /** Anything that changes when somebody navigates, which clears the failure. */
-  pathname?: () => string;
+  pathname?: (() => string) | undefined;
   children: JSX.Element;
 }
 

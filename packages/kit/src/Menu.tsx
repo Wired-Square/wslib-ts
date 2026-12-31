@@ -23,15 +23,15 @@ export interface MenuProps {
    * Opens nothing while true. Said with `aria-disabled`, not `disabled`: a
    * focused button that becomes disabled loses its focus for good.
    */
-  pending?: boolean;
+  pending?: boolean | undefined;
   /** The button's face; `aria-label` must still contain its words. */
   trigger?: JSX.Element;
   /** Draws `IconSet`'s chevron after the face, out of the accessible name. */
-  chevron?: boolean;
+  chevron?: boolean | undefined;
   /** The trigger's; `plain` by default. */
-  tone?: ButtonTone;
+  tone?: ButtonTone | undefined;
   /** The trigger's edge the panel lines up with; `end` by default. */
-  align?: "start" | "end";
+  align?: "start" | "end" | undefined;
   children: JSX.Element;
 }
 
@@ -160,13 +160,13 @@ export function Menu(props: MenuProps) {
 export interface MenuItemProps {
   onSelect: () => void;
   /** An irreversible act, in `--app-alert`. */
-  danger?: boolean;
+  danger?: boolean | undefined;
   /** Greyed and inert; `why` says why. */
-  disabled?: boolean;
+  disabled?: boolean | undefined;
   /** Shown under the label while `disabled`. */
   why?: string | null | undefined;
   /** Where the caller already is: `aria-current="page"`, drawn as a selected option. */
-  current?: boolean;
+  current?: boolean | undefined;
   children: JSX.Element;
 }
 

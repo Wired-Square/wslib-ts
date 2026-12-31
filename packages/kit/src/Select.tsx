@@ -11,12 +11,12 @@ export interface SelectOption<T extends string = string> {
 export interface SelectProps<T extends string = string> extends JSX.SelectHTMLAttributes<HTMLSelectElement> {
   label: string;
   /** Kept for a screen reader and `field()`, and not drawn: for a control under a column heading. */
-  labelHidden?: boolean;
+  labelHidden?: boolean | undefined;
   hint?: string | undefined;
   /** Shown instead of the hint. */
   error?: string | undefined;
   /** Called with the value on every `change`, after the caller's own `onChange`. */
-  onValue?: (value: NoInfer<T>) => void;
+  onValue?: ((value: NoInfer<T>) => void) | undefined;
   /** Drawn instead of the children, for a single choice that follows `value` as they change. */
   options?: readonly SelectOption<T>[] | undefined;
 }

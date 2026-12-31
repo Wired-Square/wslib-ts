@@ -6,7 +6,7 @@ export interface ProgressProps {
   /** Absent while there is no telling how far along it is. */
   value?: number | undefined;
   /** Default 1. */
-  max?: number;
+  max?: number | undefined;
   /** Seconds left, shown as "about 3m left". */
   eta?: number | undefined;
 }

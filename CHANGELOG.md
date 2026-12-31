@@ -9,6 +9,8 @@
 - `MenuItem` and `MenuItemUnavailable` take a `why` of `null`, the same as none.
 - A `Menu` in a right-aligned table cell no longer takes the cell's alignment for words that are not items, such as a
   `MenuNotice`'s.
+- Optional props and options take an explicit `undefined`, the same as leaving them out, for a caller under
+  `exactOptionalPropertyTypes`. A glyph given to `IconSet` as `undefined` keeps the outer set's.
 
 ### 0.4.27
 

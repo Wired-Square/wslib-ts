@@ -6,10 +6,10 @@ import type { Tone } from "./Notice";
 export interface BadgeProps {
   tone: Tone;
   /** Filled with the tone, for a badge that has to stand out from its neighbours. */
-  variant?: "solid";
+  variant?: "solid" | undefined;
   /** What the word means, on hover; the word itself has to stand alone. */
-  title?: string;
-  class?: string;
+  title?: string | undefined;
+  class?: string | undefined;
   children: JSX.Element;
 }
 

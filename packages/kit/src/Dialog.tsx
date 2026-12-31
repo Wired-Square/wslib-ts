@@ -7,14 +7,14 @@ import { useIcons } from "./icons";
 
 interface DialogBase {
   /** Absent when the content brings its own heading. */
-  title?: string;
-  "aria-label"?: string;
-  class?: string;
-  wide?: boolean;
+  title?: string | undefined;
+  "aria-label"?: string | undefined;
+  class?: string | undefined;
+  wide?: boolean | undefined;
   /** A labelled close button in the corner, for a dialog with no Cancel; it is disabled while `pending`. */
-  closeButton?: boolean;
+  closeButton?: boolean | undefined;
   /** Escape does nothing while true, so an act in flight keeps its refusal. */
-  pending?: boolean;
+  pending?: boolean | undefined;
   children: JSX.Element;
 }
 
@@ -23,10 +23,10 @@ export type DialogProps = DialogBase &
     | {
         /** Nothing but the caller closes it: Escape does nothing, and no close button shows. */
         undismissible: true;
-        onClose?: () => void;
+        onClose?: (() => void) | undefined;
       }
     | {
-        undismissible?: false;
+        undismissible?: false | undefined;
         /** Called once, whichever way out was taken. */
         onClose: () => void;
       }
@@ -107,7 +107,7 @@ export interface DialogActionsProps {
   /** Absent for a dialog with nothing to confirm: the one button then reads Close, in the default tone. */
   confirm?: JSX.Element;
   /** Cancel is disabled while the confirm is in flight. */
-  pending?: boolean;
+  pending?: boolean | undefined;
   /** A secondary delete, far left; Cancel then takes `autofocus`, so the dialog never opens on it. */
   destructive?: JSX.Element;
   /** A polite live region, left of the buttons: "1 of 2 selected", "Saving…". */

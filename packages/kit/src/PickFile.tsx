@@ -7,11 +7,11 @@ interface PickFileCommon {
   /** Name what is being chosen, not the act. */
   label: string;
   /** A hint to the file dialogue, never a check; `reject` is the check. */
-  accept?: string;
+  accept?: string | undefined;
   /** A sentence to refuse a file with, by name or size, before it is read; `undefined` takes it. */
-  reject?: (file: File) => string | undefined;
+  reject?: ((file: File) => string | undefined) | undefined;
   onProblem: (because: string) => void;
-  tone?: ButtonTone;
+  tone?: ButtonTone | undefined;
 }
 
 export type PickFileProps = PickFileCommon &

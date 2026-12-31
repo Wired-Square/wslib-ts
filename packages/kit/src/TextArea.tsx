@@ -5,14 +5,14 @@ import { cx } from "@wired-square/kit/core";
 export interface TextAreaProps extends JSX.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label: string;
   /** Written words in the body font; by default it is monospace and tall, for text pasted rather than typed. */
-  variant?: "prose";
+  variant?: "prose" | undefined;
   /** Kept for a screen reader and `field()`, and not drawn: for a control under a column heading. */
-  labelHidden?: boolean;
+  labelHidden?: boolean | undefined;
   hint?: string | undefined;
   /** Shown instead of the hint. */
   error?: string | undefined;
   /** Called with the value on every `input`, after the caller's own `onInput`. */
-  onValue?: (value: string) => void;
+  onValue?: ((value: string) => void) | undefined;
 }
 
 /** `Field` for text pasted rather than typed, a certificate or a key, or with `variant="prose"` for written words. */

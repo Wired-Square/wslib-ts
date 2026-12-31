@@ -8,11 +8,11 @@ import { useNow } from "./useNow";
 
 export interface DateModesProps {
   /** The mode shown first; default `local`. */
-  initial?: DateMode;
+  initial?: DateMode | undefined;
   /** Default the viewer's. */
-  locale?: string;
+  locale?: string | undefined;
   /** Replaces the platform's relative wording. */
-  relative?: RelativeWording;
+  relative?: RelativeWording | undefined;
   children: JSX.Element;
 }
 
