@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 
 import { Grid, GridSpan, Row, Stack, Text } from "../src/index";
 import { mount } from "../src/testing";
-import { read, rule } from "./css";
+import { read, rule, wearKitCss } from "./css";
 
 const steps = (prefix: string) => [...read("theme.css").matchAll(new RegExp(`\\n {2}--app-${prefix}-([a-z0-9]+):`, "g"))].map(([, step]) => step!);
 
@@ -61,7 +61,7 @@ test("each space step is a gap for Stack, Row and Grid, and each type step sets 
       new RegExp(`font-size: var\\(--app-font-size-${step}\\);\\s*line-height: var\\(--app-line-height-${step}\\);`),
     );
   }
-  const tones = { muted: "text-muted", subtle: "text-subtle", accent: "accent", good: "good", warn: "warn", bad: "bad" };
+  const tones = { ink: "text", muted: "text-muted", subtle: "text-subtle", accent: "accent", good: "good", warn: "warn", bad: "bad" };
   for (const [tone, token] of Object.entries(tones)) {
     expect(rule(css, `.app-text[data-tone="${tone}"]`)).toMatch(`color: var(--app-${token});`);
   }
@@ -70,6 +70,22 @@ test("each space step is a gap for Stack, Row and Grid, and each type step sets 
 test("caps spaces its letters by the caps tracking token, 0.06em unless the app sets it", () => {
   expect(rule(read("kit.css"), ".app-text--caps")).toMatch(/text-transform: uppercase;\s*letter-spacing: var\(--app-caps-tracking\);\s*font-weight: 500;/);
   expect(read("theme.css")).toMatch(/\n {2}--app-caps-tracking: 0\.06em;/);
+});
+
+test("Text's ink tone resets a colour it would inherit, and italic slants it", () => {
+  wearKitCss();
+  const quiet = mount(() => (
+    <Text tone="muted">
+      <Text>as its line</Text>
+      <Text tone="ink" italic>
+        its own
+      </Text>
+    </Text>
+  )).firstElementChild!;
+  const [plain, ink] = [...quiet.children].map((element) => getComputedStyle(element));
+  expect(plain!.color).toBe(getComputedStyle(quiet).color);
+  expect(ink!.color).not.toBe(plain!.color);
+  expect([plain!.fontStyle, ink!.fontStyle]).toEqual(["normal", "italic"]);
 });
 
 test("a Section's title is the 2xl step's size, keeping its own line height and weight", () => {
@@ -116,7 +132,7 @@ test("the layout and text primitives' optional props take a value that may be un
       <Grid as={maybe()} gap={maybe()} columns={2}>
         <GridSpan as={maybe()} />
       </Grid>
-      <Text as={maybe()} size={maybe()} tone={maybe()} weight={maybe()} mono={maybe()} caps={maybe()} truncate={maybe()} numeric={maybe()} />
+      <Text as={maybe()} size={maybe()} tone={maybe()} weight={maybe()} mono={maybe()} italic={maybe()} caps={maybe()} truncate={maybe()} numeric={maybe()} />
     </Stack>
   ));
   const [row, grid, text] = [...root.firstElementChild!.children];

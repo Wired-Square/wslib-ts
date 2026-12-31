@@ -134,6 +134,10 @@
   line-height: var(--app-line-height-3xl);
 }
 
+.app-text[data-tone="ink"] {
+  color: var(--app-text);
+}
+
 .app-text[data-tone="muted"] {
   color: var(--app-text-muted);
 }
@@ -164,6 +168,10 @@
 
 .app-text--mono {
   font-family: var(--app-font-mono);
+}
+
+.app-text--italic {
+  font-style: italic;
 }
 
 .app-text--caps {

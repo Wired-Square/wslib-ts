@@ -7,6 +7,7 @@
 - `Select` takes `options`, a list of `{ value, label, disabled }` drawn in place of its children, and `onValue` then
   gets their own type. The choice follows `value` as the options arrive, are replaced or change order, and is blank
   while none matches. With no `value`, replacing the options keeps the person's choice while it is still offered.
+- `Text` takes `tone="ink"`, the default ink whatever colour is inherited, and `italic`.
 
 ### 0.4.26
 

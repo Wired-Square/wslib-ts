@@ -15,6 +15,11 @@ export function rule(css: string, selector: string): string {
   return css.slice(at, css.indexOf("}", at));
 }
 
+/** Puts kit.css on the page for `getComputedStyle`, out of its layer, until the next test. */
+export function wearKitCss() {
+  document.body.append(Object.assign(document.createElement("style"), { textContent: read("kit.css").replace(/@layer kit \{([\s\S]*)\}/, "$1") }));
+}
+
 /** The rules inside every `@media (forced-colors: active)` block, outdented so `rule` finds them. */
 export const forcedColours = (css: string) =>
   [...css.matchAll(/@media \(forced-colors: active\) \{\n([\s\S]*?)\n\}/g)]
