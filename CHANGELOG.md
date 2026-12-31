@@ -8,6 +8,8 @@
   gets their own type. The choice follows `value` as the options arrive, are replaced or change order, and is blank
   while none matches. With no `value`, replacing the options keeps the person's choice while it is still offered.
 - `Text` takes `tone="ink"`, the default ink whatever colour is inherited, and `italic`.
+- `Stack`, `Row` and `Text` take `grow`, to take the space left in the `Row` or `Stack` around them, and `shrink`, to
+  be narrower than their content, so a long value truncates or wraps rather than overflowing. Neither implies the other.
 
 ### 0.4.26
 

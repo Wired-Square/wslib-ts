@@ -187,6 +187,14 @@
   white-space: nowrap;
 }
 
+.app-grow {
+  flex: 1 1 0%;
+}
+
+.app-shrink {
+  min-width: 0;
+}
+
 /* --- layout ------------------------------------------------------------- */
 
 .app-section {

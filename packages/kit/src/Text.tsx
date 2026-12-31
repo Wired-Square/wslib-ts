@@ -3,13 +3,16 @@ import type { JSX } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import { cx } from "@wired-square/kit/core";
 
+import { flexItem } from "./Layout";
+import type { FlexItemProps } from "./Layout";
+
 export type TextSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
 
 export type TextTone = "ink" | "muted" | "subtle" | "accent" | "good" | "warn" | "bad";
 
 export type TextElement = "span" | "p" | "div" | "strong" | "small" | "code" | "dt" | "dd" | "li" | "h1" | "h2" | "h3" | "h4";
 
-export interface TextProps extends JSX.HTMLAttributes<HTMLElement> {
+export interface TextProps extends JSX.HTMLAttributes<HTMLElement>, FlexItemProps {
   /** `span` by default. */
   as?: TextElement | undefined;
   /** The line's own size by default. */
@@ -28,7 +31,7 @@ export interface TextProps extends JSX.HTMLAttributes<HTMLElement> {
 }
 
 export function Text(props: TextProps) {
-  const [own, rest] = splitProps(props, ["as", "size", "tone", "weight", "mono", "italic", "caps", "truncate", "numeric", "class"]);
+  const [own, rest] = splitProps(props, ["as", "size", "tone", "weight", "mono", "italic", "caps", "truncate", "numeric", "grow", "shrink", "class"]);
   return (
     <Dynamic
       component={own.as ?? "span"}
@@ -40,6 +43,7 @@ export function Text(props: TextProps) {
         own.caps && "app-text--caps",
         own.truncate && "app-text--truncate",
         own.numeric && "numeric",
+        flexItem(own),
         own.class,
       )}
       data-size={own.size}

@@ -112,6 +112,19 @@ app writes the same classes and data attributes:
 </Grid>
 ```
 
+`Stack`, `Row` and `Text` take `grow` (`app-grow`), to take the space left in the `Row` or `Stack` around them, and
+`shrink` (`app-shrink`), to be narrower than their content. A flex item is otherwise at least as wide as its longest
+word, or its whole line if it is truncated, so a growing one that holds a long value usually wants both:
+
+```tsx
+<Row gap="sm">
+  <Stack grow shrink>
+    <Text truncate>{device.name}</Text>
+  </Stack>
+  <Button>Rename</Button>
+</Row>
+```
+
 ## Field groups
 
 `FieldGroup` puts one label, hint and error over several controls. It is a `role="group"` named by its label, not a

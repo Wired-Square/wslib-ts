@@ -88,6 +88,29 @@ test("Text's ink tone resets a colour it would inherit, and italic slants it", (
   expect([plain!.fontStyle, ink!.fontStyle]).toEqual(["normal", "italic"]);
 });
 
+test("grow takes the space left and shrink goes narrower than its content, each on its own, for Stack, Row and Text", () => {
+  wearKitCss();
+  for (const Item of [Stack, Row, Text]) {
+    const styles = [...mount(() => (
+      <>
+        <Item />
+        <Item grow />
+        <Item shrink />
+        <Item grow shrink />
+      </>
+    )).children].map((element) => {
+      const { flexGrow, flexBasis, minWidth } = getComputedStyle(element);
+      return [flexGrow, flexBasis, minWidth];
+    });
+    expect(styles).toEqual([
+      ["0", "auto", "auto"],
+      ["1", "0%", "auto"],
+      ["0", "auto", "0px"],
+      ["1", "0%", "0px"],
+    ]);
+  }
+});
+
 test("a Section's title is the 2xl step's size, keeping its own line height and weight", () => {
   const title = rule(read("kit.css"), ".app-section__title");
   expect(title).toMatch(/font: inherit;\s*font-size: var\(--app-font-size-2xl\);\s*font-weight: 600;/);
@@ -122,17 +145,19 @@ export const offTheScales = () => [
   <Text size="base" />,
   // @ts-expect-error a Grid names its columns
   <Grid />,
+  // @ts-expect-error a Grid is no flex item
+  <Grid columns={2} grow />,
 ];
 
 test("the layout and text primitives' optional props take a value that may be undefined", () => {
   const maybe = <T,>(): T | undefined => undefined;
   const root = mount(() => (
     <Stack as={maybe()} gap={maybe()}>
-      <Row as={maybe()} gap={maybe()} align={maybe()} justify={maybe()} wrap={maybe()} inline={maybe()} />
+      <Row as={maybe()} gap={maybe()} align={maybe()} justify={maybe()} wrap={maybe()} inline={maybe()} grow={maybe()} shrink={maybe()} />
       <Grid as={maybe()} gap={maybe()} columns={2}>
         <GridSpan as={maybe()} />
       </Grid>
-      <Text as={maybe()} size={maybe()} tone={maybe()} weight={maybe()} mono={maybe()} italic={maybe()} caps={maybe()} truncate={maybe()} numeric={maybe()} />
+      <Text as={maybe()} size={maybe()} tone={maybe()} weight={maybe()} mono={maybe()} italic={maybe()} caps={maybe()} truncate={maybe()} numeric={maybe()} grow={maybe()} shrink={maybe()} />
     </Stack>
   ));
   const [row, grid, text] = [...root.firstElementChild!.children];
