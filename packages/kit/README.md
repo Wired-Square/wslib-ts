@@ -332,7 +332,8 @@ const pins = createRowList(() => props.door.pins);
 />;
 ```
 
-The list fills its container's width, so it needs a parent that has one: a flex item sized by its contents collapses it.
+`gap` sets the space between the columns. The list fills its container's width, so it needs a parent that has one: a
+flex item sized by its contents collapses it.
 
 ## Sensitive values
 
@@ -343,6 +344,8 @@ the same mask as a string, for a title or a toast:
 ```tsx
 <MaskedValue value={card.key} label="card key" edges={2} canReveal={isAdmin()} />
 ```
+
+It takes its size, colour and weight from the text around it, so put it in a `Text` to set them.
 
 The mask is only on the screen: the value is still in the page's memory, so send it only to those who may see it.
 

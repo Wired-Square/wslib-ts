@@ -3,6 +3,7 @@ import type { Accessor, JSX } from "solid-js";
 import { cx } from "@wired-square/kit/core";
 
 import { Stack } from "./Layout";
+import type { Space } from "./Layout";
 import { Text } from "./Text";
 
 export interface RowColumn<T> {
@@ -20,6 +21,8 @@ export interface RowListProps<T> {
   empty: JSX.Element;
   /** Names each row for a screen reader. */
   rowLabel?: ((row: T) => string) | undefined;
+  /** Between the columns; `sm` by default. */
+  gap?: Space | undefined;
   class?: string | undefined;
 }
 
@@ -29,7 +32,7 @@ export function RowList<T>(props: RowListProps<T>) {
   return (
     <Show when={props.rows.length > 0} fallback={props.empty}>
       <div class={cx("app-row-list", props.class)}>
-        <div class="app-row-list__grid" style={{ "--row-list-tracks": tracks() }}>
+        <div class="app-row-list__grid" style={{ "--row-list-tracks": tracks(), "column-gap": props.gap && `var(--app-space-${props.gap})` }}>
           <div class="app-row-list__head" aria-hidden="true">
             <For each={props.columns}>
               {(column) => (

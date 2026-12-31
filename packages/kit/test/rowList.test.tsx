@@ -66,6 +66,13 @@ test("the headings and every row share the columns' tracks, an equal share unles
   expect(read("kit.css")).toMatch(/@container \(min-width: 40rem\) \{\n {2}\.app-row-list__grid \{\n {4}grid-template-columns: var\(--row-list-tracks\);/);
 });
 
+test("gap widens the space between the columns, and is the stylesheet's unless given", () => {
+  const columnGap = (gap?: "lg") =>
+    mount(() => <RowList rows={[1]} columns={[{ cell: () => "one" }]} empty="none" gap={gap} />)
+      .querySelector<HTMLElement>(".app-row-list__grid")!.style.columnGap;
+  expect([columnGap(), columnGap("lg")]).toEqual(["", "var(--app-space-lg)"]);
+});
+
 test("a heading is read once per cell, by the cell's group and not by its drawn copies", () => {
   const root = mount(() => <Editor saved={[{ name: "Front" }]} />);
   expect(names(root)).toEqual(["Front", "Name"]);
