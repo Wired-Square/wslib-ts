@@ -28,7 +28,7 @@ function appliedScheme(): Scheme {
 }
 
 /** One glyph per scheme in `choices`, the one `<html>` carries pressed, or with `compact` that one alone opening a menu of them; keeps a choice through `chooseScheme`. */
-export function SchemePicker(props: { choices?: readonly Scheme[]; compact?: boolean }) {
+export function SchemePicker(props: { choices?: readonly Scheme[] | undefined; compact?: boolean | undefined }) {
   const icons = useIcons();
   const [chosen, setChosen] = createSignal(appliedScheme());
   const choices = () => props.choices ?? ALL;

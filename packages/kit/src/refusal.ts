@@ -2,7 +2,7 @@
 export class Refusal extends Error {
   readonly unanswered: boolean;
 
-  constructor(message: string, options: { unanswered?: boolean } = {}) {
+  constructor(message: string, options: { unanswered?: boolean | undefined } = {}) {
     super(message);
     this.name = "Refusal";
     this.unanswered = options.unanswered ?? false;

@@ -27,7 +27,7 @@ export interface PendingChangeProps<T> {
   /** While pending, the badge reads "unknown". */
   outOfTouch?: boolean | undefined;
   /** Each response in a terminal state, never the mount's `of`. */
-  onSettled?: (pending: Pending<T>) => void;
+  onSettled?: ((pending: Pending<T>) => void) | undefined;
 }
 
 type Caller = "timer" | "reread" | "button";

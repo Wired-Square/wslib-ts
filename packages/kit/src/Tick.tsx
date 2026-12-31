@@ -6,10 +6,10 @@ export interface TickProps {
   hint?: JSX.Element | undefined;
   checked: boolean;
   /** Neither ticked nor not: a select-all over a partial selection. */
-  mixed?: boolean;
-  disabled?: boolean;
+  mixed?: boolean | undefined;
+  disabled?: boolean | undefined;
   /** Cannot be ticked, and stays focusable so the reason `describedBy` names is read. */
-  unavailable?: boolean;
+  unavailable?: boolean | undefined;
   describedBy?: string | undefined;
   onChange: (on: boolean) => void;
 }

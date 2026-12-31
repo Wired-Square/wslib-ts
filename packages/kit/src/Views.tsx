@@ -8,7 +8,7 @@ export interface View<T extends string> extends Tab<T> {
   /** Given the id selected, which differs from `id` only when `also` names it. */
   panel: (selected: Accessor<T>) => JSX.Element;
   /** More pills over this one panel, which stays mounted while any of them is selected. */
-  also?: readonly Tab<T>[];
+  also?: readonly Tab<T>[] | undefined;
 }
 
 export interface ViewsProps<T extends string> {
@@ -71,7 +71,7 @@ export function Views<T extends string>(props: ViewsProps<T>) {
 
 export interface Routed {
   view?: string | undefined;
-  onView?: (id: string) => void;
+  onView?: ((id: string) => void) | undefined;
 }
 
 /** `Views`'s `selected` and `onChange`: the host's route, or the screen's own choice when mounted alone. */

@@ -6,9 +6,9 @@ import { cx } from "@wired-square/kit/core";
 export type ButtonTone = "default" | "primary" | "danger" | "plain" | "link";
 
 export interface ButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
-  tone?: ButtonTone;
+  tone?: ButtonTone | undefined;
   /** Disables the button and announces why; the label stays the caller's. */
-  pending?: boolean;
+  pending?: boolean | undefined;
   /** 28px tall at any text size, for a table row or a toolbar. */
   size?: "compact" | undefined;
 }

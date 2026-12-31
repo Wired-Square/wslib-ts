@@ -5,9 +5,9 @@ const mounted: (() => void)[] = [];
 
 export interface MountOptions {
   /** What goes around the screen: a router, a session provider. */
-  wrap?: (screen: () => JSX.Element) => JSX.Element;
+  wrap?: ((screen: () => JSX.Element) => JSX.Element) | undefined;
   /** What goes around `wrap`'s view, for a helper that layers its own provider over a caller's `wrap`. */
-  around?: (view: () => JSX.Element) => JSX.Element;
+  around?: ((view: () => JSX.Element) => JSX.Element) | undefined;
 }
 
 /** What a `wrap` puts around the screen, and what `mount` returns: a router's history, say. */
@@ -18,7 +18,7 @@ export interface Wrapped<T> {
 
 export interface YieldingMountOptions<T> {
   wrap: (screen: () => JSX.Element) => Wrapped<T>;
-  around?: (view: () => JSX.Element) => JSX.Element;
+  around?: ((view: () => JSX.Element) => JSX.Element) | undefined;
 }
 
 const isWrapped = (out: JSX.Element | Wrapped<unknown>): out is Wrapped<unknown> =>

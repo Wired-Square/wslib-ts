@@ -36,13 +36,13 @@ export interface PopoverProps {
   anchor: HTMLElement;
   /** Called on a press outside, Escape, a scroll that moves the anchor, or a resize. */
   onClose: () => void;
-  align?: "start" | "end";
+  align?: "start" | "end" | undefined;
   /** As wide as the anchor. */
-  matchWidth?: boolean;
+  matchWidth?: boolean | undefined;
   /** Otherwise focus stays where it was, on a live input say. */
-  focusFirstItem?: boolean;
+  focusFirstItem?: boolean | undefined;
   role?: JSX.HTMLAttributes<HTMLDivElement>["role"];
-  "aria-label"?: string;
+  "aria-label"?: string | undefined;
   children: JSX.Element;
 }
 
@@ -107,7 +107,7 @@ export function Popover(props: PopoverProps) {
 }
 
 export interface PopoverOptionProps {
-  selected?: boolean;
+  selected?: boolean | undefined;
   onSelect: () => void;
   children: JSX.Element;
 }

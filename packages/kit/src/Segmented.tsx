@@ -7,7 +7,7 @@ export interface Segment<T extends string> {
   value: T;
   label: string;
   /** Its colour while chosen. */
-  tone?: Tone;
+  tone?: Tone | undefined;
 }
 
 export interface SegmentedProps<T extends string> {

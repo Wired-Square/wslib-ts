@@ -5,14 +5,14 @@ import { cx } from "@wired-square/kit/core";
 export interface SectionProps {
   title: string;
   /** One line on what this is for, or what it will cost. */
-  blurb?: string;
+  blurb?: string | undefined;
   /** Controls beside the title. */
   actions?: JSX.Element;
   /** Tints the whole block: everything in here is dangerous. */
-  tone?: "danger";
+  tone?: "danger" | undefined;
   children: JSX.Element;
   /** `h2` by default: a screen owns the `h1`. */
-  level?: 2 | 3;
+  level?: 2 | 3 | undefined;
 }
 
 export function Section(props: SectionProps) {

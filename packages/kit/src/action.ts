@@ -14,7 +14,7 @@ export interface Action {
 
 export interface ActionOptions {
   /** A `run` while one is pending takes over, and the earlier one lands nothing; by default it is dropped. */
-  supersede?: boolean;
+  supersede?: boolean | undefined;
 }
 
 export function createAction(options: ActionOptions = {}): Action {

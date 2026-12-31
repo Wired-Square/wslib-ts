@@ -82,6 +82,27 @@ test("a toast outlives the component that raised it", () => {
   expect(sentences()).toEqual(["Couldn't save"]);
 });
 
+test("clear takes down every tone and hides the panel, and a cleared toast's 5 s never takes down a later one", () => {
+  vi.useFakeTimers();
+  mount(() => <Toasts />);
+  for (const tone of ["good", "warn", "bad", "neutral"] as const) toast[tone](tone);
+  vi.advanceTimersByTime(3_000);
+  toast.clear();
+  expect(sentences()).toEqual([]);
+  expect(panel().style.display, "hidden").toBe("");
+
+  toast.good("Saved");
+  expect(panel().style.display, "shown again").toBe("block");
+  vi.advanceTimersByTime(4_999);
+  expect(sentences()).toEqual(["Saved"]);
+  vi.advanceTimersByTime(1);
+  expect(sentences()).toEqual([]);
+});
+
+test("clear with no Toasts mounted does nothing", () => {
+  expect(() => toast.clear()).not.toThrow();
+});
+
 test("a toast raised with no Toasts mounted is dropped, and unmounting Toasts drops what it showed", () => {
   toast.bad("Nobody sees this");
   const [mounted, setMounted] = createSignal(true);

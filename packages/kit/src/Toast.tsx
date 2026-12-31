@@ -16,6 +16,7 @@ let lastId = 0;
 let raise: (() => void) | undefined;
 
 const dismiss = (id: number) => setRaised((all) => all.filter((t) => t.id !== id));
+const clear = () => void setRaised([]);
 
 const toned = (tone: Tone) => (sentence: string) => {
   if (!raise) return;
@@ -25,8 +26,8 @@ const toned = (tone: Tone) => (sentence: string) => {
   raise();
 };
 
-/** A sentence shown by `<Toasts />`: `good` and `neutral` leave after 5 s, `warn` and `bad` stay until dismissed. */
-export const toast = { good: toned("good"), warn: toned("warn"), bad: toned("bad"), neutral: toned("neutral") };
+/** A sentence shown by `<Toasts />`: `good` and `neutral` leave after 5 s, `warn` and `bad` stay until dismissed. `clear` takes down every one. */
+export const toast = { good: toned("good"), warn: toned("warn"), bad: toned("bad"), neutral: toned("neutral"), clear };
 
 /**
  * Where `toast` shows, mounted once at the app's root; while it is unmounted a
@@ -82,7 +83,7 @@ export function Toasts() {
       observer.disconnect();
       raise = undefined;
       region.remove();
-      setRaised([]);
+      clear();
     });
   });
 

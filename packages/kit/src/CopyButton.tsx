@@ -8,11 +8,11 @@ import type { Tone } from "./Notice";
 export interface CopyButtonProps {
   value: string;
   /** Default `navigator.clipboard.writeText`. */
-  write?: (text: string) => Promise<void>;
+  write?: ((text: string) => Promise<void>) | undefined;
   /** What the button shows beside the glyph: the value itself, or words like "Copy". */
   children: JSX.Element;
   /** Shown as a badge of this tone, such as a URL beside its verdict. */
-  tone?: Tone;
+  tone?: Tone | undefined;
 }
 
 /** Copies `value`, then says "Copied" in place of the glyph and in a status region for two seconds once the write has landed. */

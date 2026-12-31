@@ -9,12 +9,12 @@ export interface FormProps {
   /** Resolve for success; a thrown `Refusal` renders its message. */
   act: () => Promise<void>;
   children: JSX.Element;
-  verb?: string;
+  verb?: string | undefined;
   /** Shown when a submit succeeds, until the next attempt. */
   done?: string | undefined;
   /** Beside Save — a Cancel, a second action. */
   actions?: JSX.Element;
-  disabled?: boolean;
+  disabled?: boolean | undefined;
 }
 
 export function Form(props: FormProps) {

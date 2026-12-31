@@ -17,7 +17,7 @@ export interface ColourBrightness {
   max: number;
   onValue: (value: number) => void;
   /** "Brightness" by default. */
-  label?: string;
+  label?: string | undefined;
 }
 
 export interface ColourPickerProps {
@@ -26,9 +26,9 @@ export interface ColourPickerProps {
   value: string;
   /** Called with lower-case `#rrggbb`. */
   onValue: (hex: string) => void;
-  presets?: readonly ColourPreset[];
-  brightness?: ColourBrightness;
-  disabled?: boolean;
+  presets?: readonly ColourPreset[] | undefined;
+  brightness?: ColourBrightness | undefined;
+  disabled?: boolean | undefined;
   /** Below the controls: the caller's action and its error. */
   children?: JSX.Element;
 }

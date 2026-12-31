@@ -921,6 +921,7 @@ select.app-field__input {
 .app-menu {
   min-width: 10rem;
   padding: 0.25rem;
+  text-align: start;
 }
 
 .app-menu__item {
