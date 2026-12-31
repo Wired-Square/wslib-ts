@@ -24,6 +24,9 @@ export interface KitIcons {
   warn?: () => JSX.Element;
   bad?: () => JSX.Element;
   neutral?: () => JSX.Element;
+  /** `MaskedValue`'s button at rest, and while it is held; optional, as `chevron` is. */
+  masked?: () => JSX.Element;
+  revealed?: () => JSX.Element;
 }
 
 const defaults: Required<KitIcons> = {

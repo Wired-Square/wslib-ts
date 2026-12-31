@@ -2,6 +2,19 @@
 
 ## `@wired-square/kit`
 
+### 0.4.26
+
+- `createServerDraft` is an editable copy of a value the server owns. It follows the server until it is edited, then
+  keeps the edit until a reset; `perField` does that for each field on its own, and `differs` replaces the comparison.
+- `createRowList` is that over a list whose order means nothing, with `patch`, `add`, `remove` and `changes`.
+  `canonicalText`, in `./core` too, is the text it compares rows by, for a `comparable` of the app's own.
+- `RowList` draws editable rows under one line of headings, or a heading over each cell in a narrow container. A patched
+  row keeps its inputs, so typing keeps the focus.
+- `MaskedValue` shows a sensitive value only while its button is held, behind a mask that does not give away its length.
+  `maskPartial`, in `./core` too, is the mask as a string. `IconSet` takes `masked` and `revealed`, both optional.
+- `openMenu`, `chooseItem` and `itemDisabled` in `./testing` drive a `Menu` by its words.
+- `saveFile`, in `./core` too, saves generated content as a download.
+
 ### 0.4.25
 
 - `StackedCell` puts two short lines in one table cell, with both in its tooltip. The lower leads, or the upper with

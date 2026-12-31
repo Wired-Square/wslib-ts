@@ -28,8 +28,8 @@ peer. `npm ci` and npm 11 are unaffected.
 | Subpath | What |
 |---|---|
 | `.` | The components and their helpers, as TSX |
-| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex`, and `passkeysWork`, `answerWithPasskey` and `makePasskey` |
-| `./testing` | `mount`, `unmountAll`, `button`, `field`, `type` and `text`, as TSX |
+| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex`, `passkeysWork`, `answerWithPasskey` and `makePasskey`, `canonicalText`, `maskPartial` and `saveFile` |
+| `./testing` | `mount`, `unmountAll`, `button`, `field`, `type`, `text`, `openMenu`, `chooseItem` and `itemDisabled`, as TSX |
 | `./testing/setup` | A vitest `setupFiles` entry for jsdom, as TSX |
 | `./testing/polyfills` | What jsdom lacks that the components stand on, with no `afterEach`, as TSX |
 | `./theme.css` | The `--app-*` tokens |
@@ -250,8 +250,9 @@ theme that way should switch to `applyTheme`.
 
 **`IconSet`** replaces the glyphs the kit draws: `schemeSystem`, `schemeLight`, `schemeDark`, `empty` (`NothingYet`),
 `more` (`Menu`'s trigger), `copy` (`CopyButton`), `clear` (`SearchInput`'s clear button and `Dialog`'s close button),
-`chevron` (after a `Menu` trigger given `chevron`), `check` (a checked `MenuItemCheckbox` or `MenuItemRadio`) and
-`good`, `warn`, `bad` and `neutral` (`StatusMark` and a toast's mark). Each
+`chevron` (after a `Menu` trigger given `chevron`), `check` (a checked `MenuItemCheckbox` or `MenuItemRadio`),
+`good`, `warn`, `bad` and `neutral` (`StatusMark` and a toast's mark), and `masked` and `revealed` (`MaskedValue`'s
+button, at rest and held). Each
 is a `() => JSX.Element`, and a nested set merges over the outer one.
 
 ```tsx
@@ -294,6 +295,60 @@ await proved(() => removePasskey(id));
 
 Acts that wait at once share one prompt, and its answer settles them all.
 
+## Editing what the server owns
+
+`createServerDraft` is an editable copy of a value the server owns, for a form that stays up while its query refetches.
+An untouched draft follows the server, and an edited one keeps its text until it is saved or reset:
+
+```tsx
+const [draft, setDraft, dirty, reset] = createServerDraft(() => toDraft(props.door));
+<Field label="Name" value={draft().name} onValue={(name) => setDraft((held) => ({ ...held, name }))} />;
+<Button disabled={!dirty()} onClick={reset}>Discard</Button>;
+```
+
+`differs` replaces the comparison, which is `unchanged`'s by default: it decides both what an edit is and whether the
+server's value has moved, so an edit to a field it ignores is not kept. With `perField`, an object's untouched fields
+follow the server while another is being edited, so saving the one cannot put the others back.
+
+`createRowList` is the same over a list, with `patch`, `add` and `remove`. The order of the rows is not a difference.
+`comparable` picks what of a row is compared, such as a row without its nulls, and `normalise` puts a row right as it is
+patched or added. `changes()` is every row once any has changed, and `undefined` until then. `RowList` draws it, under
+one line of headings, or with a heading over each cell where its container is under 40rem wide:
+
+```tsx
+const pins = createRowList(() => props.door.pins);
+<RowList
+  rows={pins.rows()}
+  empty={<Text tone="subtle">No pins yet.</Text>}
+  columns={[
+    {
+      heading: "Name",
+      cell: (row, index) => (
+        <Field label="Name" labelHidden value={row().name} onValue={(name) => pins.patch(index, { name })} />
+      ),
+    },
+    { track: "auto", cell: (_, index) => <Button onClick={() => pins.remove(index)}>Remove</Button> },
+  ]}
+/>;
+```
+
+`gap` sets the space between the columns. The list fills its container's width, so it needs a parent that has one: a
+flex item sized by its contents collapses it.
+
+## Sensitive values
+
+`MaskedValue` hides a value behind a mask that is as wide whatever the value's length. `edges` leaves that many
+characters showing at each end, and `canReveal` adds a button that shows the value while it is held. `maskPartial` is
+the same mask as a string, for a title or a toast:
+
+```tsx
+<MaskedValue value={card.key} label="card key" edges={2} canReveal={isAdmin()} />
+```
+
+It takes its size, colour and weight from the text around it, so put it in a `Text` to set them.
+
+The mask is only on the screen: the value is still in the page's memory, so send it only to those who may see it.
+
 ## Leaving with something unsaved
 
 `LeaveGuard` asks before the page is left, closed or reloaded while `when` holds. Its children say what is lost, and
@@ -327,6 +382,15 @@ import { button, mount, text } from "@wired-square/kit/testing";
 
 mount(() => <Settings />, { wrap: (screen) => <Router>{screen()}</Router> });
 button("Save").click();
+```
+
+`openMenu` opens a `Menu` by its `aria-label`, and `chooseItem` and `itemDisabled` find an item of the open one by its
+words, a disabled item's `why` included. Each takes the whole of them as a string, or a pattern:
+
+```tsx
+openMenu("Actions for alpha");
+expect(itemDisabled(/^Restart/)).toBe(true);
+chooseItem("Rename");
 ```
 
 A helper that puts its own provider around a caller's `wrap` passes it as `around`, and `mount` still returns what

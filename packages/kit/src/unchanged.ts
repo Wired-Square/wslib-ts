@@ -1,9 +1,14 @@
+/** `value` as JSON whose keys are always in the same order, so two documents that say the same read the same. */
+export function canonicalText(value: unknown): string {
+  return JSON.stringify(canonical(value));
+}
+
 /**
  * Whether two JSON-shaped documents say the same, whatever their key order:
  * destructuring an entry out and spreading the rest back moves the survivors.
  */
 export function unchanged(a: unknown, b: unknown): boolean {
-  return JSON.stringify(canonical(a)) === JSON.stringify(canonical(b));
+  return canonicalText(a) === canonicalText(b);
 }
 
 function canonical(v: unknown): unknown {
