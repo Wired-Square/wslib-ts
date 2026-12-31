@@ -466,6 +466,17 @@ test("MenuItemUnavailable is a focusable menu item that says why it is unavailab
 test("MenuItemUnavailable without a why is greyed with no reason after its label", () => {
   const html = mount(() => <MenuItemUnavailable>Delete…</MenuItemUnavailable>).innerHTML;
   expect(html).toMatch(/^<button [^>]*aria-disabled="true"[^>]*>Delete…<\/button>$/);
+  expect(mount(() => <MenuItemUnavailable why={null}>Delete…</MenuItemUnavailable>).innerHTML).toBe(html);
+});
+
+test("a disabled MenuItem whose why is null is greyed with no reason under its label", () => {
+  mount(() => (
+    <Menu aria-label="Actions">
+      <MenuItem disabled why={null} onSelect={() => {}}>Renew</MenuItem>
+    </Menu>
+  ));
+  document.querySelector<HTMLElement>(".app-menu__trigger")!.click();
+  expect(document.querySelector(".app-menu__item")!.outerHTML).toMatch(/aria-disabled="true"[^>]*>Renew<\/button>$/);
 });
 
 test("a Notice given nothing draws nothing, and one given words draws them in its tone's live region", () => {

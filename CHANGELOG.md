@@ -6,6 +6,7 @@
 
 - `toast.clear()` takes down every toast, for an app to call when the location changes, so that one page's failure is not
   read as the next page's.
+- `MenuItem` and `MenuItemUnavailable` take a `why` of `null`, the same as none.
 
 ### 0.4.27
 

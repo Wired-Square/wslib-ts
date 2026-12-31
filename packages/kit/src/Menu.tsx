@@ -164,7 +164,7 @@ export interface MenuItemProps {
   /** Greyed and inert; `why` says why. */
   disabled?: boolean;
   /** Shown under the label while `disabled`. */
-  why?: string | undefined;
+  why?: string | null | undefined;
   /** Where the caller already is: `aria-current="page"`, drawn as a selected option. */
   current?: boolean;
   children: JSX.Element;
@@ -231,7 +231,7 @@ export function MenuItemRadio(props: MenuItemCheckProps) {
 
 export interface MenuItemUnavailableProps {
   /** Shown after the label; without one the item is only greyed. */
-  why?: string;
+  why?: string | null | undefined;
   children: JSX.Element;
 }
 
