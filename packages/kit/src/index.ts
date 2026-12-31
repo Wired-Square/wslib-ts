@@ -41,7 +41,7 @@ export { IconSet } from "./icons";
 export type { KitIcons } from "./icons";
 
 export { Grid, GridSpan, Row, Stack } from "./Layout";
-export type { GridProps, GridSpanProps, LayoutElement, RowProps, Space, StackProps } from "./Layout";
+export type { FlexItemProps, GridProps, GridSpanProps, LayoutElement, RowProps, Space, StackProps } from "./Layout";
 
 export { LeaveGuard } from "./LeaveGuard";
 export type { LeaveEvent, LeaveGuardProps } from "./LeaveGuard";
@@ -103,7 +103,7 @@ export { createSelection } from "./selection";
 export type { Selection } from "./selection";
 
 export { Select } from "./Select";
-export type { SelectProps } from "./Select";
+export type { SelectOption, SelectProps } from "./Select";
 
 export { SelectOrAdd } from "./SelectOrAdd";
 export type { SelectOrAddProps } from "./SelectOrAdd";

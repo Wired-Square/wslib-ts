@@ -2,6 +2,18 @@
 
 ## `@wired-square/kit`
 
+### 0.4.27
+
+- `Select` takes `options`, a list of `{ value, label, disabled }` drawn in place of its children, and `onValue` then
+  gets their own type. The choice follows `value` as the options arrive, are replaced or change order, and is blank
+  while none matches. With no `value`, replacing the options keeps the person's choice while it is still offered.
+- `Text` takes `tone="ink"`, the default ink whatever colour is inherited, and `italic`.
+- `Stack`, `Row` and `Text` take `grow`, to take the space left in the `Row` or `Stack` around them, and `shrink`, to
+  be narrower than their content, so a long value truncates or wraps rather than overflowing. Neither implies the other.
+- `Toggle` takes `labelShown`, which draws its label beside the switch, where a click on the words turns it too. `field()`
+  in `./testing` finds a switch, or any input, by its `aria-label` as well.
+- `NothingYet` takes `action`, an element under the note, such as a button that adds the first one.
+
 ### 0.4.26
 
 - `createServerDraft` is an editable copy of a value the server owns. It follows the server until it is edited, then

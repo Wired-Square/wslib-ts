@@ -101,7 +101,7 @@ app writes the same classes and data attributes:
 | `Row` | `app-row`, centred | `data-gap`, `data-align` (`start`, `end`, `baseline`, `stretch`), `data-justify` (`centre`, `end`, `between`), `app-row--wrap`, `app-row--inline` |
 | `Grid` | `app-grid` | `data-gap`, `data-columns` (`2` to `4`, the most; each column is at least `--app-grid-column-min`, so a narrow container gets fewer, with no media query) |
 | `GridSpan` | `app-grid__span` | A grid child across the whole row |
-| `Text` | `app-text` | `data-size` (`xs` to `3xl`, `--app-font-size-*` with `--app-line-height-*`), `data-tone` (`muted`, `subtle`, `accent`, `good`, `warn`, `bad`), `data-weight="medium"`, `app-text--mono`, `app-text--caps` (spaced by `--app-caps-tracking`), `app-text--truncate`, `numeric` |
+| `Text` | `app-text` | `data-size` (`xs` to `3xl`, `--app-font-size-*` with `--app-line-height-*`), `data-tone` (`ink`, `muted`, `subtle`, `accent`, `good`, `warn`, `bad`), `data-weight="medium"`, `app-text--mono`, `app-text--italic`, `app-text--caps` (spaced by `--app-caps-tracking`), `app-text--truncate`, `numeric` |
 
 ```tsx
 <Grid columns={2} gap="lg">
@@ -110,6 +110,19 @@ app writes the same classes and data attributes:
     <Text size="sm" tone="muted">Shown beside its name.</Text>
   </GridSpan>
 </Grid>
+```
+
+`Stack`, `Row` and `Text` take `grow` (`app-grow`), to take the space left in the `Row` or `Stack` around them, and
+`shrink` (`app-shrink`), to be narrower than their content. A flex item is otherwise at least as wide as its longest
+word, or its whole line if it is truncated, so a growing one that holds a long value usually wants both:
+
+```tsx
+<Row gap="sm">
+  <Stack grow shrink>
+    <Text truncate>{device.name}</Text>
+  </Stack>
+  <Button>Rename</Button>
+</Row>
 ```
 
 ## Field groups
@@ -383,6 +396,9 @@ import { button, mount, text } from "@wired-square/kit/testing";
 mount(() => <Settings />, { wrap: (screen) => <Router>{screen()}</Router> });
 button("Save").click();
 ```
+
+`field` finds a control by its label, or an input by its `aria-label`, so a `Toggle` is found whether or not its label
+is shown.
 
 `openMenu` opens a `Menu` by its `aria-label`, and `chooseItem` and `itemDisabled` find an item of the open one by its
 words, a disabled item's `why` included. Each takes the whole of them as a string, or a pattern:

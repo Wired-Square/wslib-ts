@@ -4,7 +4,7 @@ import { createSignal } from "solid-js";
 import { Badge, Button, FeedStatus, Field, FieldGroup, Form, IconButton, IconSet, Menu, MenuItem, MenuItemCheckbox, MenuItemRadio, MenuItemUnavailable, NothingYet, Notice, Segmented, Select, StatusMark, TabButton, Tabs, TextArea, Tick, Toggle, Views, viewOf } from "../src/index";
 import { glyphs } from "../src/glyphs";
 import { field, mount } from "../src/testing";
-import { forcedColours, read, rule, sourceFiles } from "./css";
+import { forcedColours, read, rule, sourceFiles, wearKitCss } from "./css";
 
 test("a hovered button's edge highlights, in its own fill's edge on primary and danger, easing in except under reduced motion", () => {
   const css = read("kit.css");
@@ -110,6 +110,37 @@ test("a disabled Toggle is a disabled switch, drawn dimmed with a not-allowed cu
   const css = read("kit.css");
   expect(rule(css, ".app-switch:disabled")).toMatch(/cursor: not-allowed;\s*opacity: 0\.55;/);
   expect(rule(css, ".app-btn:disabled,\n.app-btn[aria-disabled=\"true\"]")).toMatch(/cursor: not-allowed;\s*opacity: 0\.55;/);
+});
+
+test("a Toggle with its label shown is named by those words alone, and a click on them turns it", () => {
+  const [on, setOn] = createSignal(false);
+  const root = mount(() => <Toggle label="Port 2" labelShown checked={on()} onChange={setOn} />);
+  const input = field("Port 2");
+  expect([input.getAttribute("role"), input.hasAttribute("aria-label")]).toEqual(["switch", false]);
+  expect([...input.labels!].map((label) => label.textContent)).toEqual(["Port 2"]);
+  root.querySelector("span")!.click();
+  expect([on(), input.checked]).toEqual([true, true]);
+});
+
+test("a disabled Toggle's shown label is dimmed as the switch is, under a not-allowed cursor, and an enabled one's is not", () => {
+  wearKitCss();
+  const drawn = (disabled: boolean) => {
+    const words = mount(() => <Toggle label="Port 2" labelShown checked disabled={disabled} onChange={() => {}} />).querySelector("span")!;
+    return [getComputedStyle(words).opacity || "1", getComputedStyle(words.parentElement!).cursor];
+  };
+  expect(drawn(true)).toEqual(["0.55", "not-allowed"]);
+  expect(drawn(false)).toEqual(["1", "pointer"]);
+});
+
+test("field() finds a switch by its label, shown or not", () => {
+  mount(() => (
+    <>
+      <Toggle label="Port 1" checked={false} onChange={() => {}} />
+      <Toggle label="Port 2" labelShown checked={false} onChange={() => {}} />
+    </>
+  ));
+  for (const label of ["Port 1", "Port 2"]) expect(field(label).getAttribute("role")).toBe("switch");
+  expect(() => field("Port 3")).toThrow('no field labelled "Port 3"');
 });
 
 test("Segmented is a radio group named by its label, its chosen option taking that option's tone", () => {
@@ -308,6 +339,22 @@ test("NothingYet shows its label under a picture a screen reader skips, and a no
 
   const noted = mount(() => <NothingYet label="No widgets yet" note="Commission one to watch it." />);
   expect(noted.innerHTML).toContain('No widgets yet</p><p class="app-nothing-yet__note">Commission one to watch it.</p>');
+});
+
+test("NothingYet's action comes after its note, is created once, and leaves nothing behind when there is none", () => {
+  let created = 0;
+  const Add = () => {
+    created++;
+    return <button type="button">Add a widget</button>;
+  };
+  const [offered, setOffered] = createSignal(true);
+  const root = mount(() => (
+    <NothingYet label="No widgets yet" note="Commission one to watch it." action={offered() ? <Add /> : undefined} />
+  ));
+  expect(root.textContent).toBe("No widgets yetCommission one to watch it.Add a widget");
+  expect(created).toBe(1);
+  setOffered(false);
+  expect(root.innerHTML).toBe(mount(() => <NothingYet label="No widgets yet" note="Commission one to watch it." />).innerHTML);
 });
 
 test("a current MenuItem says so on the menu item itself, drawn bold as a selected option is, and another does not", () => {
