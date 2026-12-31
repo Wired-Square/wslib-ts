@@ -9,6 +9,7 @@ export type { PasskeyCreationOptions } from "./passkey.js";
 export { placePopover } from "./placePopover.js";
 export type { Pending, Rollback, SettledBy, Warning, WarningScope } from "./pending.js";
 export { Refusal, refusalMessage, unanswered } from "./refusal.js";
+export { saveFile } from "./saveFile.js";
 export { SCHEME_KEY, applyScheme, chooseScheme, storedScheme } from "./scheme.js";
 export type { Scheme } from "./scheme.js";
 export { applyTheme } from "./theme.js";

@@ -28,7 +28,7 @@ peer. `npm ci` and npm 11 are unaffected.
 | Subpath | What |
 |---|---|
 | `.` | The components and their helpers, as TSX |
-| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex`, `passkeysWork`, `answerWithPasskey` and `makePasskey`, `canonicalText` and `maskPartial` |
+| `./core` | Compiled JavaScript with no JSX, for plain node: `Refusal`, `refusalMessage`, `unanswered`, the formatters, `formatWhen`, `placePopover`, `duration`, `cx`, `unchanged`, the `Pending` types, the scheme and theme functions, the colour maths `hexToHueSaturation`, `hueSaturationToHex` and `normaliseHex`, `passkeysWork`, `answerWithPasskey` and `makePasskey`, `canonicalText`, `maskPartial` and `saveFile` |
 | `./testing` | `mount`, `unmountAll`, `button`, `field`, `type`, `text`, `openMenu`, `chooseItem` and `itemDisabled`, as TSX |
 | `./testing/setup` | A vitest `setupFiles` entry for jsdom, as TSX |
 | `./testing/polyfills` | What jsdom lacks that the components stand on, with no `afterEach`, as TSX |

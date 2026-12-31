@@ -13,6 +13,7 @@
 - `MaskedValue` shows a sensitive value only while its button is held, behind a mask that does not give away its length.
   `maskPartial`, in `./core` too, is the mask as a string. `IconSet` takes `masked` and `revealed`, both optional.
 - `openMenu`, `chooseItem` and `itemDisabled` in `./testing` drive a `Menu` by its words.
+- `saveFile`, in `./core` too, saves generated content as a download.
 
 ### 0.4.25
 
